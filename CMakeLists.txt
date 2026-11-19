@@ -712,6 +712,7 @@ elseif (WIN32)
     endif()
 elseif (APPLE)
     target_link_libraries(Chromasound-Studio PRIVATE Qt${QT_VERSION_MAJOR}::Widgets
+                                                Qt${QT_VERSION_MAJOR}::Svg
                                                 "/System/Volumes/Data/usr/local/lib/libbson-1.0.dylib"
                                                 "/System/Volumes/Data/usr/local/lib/libportaudio.dylib"
                                                 "/System/Volumes/Data/usr/local/lib/libportmidi.dylib"

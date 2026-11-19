@@ -404,7 +404,13 @@ QString Project::pcmFile() const
 
 void Project::setPCMFile(const QString& path)
 {
-    _pcmFile = path;
+    QFileInfo pathInfo = QFileInfo(path);
+    if (QFileInfo(_path).absoluteDir() == pathInfo.absoluteDir())
+    {
+        _pcmFile = pathInfo.fileName();
+    } else {
+        _pcmFile = path;
+    }
 }
 
 bool Project::usesOPN() const
