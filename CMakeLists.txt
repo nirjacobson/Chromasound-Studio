@@ -10,8 +10,9 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(WIN32_ARM OFF)
 set(WIN32_CUDA OFF)
+set(LINUX_CUDA ON)
 
-if (LINUX)
+if (LINUX AND LINUX_CUDA)
     set(CUDA_TOOLKIT_ROOT_DIR "/usr/local/cuda")
     set(CMAKE_CUDA_COMPILER "/usr/local/cuda/bin/nvcc")
 elseif(WIN32 AND NOT WIN32_ARM)
@@ -33,7 +34,9 @@ elseif (APPLE)
     set(CMAKE_PREFIX_PATH "/Users/nir/GitHub/pytorch-venv/lib/python3.14/site-packages/torch/share/cmake" ${CMAKE_PREFIX_PATH})
 endif()
 
-if (NOT APPLE)
+if (NOT APPLE AND
+    NOT (LINUX AND NOT LINUX_CUDA) AND
+    NOT (WIN32 AND NOT WIN32_CUDA))
     find_package(CUDAToolkit REQUIRED)
 endif()
 
@@ -678,14 +681,24 @@ endif()
 
 if (LINUX)
     target_link_options(Chromasound-Studio PRIVATE -Wl,--no-as-needed)
-    target_link_libraries(Chromasound-Studio PRIVATE Qt${QT_VERSION_MAJOR}::Widgets
-                                                    Qt${QT_VERSION_MAJOR}::Svg
-                                                    bson-1.0
-                                                    portaudio
-                                                    portmidi
-                                                    ${TORCH_LIBRARIES}
-                                                    CUDA::cudart
-                                                    z)
+    if (LINUX_CUDA)
+        target_link_libraries(Chromasound-Studio PRIVATE Qt${QT_VERSION_MAJOR}::Widgets
+                Qt${QT_VERSION_MAJOR}::Svg
+                bson-1.0
+                portaudio
+                portmidi
+                ${TORCH_LIBRARIES}
+                CUDA::cudart
+                z)
+    else()
+        target_link_libraries(Chromasound-Studio PRIVATE Qt${QT_VERSION_MAJOR}::Widgets
+                Qt${QT_VERSION_MAJOR}::Svg
+                bson-1.0
+                portaudio
+                portmidi
+                ${TORCH_LIBRARIES}
+                z)
+    endif()
 elseif (WIN32)
     if (WIN32_ARM)
         target_link_libraries(Chromasound-Studio PRIVATE Qt${QT_VERSION_MAJOR}::Widgets
