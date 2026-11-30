@@ -8,7 +8,6 @@ MainWindow::MainWindow(QWidget *parent, Application* app)
     , _midiInput(MIDIInput::instance())
     , _channelsWindow(nullptr)
     , _playlistWindow(nullptr)
-    , _composerWindow(nullptr)
     , _settingsDialogWindow(nullptr)
     , _styleDialogWindow(nullptr)
     , _opnImportDialogWindow(nullptr)
@@ -149,7 +148,6 @@ MainWindow::MainWindow(QWidget *parent, Application* app)
     connect(ui->actionStyles, &QAction::triggered, this, &MainWindow::stylesTriggered);
     connect(ui->actionChannels, &QAction::triggered, this, &MainWindow::showChannelsWindow);
     connect(ui->actionPlaylist, &QAction::triggered, this, &MainWindow::showPlaylistWindow);
-    connect(ui->actionComposer, &QAction::triggered, this, &MainWindow::showComposerWindow);
     connect(ui->actionOPN, &QAction::triggered, this, &MainWindow::opnImportTriggered);
     connect(ui->actionOPL, &QAction::triggered, this, &MainWindow::oplImportTriggered);
     connect(ui->actionMediaPlayer, &QAction::triggered, this, &MainWindow::playerTriggered);
@@ -1400,25 +1398,6 @@ void MainWindow::showPlaylistWindow()
         _playlistWindow = playlistWindow;
     } else {
         _mdiArea->setActiveSubWindow(_playlistWindow);
-    }
-}
-
-void MainWindow::showComposerWindow() {
-    if (_composerWindow == nullptr) {
-        _composerWidget = new ComposerWidget(this, _app);
-
-        MdiSubWindow* composerWindow = new MdiSubWindow(_mdiArea);
-        connect(composerWindow, &MdiSubWindow::closed, this, [&]() {
-            _composerWindow = nullptr;
-        });
-        composerWindow->setAttribute(Qt::WA_DeleteOnClose);
-        composerWindow->setWidget(_composerWidget);
-
-        _mdiArea->addSubWindow(composerWindow);
-        composerWindow->show();
-        _composerWindow = composerWindow;
-    } else {
-        _mdiArea->setActiveSubWindow(_composerWindow);
     }
 }
 
