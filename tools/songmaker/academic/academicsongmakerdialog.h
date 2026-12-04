@@ -32,7 +32,7 @@ namespace Ui {
 class SongMakerDialog;
 }
 
-class SongMakerDialog : public QMainWindow
+class AcademicSongMakerDialog : public QMainWindow
 {
     Q_OBJECT
 
@@ -41,8 +41,8 @@ class SongMakerDialog : public QMainWindow
     friend class ChordCleaningWorker;
 
 public:
-    explicit SongMakerDialog(QWidget *parent = nullptr);
-    ~SongMakerDialog();
+    explicit AcademicSongMakerDialog(QWidget *parent = nullptr);
+    ~AcademicSongMakerDialog();
 
     MainWindow* _mainWindow;
 

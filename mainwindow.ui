@@ -98,10 +98,17 @@
      <addaction name="actionOPN"/>
      <addaction name="actionOPL"/>
     </widget>
+    <widget class="QMenu" name="menuAISongmaker">
+     <property name="title">
+      <string>AI &amp;Songmaker</string>
+     </property>
+     <addaction name="actionProduction"/>
+     <addaction name="actionAcademic"/>
+    </widget>
     <addaction name="menuImportFMPatches"/>
     <addaction name="actionMediaPlayer"/>
     <addaction name="actionROMBuilder"/>
-    <addaction name="actionSongmaker"/>
+    <addaction name="menuAISongmaker"/>
    </widget>
    <addaction name="menuFile"/>
    <addaction name="menuEdit"/>
@@ -212,14 +219,19 @@
     <string>&amp;Render</string>
    </property>
   </action>
-  <action name="actionSongmaker">
-   <property name="text">
-    <string>AI &amp;Songmaker</string>
-   </property>
-  </action>
   <action name="actionComposer">
    <property name="text">
     <string>&amp;Composer</string>
+   </property>
+  </action>
+  <action name="actionProduction">
+   <property name="text">
+    <string>Production</string>
+   </property>
+  </action>
+  <action name="actionAcademic">
+   <property name="text">
+    <string>Academic</string>
    </property>
   </action>
  </widget>

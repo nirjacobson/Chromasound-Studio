@@ -521,7 +521,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../resources.qrc">
+    <iconset resource="../../../resources.qrc">
      <normaloff>:/icons/cpu.png</normaloff>:/icons/cpu.png</iconset>
    </property>
    <property name="text">
@@ -533,7 +533,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../resources.qrc">
+    <iconset resource="../../../resources.qrc">
      <normaloff>:/icons/cuda.svg</normaloff>:/icons/cuda.svg</iconset>
    </property>
    <property name="text">
@@ -545,7 +545,7 @@
     <bool>true</bool>
    </property>
    <property name="icon">
-    <iconset resource="../../resources.qrc">
+    <iconset resource="../../../resources.qrc">
      <normaloff>:/icons/metal.png</normaloff>:/icons/metal.png</iconset>
    </property>
    <property name="text">
@@ -557,12 +557,12 @@
   <customwidget>
    <class>ModelWidget</class>
    <extends>QWidget</extends>
-   <header>tools/songmaker/modelwidget.h</header>
+   <header>tools/songmaker/academic/modelwidget.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>
  <resources>
-  <include location="../../resources.qrc"/>
+  <include location="../../../resources.qrc"/>
  </resources>
  <connections/>
 </ui>

@@ -17,7 +17,8 @@ MainWindow::MainWindow(QWidget *parent, Application* app)
     , _infoScreenDialogWindow(nullptr)
     , _playerDialogWindow(nullptr)
     , _romBuilderDialogWindow(nullptr)
-    , _songMakerDialogWindow(nullptr)
+    , _academicSongMakerDialogWindow(nullptr)
+    , _productionSongMakerDialogWindow(nullptr)
     , _fmGlobalsWindow(nullptr)
     , _ssgGlobalsWindow(nullptr)
     , _melodyGlobalsWindow(nullptr)
@@ -55,7 +56,8 @@ MainWindow::MainWindow(QWidget *parent, Application* app)
     ui->actionSave->setShortcuts(QKeySequence::Save);
     ui->actionSaveAs->setShortcuts(QKeySequence::SaveAs);
     ui->actionExit->setShortcuts(QKeySequence::Quit);
-    ui->actionSongmaker->setShortcuts({QKeySequence("Alt+S")});;
+    ui->actionProduction->setShortcuts({QKeySequence("Alt+S+P")});;
+    ui->actionAcademic->setShortcuts({QKeySequence("Alt+S+A")});
 
     QAction* menuEditFirstAction = ui->menuEdit->actions()[0];
 
@@ -152,7 +154,8 @@ MainWindow::MainWindow(QWidget *parent, Application* app)
     connect(ui->actionOPL, &QAction::triggered, this, &MainWindow::oplImportTriggered);
     connect(ui->actionMediaPlayer, &QAction::triggered, this, &MainWindow::playerTriggered);
     connect(ui->actionROMBuilder, &QAction::triggered, this, &MainWindow::romBuilderTriggered);
-    connect(ui->actionSongmaker, &QAction::triggered, this, &MainWindow::songMakerTriggered);
+    connect(ui->actionProduction, &QAction::triggered, this, &MainWindow::productionSongMakerTriggered);
+    connect(ui->actionAcademic, &QAction::triggered, this, &MainWindow::academicSongMakerTriggered);
 
     connect(_app, &Application::pcmUploadStarted, this, &MainWindow::pcmUploadStarted);
     connect(_app, &Application::pcmUploadFinished, this, &MainWindow::pcmUploadFinished);
@@ -1233,24 +1236,44 @@ void MainWindow::romBuilderTriggered()
     }
 }
 
-void MainWindow::songMakerTriggered()
-{
-    if (_songMakerDialogWindow == nullptr) {
-        _songMakerDialog = new SongMakerDialog(this);
+void MainWindow::productionSongMakerTriggered() {
+    if (_productionSongMakerDialogWindow == nullptr) {
+        _productionSongMakerDialog = new ProductionSongMakerDialog(this);
 
         MdiSubWindow* window = new MdiSubWindow(_mdiArea);
         connect(window, &MdiSubWindow::closed, this, [&](){
-            _songMakerDialogWindow = nullptr;
+            _productionSongMakerDialogWindow = nullptr;
         });
         window->setAttribute(Qt::WA_DeleteOnClose);
-        window->setWidget(_songMakerDialog);
-        _songMakerDialogWindow = window;
+        window->setWidget(_productionSongMakerDialog);
+        _productionSongMakerDialogWindow = window;
         _mdiArea->addSubWindow(window);
 
         window->layout()->setSizeConstraint(QLayout::SizeConstraint::SetMinimumSize);
         window->show();
     } else {
-        _mdiArea->setActiveSubWindow(_songMakerDialogWindow);
+        _mdiArea->setActiveSubWindow(_productionSongMakerDialogWindow);
+    }
+}
+
+void MainWindow::academicSongMakerTriggered()
+{
+    if (_academicSongMakerDialogWindow == nullptr) {
+        _academicSongMakerDialog = new AcademicSongMakerDialog(this);
+
+        MdiSubWindow* window = new MdiSubWindow(_mdiArea);
+        connect(window, &MdiSubWindow::closed, this, [&](){
+            _academicSongMakerDialogWindow = nullptr;
+        });
+        window->setAttribute(Qt::WA_DeleteOnClose);
+        window->setWidget(_academicSongMakerDialog);
+        _academicSongMakerDialogWindow = window;
+        _mdiArea->addSubWindow(window);
+
+        window->layout()->setSizeConstraint(QLayout::SizeConstraint::SetMinimumSize);
+        window->show();
+    } else {
+        _mdiArea->setActiveSubWindow(_academicSongMakerDialogWindow);
     }
 }
 

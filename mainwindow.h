@@ -31,7 +31,8 @@
 #include "tools/fmimport/opnimportdialog.h"
 #include "tools/fmimport/oplimportdialog.h"
 #include "tools/rombuilder/rombuilderdialog.h"
-#include "tools/songmaker/songmakerdialog.h"
+#include "tools/songmaker/production/productionsongmakerdialog.h"
+#include "tools/songmaker/academic/academicsongmakerdialog.h"
 #include "dialogs/info/projectinfodialog.h"
 #include "dialogs/info/projectinfoscreendialog.h"
 #include "dialogs/settings/settingsdialog.h"
@@ -67,7 +68,7 @@ class MainWindow : public QMainWindow
 {
         Q_OBJECT
 
-    friend class SongMakerDialog;
+    friend class AcademicSongMakerDialog;
 
     public:
         MainWindow(QWidget *parent = nullptr, Application* app = nullptr);
@@ -94,6 +95,9 @@ class MainWindow : public QMainWindow
         void setChannelType(Channel& channel, const Channel::Type type);
 
         Application* app();
+
+    public slots:
+        void loadEmptyTemplate();
 
     private slots:
         void play(bool record);
@@ -135,7 +139,8 @@ class MainWindow : public QMainWindow
         void oplImportTriggered();
         void playerTriggered();
         void romBuilderTriggered();
-        void songMakerTriggered();
+        void productionSongMakerTriggered();
+        void academicSongMakerTriggered();
         void fmGlobalsTriggered();
         void ssgGlobalsTriggered();
         void melodyGlobalsTriggered();
@@ -156,8 +161,6 @@ class MainWindow : public QMainWindow
         void splitterMoved(int,int);
 
         void seekClicked(const float percent);
-
-        void loadEmptyTemplate();
         void loadPSGTemplate();
         void loadFM4Template();
         void loadFM4PSGTemplate();
@@ -200,7 +203,8 @@ class MainWindow : public QMainWindow
         OPNImportDialog* _opnImportDialog;
         OPLImportDialog* _oplImportDialog;
         ROMBuilderDialog* _romBuilderDialog;
-        SongMakerDialog* _songMakerDialog;
+        ProductionSongMakerDialog* _productionSongMakerDialog;
+        AcademicSongMakerDialog* _academicSongMakerDialog;
         Player* _player;
         FMGlobalsWidget* _fmGlobalsWidget;
         SSGGlobalsWidget* _ssgGlobalsWidget;
@@ -216,7 +220,8 @@ class MainWindow : public QMainWindow
         MdiSubWindow* _oplImportDialogWindow;
         MdiSubWindow* _playerDialogWindow;
         MdiSubWindow* _romBuilderDialogWindow;
-        MdiSubWindow* _songMakerDialogWindow;
+        MdiSubWindow* _productionSongMakerDialogWindow;
+        MdiSubWindow* _academicSongMakerDialogWindow;
         MdiSubWindow* _fmGlobalsWindow;
         MdiSubWindow* _ssgGlobalsWindow;
         MdiSubWindow* _melodyGlobalsWindow;

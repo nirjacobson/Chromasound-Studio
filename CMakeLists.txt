@@ -590,16 +590,24 @@ set(PROJECT_SOURCES
     commands/setprojectbeatsperbarcommand.cpp
     commands/setprojectmodecommand.h
     commands/setprojectmodecommand.cpp
-    tools/songmaker/songmakerdialog.h
-    tools/songmaker/songmakerdialog.cpp
-    tools/songmaker/songmakerdialog.ui
-    tools/songmaker/modeldisplaywidget.h
-    tools/songmaker/modeldisplaywidget.cpp
-    tools/songmaker/modelwidget.h
-    tools/songmaker/modelwidget.cpp
-    tools/songmaker/modelwidget.ui
-    tools/songmaker/musicbrain.cpp
-    tools/songmaker/musicbrain.h
+    tools/songmaker/production/productionsongmakerdialog.h
+    tools/songmaker/production/productionsongmakerdialog.cpp
+    tools/songmaker/production/productionsongmakerdialog.ui
+    tools/songmaker/production/progresswordanimator.h
+    tools/songmaker/production/progresswordanimator.cpp
+    tools/songmaker/academic/academicsongmakerdialog.h
+    tools/songmaker/academic/academicsongmakerdialog.cpp
+    tools/songmaker/academic/academicsongmakerdialog.ui
+    tools/songmaker/academic/modeldisplaywidget.h
+    tools/songmaker/academic/modeldisplaywidget.cpp
+    tools/songmaker/academic/modelwidget.h
+    tools/songmaker/academic/modelwidget.cpp
+    tools/songmaker/academic/modelwidget.ui
+    tools/songmaker/academic/musicbrain.cpp
+    tools/songmaker/academic/musicbrain.h
+    dialogs/settings/claudesettingswidget.h
+    dialogs/settings/claudesettingswidget.cpp
+    dialogs/settings/claudesettingswidget.ui
 )
 
 if (LINUX)
@@ -667,6 +675,9 @@ if (LINUX)
         target_link_libraries(Chromasound-Studio PRIVATE Qt${QT_VERSION_MAJOR}::Widgets
                 Qt${QT_VERSION_MAJOR}::Svg
                 bson-1.0
+                curl
+                curlpp
+                jsoncpp
                 portaudio
                 portmidi
                 ${TORCH_LIBRARIES}
@@ -676,6 +687,9 @@ if (LINUX)
         target_link_libraries(Chromasound-Studio PRIVATE Qt${QT_VERSION_MAJOR}::Widgets
                 Qt${QT_VERSION_MAJOR}::Svg
                 bson-1.0
+                curl
+                curlpp
+                jsoncpp
                 portaudio
                 portmidi
                 ${TORCH_LIBRARIES}

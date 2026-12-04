@@ -1211,5 +1211,7 @@
         <file>icons/notation/dynamics/forte.svg</file>
         <file>icons/notation/dynamics/mezzo.svg</file>
         <file>icons/notation/dynamics/piano.svg</file>
+        <file>icons/claude-working.webp</file>
+        <file>prompts/makesong.txt</file>
     </qresource>
 </RCC>

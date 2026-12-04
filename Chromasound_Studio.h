@@ -52,6 +52,7 @@ class Chromasound_Studio {
         static const QString Chromasound1Key;
         static const QString Chromasound2Key;
         static const QString MIDIPadsKey;
+        static const QString ClaudeAPIKeyKey;
 
         static const QString ChromasoundNova;
         static const QString ChromasoundNovaDirect;

@@ -15,7 +15,7 @@
 #include "project/pattern.h"
 #include "project/project.h"
 #include "project/playlist.h"
-#include "tools/songmaker/musicbrain.h"
+#include "../tools/songmaker/academic/musicbrain.h"
 
 class BSON
 {

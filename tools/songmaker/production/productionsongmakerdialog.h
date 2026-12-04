@@ -1,0 +1,88 @@
+#ifndef PRODUCTIONSONGMAKERDIALOG_H
+#define PRODUCTIONSONGMAKERDIALOG_H
+
+#include <fstream>
+
+#include <QMainWindow>
+#include <QListWidgetItem>
+#include <QMovie>
+#include <QThread>
+#include <QTimer>
+#include <QFontDatabase>
+
+#include <sstream>
+#include <curlpp/cURLpp.hpp>
+#include <curlpp/Easy.hpp>
+#include <curlpp/Options.hpp>
+#include <jsoncpp/json/value.h>
+#include <jsoncpp/json/reader.h>
+#include <jsoncpp/json/writer.h>
+
+#include "progresswordanimator.h"
+
+namespace Ui {
+class ProductionSongMakerDialog;
+}
+
+class MainWindow;
+
+class ProductionSongMakerDialog : public QMainWindow
+{
+    Q_OBJECT
+
+public:
+    explicit ProductionSongMakerDialog(QWidget *parent = nullptr);
+    ~ProductionSongMakerDialog();
+
+private:
+    Ui::ProductionSongMakerDialog *ui;
+    MainWindow* _mainWindow;
+    QMovie* _claudeMovie;
+    ProgressWordAnimator* _claudeTextAnimator;
+    QTimer _claudeTextTimer;
+
+private slots:
+    void instrumentDoubleClicked(QListWidgetItem *item);
+    void upClicked();
+    void downClicked();
+    void addClicked();
+    void removeClicked();
+    void okClicked();
+};
+
+struct SongGenerationArgs {
+    QString genre;
+    QString octaves;
+    QStringList instruments;
+    int bars;
+    int tempo;
+};
+
+class SongGenerationWorker : public QThread {
+    Q_OBJECT
+
+public:
+    explicit SongGenerationWorker(QObject *parent = nullptr);
+
+    void generate_song(const SongGenerationArgs& args);
+
+protected:
+    void run() override {
+        generate_and_download_song();
+    }
+
+private:
+    QString _genre;
+    QString _octaves;
+    QStringList _instruments;
+    int _bars;
+    int _tempo;
+
+    static QString extract_file_id(const Json::Value& message);
+    void generate_and_download_song() const;
+    QString generate_file(const QString& apiKey) const;
+
+    static void download_file(const QString& apiKey, const QString& fileId);
+};
+
+#endif // PRODUCTIONSONGMAKERDIALOG_H

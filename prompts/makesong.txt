@@ -1,0 +1,4 @@
+Generate a MIDI file in the genre $GENRE that is $BARS bars long, has tempo $TEMPO bpm, and has the following instruments, in order: $INSTRUMENTS.
+Each track should be written for the instrument that it's named for. All melody notes should lie in the range $OCTAVES in the octave range 3-4.
+Include rests between notes in three melody tracks. One track should be for a polyphonic instrument and should only have three-note chords and no rests.
+Note velocities in a track should be 82/100 plus or minus 6. In the chords track, the velocities in a chord should all be 88/100. Avoid musical subgenres.

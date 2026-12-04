@@ -1,10 +1,9 @@
-#include "songmakerdialog.h"
-#include "tools/songmaker/ui_songmakerdialog.h"
-#include "ui_songmakerdialog.h"
+#include "academicsongmakerdialog.h"
+#include "ui_academicsongmakerdialog.h"
 
 #include "mainwindow.h"
 
-SongMakerDialog::SongMakerDialog(QWidget *parent)
+AcademicSongMakerDialog::AcademicSongMakerDialog(QWidget *parent)
     : QMainWindow(parent)
     , _mainWindow(dynamic_cast<MainWindow*>(parent))
     , _backend(MusicBrain::Backend::CPU)
@@ -14,18 +13,18 @@ SongMakerDialog::SongMakerDialog(QWidget *parent)
 
     setAcceptDrops(true);
 
-    connect(ui->actionOpen, &QAction::triggered, this, &SongMakerDialog::openModels);
-    connect(ui->actionSave, &QAction::triggered, this, &SongMakerDialog::saveModels);
-    connect(ui->actionRandom, &QAction::triggered, this,  &SongMakerDialog::random);
+    connect(ui->actionOpen, &QAction::triggered, this, &AcademicSongMakerDialog::openModels);
+    connect(ui->actionSave, &QAction::triggered, this, &AcademicSongMakerDialog::saveModels);
+    connect(ui->actionRandom, &QAction::triggered, this,  &AcademicSongMakerDialog::random);
     ui->actionRandom->setShortcut({QKeySequence("Alt+R")});
     connect(ui->actionClose, &QAction::triggered, this, &QMainWindow::close);
     ui->menubar->setNativeMenuBar(false);
 
-    connect(ui->octavesComboBox, &QComboBox::currentTextChanged, this, &SongMakerDialog::chordsSelectionChanged);
+    connect(ui->octavesComboBox, &QComboBox::currentTextChanged, this, &AcademicSongMakerDialog::chordsSelectionChanged);
 
-    connect(ui->actionCPU, &QAction::triggered, this, &SongMakerDialog::cpuSelected);
-    connect(ui->actionCUDA, &QAction::triggered, this, &SongMakerDialog::cudaSelected);
-    connect(ui->actionMetal, &QAction::triggered, this, &SongMakerDialog::metalSelected);
+    connect(ui->actionCPU, &QAction::triggered, this, &AcademicSongMakerDialog::cpuSelected);
+    connect(ui->actionCUDA, &QAction::triggered, this, &AcademicSongMakerDialog::cudaSelected);
+    connect(ui->actionMetal, &QAction::triggered, this, &AcademicSongMakerDialog::metalSelected);
 
     QDirListing octavesDirList(":/unison/progressions/");
 
@@ -46,7 +45,7 @@ SongMakerDialog::SongMakerDialog(QWidget *parent)
         ui->drumTrackComboBox->addItem(name);
     }
 
-    connect(ui->okPushButton, &QPushButton::clicked, this, &SongMakerDialog::okButtonClicked);
+    connect(ui->okPushButton, &QPushButton::clicked, this, &AcademicSongMakerDialog::okButtonClicked);
 
     std::vector<QLCDNumber*> lossWidgets = {
         ui->loss1LcdNumber,
@@ -68,20 +67,20 @@ SongMakerDialog::SongMakerDialog(QWidget *parent)
     }
     ui->actionCPU->trigger();
 
-    connect(ui->octavesComboBox, &QComboBox::currentTextChanged, this, &SongMakerDialog::requireRetrain);
-    connect(ui->progressionSetComboBox, &QComboBox::currentTextChanged, this, &SongMakerDialog::requireRetrain);
-    connect(ui->majorRadioButton, &QRadioButton::toggled, this, &SongMakerDialog::requireRetrain);
-    connect(ui->minorRadioButton, &QRadioButton::toggled, this, &SongMakerDialog::requireRetrain);
-    connect(ui->melodySetComboBox, &QComboBox::currentTextChanged, this, &SongMakerDialog::requireRetrain);
-    connect(ui->trainingLevelSlider, &QSlider::valueChanged, this, &SongMakerDialog::requireRetrain);
+    connect(ui->octavesComboBox, &QComboBox::currentTextChanged, this, &AcademicSongMakerDialog::requireRetrain);
+    connect(ui->progressionSetComboBox, &QComboBox::currentTextChanged, this, &AcademicSongMakerDialog::requireRetrain);
+    connect(ui->majorRadioButton, &QRadioButton::toggled, this, &AcademicSongMakerDialog::requireRetrain);
+    connect(ui->minorRadioButton, &QRadioButton::toggled, this, &AcademicSongMakerDialog::requireRetrain);
+    connect(ui->melodySetComboBox, &QComboBox::currentTextChanged, this, &AcademicSongMakerDialog::requireRetrain);
+    connect(ui->trainingLevelSlider, &QSlider::valueChanged, this, &AcademicSongMakerDialog::requireRetrain);
 }
 
-SongMakerDialog::~SongMakerDialog()
+AcademicSongMakerDialog::~AcademicSongMakerDialog()
 {
     delete ui;
 }
 
-void SongMakerDialog::chordsSelectionChanged(const QString& chords)
+void AcademicSongMakerDialog::chordsSelectionChanged(const QString& chords)
 {
     ui->progressionSetComboBox->clear();
 
@@ -96,13 +95,13 @@ void SongMakerDialog::chordsSelectionChanged(const QString& chords)
     }
 }
 
-void SongMakerDialog::requireRetrain()
+void AcademicSongMakerDialog::requireRetrain()
 {
     ui->retrainCheckBox->setChecked(true);
     ui->retrainCheckBox->setDisabled(true);
 }
 
-void SongMakerDialog::okButtonClicked()
+void AcademicSongMakerDialog::okButtonClicked()
 {
     ui->taskProgressBar->setValue(0);
     ui->totalProgressBar->setValue(0);
@@ -383,7 +382,7 @@ void SongMakerDialog::okButtonClicked()
 
                 auto trainingWorkerChords = new MusicBrain::TrainingWorker(_backend);
                 connect(trainingWorkerChords, &MusicBrain::TrainingWorker::progressUpdated, ui->taskProgressBar, &QProgressBar::setValue);
-                connect(trainingWorkerChords, &MusicBrain::TrainingWorker::lossUpdate, this, &SongMakerDialog::lossUpdated);
+                connect(trainingWorkerChords, &MusicBrain::TrainingWorker::lossUpdate, this, &AcademicSongMakerDialog::lossUpdated);
                 connect(trainingWorkerChords, &MusicBrain::TrainingWorker::finished, this, [this, lamb, trainingWorkerChords, trainingIters](MusicBrain::Model chordsModel){
                     _chordsModel = chordsModel;
                     delete trainingWorkerChords;
@@ -396,13 +395,13 @@ void SongMakerDialog::okButtonClicked()
                         auto XY = build_phrases_dataset(melodiesFolderInfo.filePath().toStdString());
                         auto trainingWorkerPhrases = new MusicBrain::TrainingWorker(_backend);
                         connect(trainingWorkerPhrases, &MusicBrain::TrainingWorker::progressUpdated, ui->taskProgressBar, &QProgressBar::setValue);
-                        connect(trainingWorkerPhrases, &MusicBrain::TrainingWorker::lossUpdate, this, &SongMakerDialog::lossUpdated);
+                        connect(trainingWorkerPhrases, &MusicBrain::TrainingWorker::lossUpdate, this, &AcademicSongMakerDialog::lossUpdated);
                         connect(trainingWorkerPhrases, &MusicBrain::TrainingWorker::finished, this, [this, lamb, chordsModel, trainingWorkerPhrases, melodiesFolderInfo, trainingIters](MusicBrain::Model phrasesModel) {
                             _phrasesModel = phrasesModel;
                             auto XY = build_times_dataset(melodiesFolderInfo.filePath().toStdString());
                             auto trainingWorkerTimes = new MusicBrain::TrainingWorker(_backend);
                             connect(trainingWorkerTimes, &MusicBrain::TrainingWorker::progressUpdated, ui->taskProgressBar, &QProgressBar::setValue);
-                            connect(trainingWorkerTimes, &MusicBrain::TrainingWorker::lossUpdate, this, &SongMakerDialog::lossUpdated);
+                            connect(trainingWorkerTimes, &MusicBrain::TrainingWorker::lossUpdate, this, &AcademicSongMakerDialog::lossUpdated);
                             connect(trainingWorkerTimes, &MusicBrain::TrainingWorker::finished, this, [this, lamb, chordsModel, trainingWorkerPhrases, melodiesFolderInfo, phrasesModel](MusicBrain::Model timesModel) {
                                 _durationsModel = timesModel;
                                 lamb(chordsModel, phrasesModel, timesModel);
@@ -449,7 +448,7 @@ void SongMakerDialog::okButtonClicked()
     }
 }
 
-std::pair<torch::Tensor, torch::Tensor> SongMakerDialog::build_chords_dataset(const std::string &path) {
+std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_chords_dataset(const std::string &path) {
     std::vector<torch::Tensor> new_chords;
 
     std::vector<torch::Tensor> chords;
@@ -571,7 +570,7 @@ std::pair<torch::Tensor, torch::Tensor> SongMakerDialog::build_chords_dataset(co
     return std::make_pair<torch::Tensor, torch::Tensor>(torch::stack(X, 0), torch::stack(Y, 0));
 }
 
-std::pair<torch::Tensor, torch::Tensor> SongMakerDialog::build_phrases_dataset(const std::string &path)
+std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_phrases_dataset(const std::string &path)
 {
     std::vector<torch::Tensor> out;
 
@@ -681,7 +680,7 @@ std::pair<torch::Tensor, torch::Tensor> SongMakerDialog::build_phrases_dataset(c
     return std::make_pair<torch::Tensor, torch::Tensor>(torch::stack(X, 0), torch::stack(Y, 0));
 }
 
-std::pair<torch::Tensor, torch::Tensor> SongMakerDialog::build_times_dataset(const std::string &path)
+std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_times_dataset(const std::string &path)
 {
     std::vector<torch::Tensor> out;
 
@@ -770,7 +769,7 @@ std::pair<torch::Tensor, torch::Tensor> SongMakerDialog::build_times_dataset(con
     return std::make_pair<torch::Tensor, torch::Tensor>(torch::stack(X, 0), torch::stack(Y, 0));
 }
 
-std::vector<std::pair<torch::Tensor, torch::Tensor>> SongMakerDialog::phrases_by_chord(const std::vector<torch::Tensor> &chords, const at::Tensor &phrases)
+std::vector<std::pair<torch::Tensor, torch::Tensor>> AcademicSongMakerDialog::phrases_by_chord(const std::vector<torch::Tensor> &chords, const at::Tensor &phrases)
 {
     torch::Tensor phrases_copy = phrases.clone();
 
@@ -807,7 +806,7 @@ std::vector<std::pair<torch::Tensor, torch::Tensor>> SongMakerDialog::phrases_by
     return chords_phrases;
 }
 
-void SongMakerDialog::load(const QString& path) {
+void AcademicSongMakerDialog::load(const QString& path) {
     bson_reader_t* reader;
     const bson_t* b;
     bson_error_t error;
@@ -826,7 +825,7 @@ void SongMakerDialog::load(const QString& path) {
     ui->statusbar->showMessage(QString("Opened %1.").arg(QFileInfo(path).fileName()));
 }
 
-void SongMakerDialog::disable_fields()
+void AcademicSongMakerDialog::disable_fields()
 {
     ui->actionOpen->setDisabled(true);
     ui->actionSave->setDisabled(true);
@@ -849,7 +848,7 @@ void SongMakerDialog::disable_fields()
     ui->okPushButton->setDisabled(true);
 }
 
-void SongMakerDialog::enable_fields()
+void AcademicSongMakerDialog::enable_fields()
 {
     ui->actionOpen->setEnabled(true);
     ui->actionSave->setEnabled(true);
@@ -873,7 +872,7 @@ void SongMakerDialog::enable_fields()
     ui->okPushButton->setEnabled(true);
 }
 
-void SongMakerDialog::models_to_bson(bson_t* dst)
+void AcademicSongMakerDialog::models_to_bson(bson_t* dst)
 {
     bson_t b_fields;
 
@@ -905,7 +904,7 @@ void SongMakerDialog::models_to_bson(bson_t* dst)
     bson_append_document_end(dst, &b_fields);
 }
 
-void SongMakerDialog::models_from_bson(const bson_t& merged_bson)
+void AcademicSongMakerDialog::models_from_bson(const bson_t& merged_bson)
 {
     bson_iter_t merged_bson_inner;
     bson_iter_t child;
@@ -987,14 +986,14 @@ void SongMakerDialog::models_from_bson(const bson_t& merged_bson)
     }
 }
 
-void SongMakerDialog::dragEnterEvent(QDragEnterEvent *event)
+void AcademicSongMakerDialog::dragEnterEvent(QDragEnterEvent *event)
 {
     if (event->mimeData()->hasFormat("text/uri-list")) {
         event->acceptProposedAction();
     }
 }
 
-void SongMakerDialog::dropEvent(QDropEvent *event) {
+void AcademicSongMakerDialog::dropEvent(QDropEvent *event) {
     QByteArray data = event->mimeData()->data("text/uri-list");
     QStringList paths = QString(data).split("\r\n");
     QString path = paths.first().mid(QString("file://").length()).replace("%20", " ");
@@ -1010,7 +1009,7 @@ void SongMakerDialog::dropEvent(QDropEvent *event) {
     }
 }
 
-void SongMakerDialog::random()
+void AcademicSongMakerDialog::random()
 {
     ui->octavesComboBox->setCurrentText(ui->octavesComboBox->itemText((torch::rand(1).item().toFloat() * ui->octavesComboBox->count())));
     ui->progressionSetComboBox->setCurrentText(ui->progressionSetComboBox->itemText((torch::rand(1).item().toFloat() * ui->progressionSetComboBox->count())));
@@ -1025,14 +1024,14 @@ void SongMakerDialog::random()
     ui->okPushButton->click();
 }
 
-void SongMakerDialog::openModels()
+void AcademicSongMakerDialog::openModels()
 {
     const QString path = QFileDialog::getOpenFileName(this, tr("Open file"), "", "Chromasound Studio Project Models (*.mdl)", nullptr, QFileDialog::DontUseNativeDialog);
 
     load(path);
 }
 
-void SongMakerDialog::saveModels()
+void AcademicSongMakerDialog::saveModels()
 {
     const QString path = QFileDialog::getSaveFileName(this, tr("Save file"), "", "Chromasound Studio Project Models (*.mdl)", nullptr, QFileDialog::DontUseNativeDialog);
 
@@ -1061,14 +1060,14 @@ void SongMakerDialog::saveModels()
     }
 }
 
-void SongMakerDialog::clearModels()
+void AcademicSongMakerDialog::clearModels()
 {
     _chordsModel = {};
     _phrasesModel = {};
     _durationsModel = {};
 }
 
-void SongMakerDialog::cpuSelected()
+void AcademicSongMakerDialog::cpuSelected()
 {
     _backend = MusicBrain::Backend::CPU;
 
@@ -1080,7 +1079,7 @@ void SongMakerDialog::cpuSelected()
     ui->actionMetal->setChecked(false);
 }
 
-void SongMakerDialog::cudaSelected()
+void AcademicSongMakerDialog::cudaSelected()
 {
     _backend = MusicBrain::Backend::CUDA;
 
@@ -1092,7 +1091,7 @@ void SongMakerDialog::cudaSelected()
     ui->actionMetal->setChecked(false);
 }
 
-void SongMakerDialog::metalSelected()
+void AcademicSongMakerDialog::metalSelected()
 {
     _backend = MusicBrain::Backend::MPS;
 
@@ -1104,7 +1103,7 @@ void SongMakerDialog::metalSelected()
     ui->actionCUDA->setChecked(false);
 }
 
-void SongMakerDialog::lossUpdated(std::vector<at::Tensor> losses)
+void AcademicSongMakerDialog::lossUpdated(std::vector<at::Tensor> losses)
 {
     std::vector<torch::Tensor> _losses;
     for (const torch::Tensor& t : losses) {
