@@ -34,12 +34,21 @@ public:
     explicit ProductionSongMakerDialog(QWidget *parent = nullptr);
     ~ProductionSongMakerDialog();
 
+    void refresh();
+
+protected:
+    void dragEnterEvent(QDragEnterEvent* event);
+    void dropEvent(QDropEvent* event);
+    void closeEvent(QCloseEvent* event);
+
 private:
     Ui::ProductionSongMakerDialog *ui;
     MainWindow* _mainWindow;
     QMovie* _claudeMovie;
     ProgressWordAnimator* _claudeTextAnimator;
     QTimer _claudeTextTimer;
+
+    void load(const QString &path);
 
 private slots:
     void instrumentDoubleClicked(QListWidgetItem *item);
@@ -48,9 +57,13 @@ private slots:
     void addClicked();
     void removeClicked();
     void okClicked();
+
+    void openEnsembleClicked();
+    void saveEnsembleClicked();
 };
 
 struct SongGenerationArgs {
+    QString style;
     QString genre;
     QString octaves;
     QStringList instruments;
@@ -72,6 +85,7 @@ protected:
     }
 
 private:
+    QString _style;
     QString _genre;
     QString _octaves;
     QStringList _instruments;

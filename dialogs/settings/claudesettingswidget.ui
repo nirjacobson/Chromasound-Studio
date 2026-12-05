@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>400</width>
-    <height>300</height>
+    <height>113</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -22,7 +22,20 @@
     </widget>
    </item>
    <item row="1" column="0">
-    <widget class="QPlainTextEdit" name="apiKeyTextEdit"/>
+    <widget class="QPlainTextEdit" name="apiKeyTextEdit">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>70</height>
+      </size>
+     </property>
+    </widget>
    </item>
   </layout>
  </widget>

@@ -1009,6 +1009,11 @@ void AcademicSongMakerDialog::dropEvent(QDropEvent *event) {
     }
 }
 
+void AcademicSongMakerDialog::closeEvent(QCloseEvent *event) {
+    MdiSubWindow* subwindow = dynamic_cast<MdiSubWindow*>(parent());
+    subwindow->close();
+}
+
 void AcademicSongMakerDialog::random()
 {
     ui->octavesComboBox->setCurrentText(ui->octavesComboBox->itemText((torch::rand(1).item().toFloat() * ui->octavesComboBox->count())));

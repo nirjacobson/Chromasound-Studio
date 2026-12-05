@@ -95,6 +95,7 @@ private:
 protected:
     void dragEnterEvent(QDragEnterEvent *event);
     void dropEvent(QDropEvent *event);
+    void closeEvent(QCloseEvent* event);
 };
 
 #endif // SONGMAKERDIALOG_H

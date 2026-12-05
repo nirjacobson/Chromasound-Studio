@@ -80,6 +80,7 @@ MainWindow::MainWindow(QWidget *parent, Application* app)
 
     QStringList filters;
     filters << "*.csp";
+    filters << "*.ens";
     filters << "*.opn";
     filters << "*.opl";
     filters << "*.opm";
@@ -1115,6 +1116,10 @@ void MainWindow::settingsTriggered()
             ui->topWidget->showUploadButton((chromasound1 == Chromasound_Studio::ChromasoundDirect ||
                                              (quantity == 2 && chromasound2 == Chromasound_Studio::ChromasoundDirect)) &&
                                             device == Chromasound_Studio::ChromasoundProDirect);
+
+            if (_productionSongMakerDialogWindow) {
+                _productionSongMakerDialog->refresh();
+            }
         });
         window->setAttribute(Qt::WA_DeleteOnClose);
         window->setWidget(_settingsDialog);
@@ -1249,7 +1254,7 @@ void MainWindow::productionSongMakerTriggered() {
         _productionSongMakerDialogWindow = window;
         _mdiArea->addSubWindow(window);
 
-        window->layout()->setSizeConstraint(QLayout::SizeConstraint::SetMinimumSize);
+        window->layout()->setSizeConstraint(QLayout::SizeConstraint::SetFixedSize);
         window->show();
     } else {
         _mdiArea->setActiveSubWindow(_productionSongMakerDialogWindow);

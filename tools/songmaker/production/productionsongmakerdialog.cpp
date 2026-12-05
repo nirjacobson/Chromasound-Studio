@@ -11,10 +11,22 @@ ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
 {
     ui->setupUi(this);
 
-    _claudeMovie = new QMovie(":/icons/claude-working.webp");
-    _claudeMovie->setScaledSize(ui->progressIconLabel->size());
-    ui->progressIconLabel->setMovie(_claudeMovie);
+    setAcceptDrops(true);
 
+    _claudeMovie = new QMovie(":/icons/claude-working.webp");
+    _claudeMovie->jumpToFrame(0);
+    QSize origSize = _claudeMovie->frameRect().size();
+    if (!origSize.isValid() || origSize.isEmpty()) {
+        origSize = _claudeMovie->currentPixmap().size();
+    }
+    int targetHeight = ui->progressIconLabel->height();
+    if (origSize.height() > 0) {
+        // Scale proportionally to fit within a box of (large width, targetHeight)
+        QSize targetSize = origSize.scaled(QWIDGETSIZE_MAX, targetHeight, Qt::KeepAspectRatio);
+        _claudeMovie->setScaledSize(targetSize);
+    }
+
+    ui->progressIconLabel->setMovie(_claudeMovie);
     _claudeTextAnimator = new ProgressWordAnimator(ui->progressTextLabel);
 
     ui->progressIconLabel->hide();
@@ -30,10 +42,11 @@ ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
     ui->upPushButton->setIcon(ui->upPushButton->style()->standardIcon(QStyle::SP_ArrowUp));
     ui->downPushButton->setIcon(ui->downPushButton->style()->standardIcon(QStyle::SP_ArrowDown));
 
-
     connect(&_claudeTextTimer, &QTimer::timeout, this, [this]() {
         _claudeTextAnimator->update();
     });
+
+    refresh();
 
     connect(ui->instrumentsListWidget, &QListWidget::itemDoubleClicked, this, &ProductionSongMakerDialog::instrumentDoubleClicked);
     connect(ui->upPushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::upClicked);
@@ -41,6 +54,10 @@ ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
     connect(ui->addPushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::addClicked);
     connect(ui->removePushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::removeClicked);
     connect(ui->okPushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::okClicked);
+    connect(ui->actionOpen, &QAction::triggered, this, &ProductionSongMakerDialog::openEnsembleClicked);
+    connect(ui->actionSave, &QAction::triggered, this, &ProductionSongMakerDialog::saveEnsembleClicked);
+    connect(ui->actionClose, &QAction::triggered, this, &QMainWindow::close);
+    ui->menubar->setNativeMenuBar(false);
 }
 
 ProductionSongMakerDialog::~ProductionSongMakerDialog()
@@ -48,6 +65,66 @@ ProductionSongMakerDialog::~ProductionSongMakerDialog()
     delete _claudeTextAnimator;
     delete _claudeMovie;
     delete ui;
+}
+
+void ProductionSongMakerDialog::refresh() {
+#ifdef Q_OS_WIN
+    QSettings settings(Chromasound_Studio::SettingsFile, QSettings::IniFormat);
+#else
+    QSettings settings(Chromasound_Studio::Organization, Chromasound_Studio::Application);
+#endif
+    QString apiKey = settings.value(Chromasound_Studio::ClaudeAPIKeyKey).toString();
+
+    ui->stackedWidget->setCurrentIndex(!apiKey.isEmpty());
+}
+
+void ProductionSongMakerDialog::dragEnterEvent(QDragEnterEvent *event) {
+    if (event->mimeData()->hasFormat("text/uri-list")) {
+        event->acceptProposedAction();
+    }
+}
+
+void ProductionSongMakerDialog::dropEvent(QDropEvent *event) {
+    QByteArray data = event->mimeData()->data("text/uri-list");
+    QString pathsString(data);
+    QStringList paths = pathsString.split("\r\n");
+    paths.removeDuplicates();
+    paths.removeAll("");
+
+    for (QString& str : paths) {
+        str = str.mid(QString("file://").length());
+        str = str.replace("%20", " ");
+#ifdef WIN32
+        str = str.startsWith('/') ? str.mid(1) : str.insert(1, ':');
+#endif
+    }
+
+    QFile file(paths.first());
+    QFileInfo fileInfo(file);
+
+    if (fileInfo.suffix() == "ens") {
+        load(paths.first());
+    }
+}
+
+void ProductionSongMakerDialog::closeEvent(QCloseEvent *event) {
+    MdiSubWindow* subwindow = dynamic_cast<MdiSubWindow*>(parent());
+    subwindow->close();
+}
+
+void ProductionSongMakerDialog::load(const QString& path) {
+    QFile ensFile(path);
+
+    if (!ensFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        throw std::runtime_error("Could not open file for reading.");
+    }
+
+    QTextStream in(&ensFile);
+    QString ensemble = in.readAll();
+    QStringList instruments = ensemble.replace("\r", "").split("\n");
+    for (const QString& instrument : instruments) {
+        ui->instrumentsListWidget->addItem(instrument);
+    }
 }
 
 void ProductionSongMakerDialog::instrumentDoubleClicked(QListWidgetItem *item)
@@ -111,8 +188,9 @@ void ProductionSongMakerDialog::okClicked() {
 
         _claudeTextTimer.stop();
         _claudeMovie->stop();
-        ui->progressIconLabel->hide();
         ui->progressTextLabel->hide();
+        ui->progressIconLabel->hide();
+        ui->okPushButton->setEnabled(true);
     });
 
     QStringList instruments;
@@ -123,6 +201,7 @@ void ProductionSongMakerDialog::okClicked() {
     }
 
     SongGenerationArgs args = {
+        ui->styleComboBox->currentText(),
         ui->genreComboBox->currentText(),
         ui->octavesComboBox->currentText(),
         instruments,
@@ -130,12 +209,43 @@ void ProductionSongMakerDialog::okClicked() {
         ui->tempoSpinBox->value()
     };
 
+    ui->okPushButton->setDisabled(true);
     _claudeTextAnimator->reset();
     ui->progressIconLabel->show();
     ui->progressTextLabel->show();
     _claudeMovie->start();
     _claudeTextTimer.start(1000/60);
+
     worker->generate_song(args);
+}
+
+void ProductionSongMakerDialog::openEnsembleClicked() {
+    QString path = QFileDialog::getOpenFileName(this, tr("Open file"), "", "Ensemble files (*.ens)", nullptr, QFileDialog::DontUseNativeDialog);
+
+    if (!path.isNull()) {
+        load(path);
+    }
+}
+
+void ProductionSongMakerDialog::saveEnsembleClicked() {
+    QString path = QFileDialog::getSaveFileName(this, tr("Save ensemble"), QString("%1.ens").arg(ui->genreComboBox->currentText()), "Ensembles (*.ens)", nullptr, QFileDialog::DontUseNativeDialog);
+
+    if (!path.isNull()) {
+        QStringList instruments;
+        for (int i = 0; i < ui->instrumentsListWidget->count(); ++i) {
+            if (QListWidgetItem *item = ui->instrumentsListWidget->item(i)) {
+                instruments.append(item->text());
+            }
+        }
+
+        QFile ensFile(path);
+        if (!ensFile.open(QIODevice::WriteOnly | QIODevice::Text)) {
+            throw std::runtime_error("Could not open file for writing.");
+        }
+        QTextStream out(&ensFile);
+        out << instruments.join("\n");
+        ensFile.close();
+    }
 }
 
 SongGenerationWorker::SongGenerationWorker(QObject *parent)
@@ -144,6 +254,7 @@ SongGenerationWorker::SongGenerationWorker(QObject *parent)
 }
 
 void SongGenerationWorker::generate_song(const SongGenerationArgs &args) {
+    _style = args.style;
     _genre = args.genre;
     _octaves = args.octaves;
     _instruments = args.instruments;
@@ -194,7 +305,8 @@ QString SongGenerationWorker::generate_file(const QString& apiKey) const {
     QTextStream in(&promptFile);
     QString prompt = in.readAll();
 
-    prompt = prompt.replace("$GENRE", _genre)
+    prompt = prompt.replace("$STYLE", _style)
+        .replace("$GENRE", _genre)
         .replace("$OCTAVES", _octaves)
         .replace("$INSTRUMENTS", _instruments.join(", "))
         .replace("$BARS", QString::number(_bars))
@@ -205,7 +317,11 @@ QString SongGenerationWorker::generate_file(const QString& apiKey) const {
 
     Json::Value payload;
     payload["model"] = "claude-opus-5-5";
-    payload["max_tokens"] = 8192;
+    payload["max_tokens"] = 65536;
+
+    Json::Value outputConfig;
+    outputConfig["effort"] = "high";
+    payload["output_config"] = outputConfig;
 
     Json::Value userMessage;
     userMessage["role"] = "user";
@@ -238,14 +354,9 @@ QString SongGenerationWorker::generate_file(const QString& apiKey) const {
     request.setOpt(new curlpp::options::PostFieldSize(static_cast<long>(requestBody.size())));
     request.setOpt(new curlpp::options::WriteStream(&responseStream));
 
-    qDebug() << prompt;
-
     request.perform();
 
     Json::Value response;
-
-    qDebug() << responseStream.str();
-
     responseStream >> response;
 
     return extract_file_id(response);
