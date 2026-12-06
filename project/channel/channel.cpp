@@ -8,12 +8,37 @@ Channel::Channel()
     setType(Type::TONE);
 }
 
+Channel::Channel(const Channel &other) {
+    _type = other._type;
+    _enabled = other._enabled;
+    _name = other._name;
+    _settings = other._settings->copy();
+}
+
+Channel::Channel(Channel &other) {
+    _type = other._type;
+    _enabled = other._enabled;
+    _name = other._name;
+    _settings = other._settings->copy();
+}
+
+Channel::Channel(Channel &&other) {
+    _type = other._type;
+    _enabled = other._enabled;
+    _name = other._name;
+    _settings = other._settings->copy();
+}
+
 Channel::Channel(const QString& name)
     : _enabled(true)
     , _name(name)
     , _settings(nullptr)
 {
     setType(Type::TONE);
+}
+
+Channel::~Channel() {
+    if (_settings) delete _settings;
 }
 
 bool Channel::enabled() const
@@ -141,4 +166,25 @@ Channel::Type Channel::channelTypeFromString(const QString& str)
     }
 
     return Channel::Type::TONE;
+}
+
+Channel & Channel::operator=(const Channel &other) {
+    _type = other._type;
+    _enabled = other._enabled;
+    _name = other._name;
+    _settings = other._settings->copy();
+}
+
+Channel & Channel::operator=(Channel &other) {
+    _type = other._type;
+    _enabled = other._enabled;
+    _name = other._name;
+    _settings = other._settings->copy();
+}
+
+Channel & Channel::operator=(Channel &&other) {
+    _type = other._type;
+    _enabled = other._enabled;
+    _name = other._name;
+    _settings = other._settings->copy();
 }

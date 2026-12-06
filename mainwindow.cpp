@@ -743,15 +743,7 @@ void MainWindow::openTriggered()
             }
         }
 
-        preLoad();
         load(path);
-        postLoad();
-
-        _channelsWidget->rebuild();
-
-        _playlistWidget->update();
-
-        setStatusMessage(QString("Opened %1.").arg(QFileInfo(path).fileName()));
     }
 }
 
@@ -1733,17 +1725,24 @@ void MainWindow::preLoad()
             delete window;
         }
     }
-
-    _app->undoStack().clear();
 }
 
 void MainWindow::load(const QString& path)
 {
-    _app->project() = BSON::decode(path);
+    LoadProjectCommand* loadCommand = new LoadProjectCommand(this, _app->project(), path);
+    _app->undoStack().push(loadCommand);
+}
 
-    QString fileName = QFileInfo(path).fileName();
+void MainWindow::loadTemplate(const QString& path)
+{
+    LoadTemplateCommand* loadCommand = new LoadTemplateCommand(this, _app->project(), path);
+    _app->undoStack().push(loadCommand);
+}
 
+void MainWindow::postLoad(const QString& statusMessage)
+{
     updateWindowTitle();
+    setStatusMessage(statusMessage);
 
     if (_app->project().showInfoOnOpen()) {
         MdiSubWindow* window = new MdiSubWindow(_mdiArea);
@@ -1761,38 +1760,12 @@ void MainWindow::load(const QString& path)
 
         _infoScreenDialogWindow = window;
     }
-}
 
-void MainWindow::loadTemplate(const QString& path)
-{
-    preLoad();
-
-    QFile file(path);
-    file.open(QIODevice::ReadOnly);
-
-    QByteArray bytes(file.readAll());
-
-    QFile tempFile(QDir::tempPath() + QDir::separator() + "file.tmp");
-    tempFile.open(QIODevice::WriteOnly);
-    tempFile.write(bytes);
-    tempFile.flush();
-    tempFile.close();
-
-    load(tempFile.fileName());
-    postLoad();
-
-    tempFile.remove();
-}
-
-void MainWindow::postLoad()
-{
     ui->topWidget->updateFromProject(_app->project());
 
     _channelsWidget->rebuild();
 
     _playlistWidget->doUpdate(_app->position(), true);
-
-    setStatusMessage("Template loaded.");
 }
 
 void MainWindow::updateWindowTitle()
@@ -1944,6 +1917,8 @@ void MainWindow::showEvent(QShowEvent*)
 
         loadPSGTemplate();
 
+        _app->undoStack().clear();
+
         _shownEver = true;
     }
 
@@ -2006,21 +1981,12 @@ void MainWindow::dropEvent(QDropEvent* event)
             }
         }
 
-        preLoad();
         load(path);
-        postLoad();
-
-        if (_channelsWindow) _channelsWidget->rebuild();
-        if (_playlistWindow) _playlistWidget->update();
-
-        setStatusMessage(QString("Opened %1.").arg(fileInfo.fileName()));
     } else if (fileInfo.suffix() == "mid") {
         _app->undoStack().push(new LoadMultiTrackMIDICommand(this, path));
 
         if (_channelsWindow) _channelsWidget->rebuild();
         doUpdate();
-
-        setStatusMessage(QString("Opened %1.").arg(fileInfo.fileName()));
     }
 }
 

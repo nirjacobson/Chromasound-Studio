@@ -608,6 +608,10 @@ set(PROJECT_SOURCES
     dialogs/settings/claudesettingswidget.h
     dialogs/settings/claudesettingswidget.cpp
     dialogs/settings/claudesettingswidget.ui
+    commands/loadprojectcommand.cpp
+    commands/loadprojectcommand.h
+    commands/loadtemplatecommand.cpp
+    commands/loadtemplatecommand.h
 )
 
 if (LINUX)

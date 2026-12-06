@@ -17,9 +17,10 @@ class Track
     public:
         Track();
         ~Track();
-        Track(Track&& o);
+        Track(Track& other);
+        Track(Track&& other);
 
-        Track& operator=(Track&& o);
+        Track& operator=(Track&& other);
 
         class Item : public GanttItem {
                 friend class BSON;
@@ -56,6 +57,8 @@ class Track
 
             public:
                 static QColor COLOR;
+                SettingsChange(SettingsChange& other);
+                SettingsChange(SettingsChange&& other);
                 SettingsChange(const float time, ChannelSettings* settings);
                 ~SettingsChange();
 

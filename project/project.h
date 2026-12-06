@@ -48,6 +48,8 @@ class Project
         };
 
         Project();
+        Project(Project& other);
+        Project(Project&& other);
         ~Project();
 
         int channelCount() const;
@@ -101,13 +103,10 @@ class Project
         const QList<Channel>& channels() const;
 
         void addChannel();
-        void addChannel(const int index, const Channel& channel);
+        void addChannel(int index, const Channel &channel);
         int indexOfChannel(const Channel& channel);
 
         bool hasPCM() const;
-
-        Project& operator=(Project&& src);
-        Project(Project&& o);
 
         Info& info();
         const Info& info() const;
@@ -130,6 +129,9 @@ class Project
 
         const QString& path() const;
         void setPath(const QString& path);
+
+        Project& operator=(Project& other);
+        Project& operator=(Project&& other);
 
     private:
         QString _path;

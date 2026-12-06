@@ -1,5 +1,7 @@
 #include "project.h"
 
+#include "formats/bson.h"
+
 Project::PlayMode Project::playMode() const
 {
     return _playMode;
@@ -301,60 +303,147 @@ bool Project::hasPCM() const
     return false;
 }
 
-Project& Project::operator=(Project&& src)
-{
-    _path = src._path;
-    _channels = src._channels;
-    _patterns = src._patterns;
-    _frontPattern = src._frontPattern;
-    _playMode = src._playMode;
+Project& Project::operator=(Project& other) {
+    _path = other._path;
+    _channels.clear();
+    qDebug() << other.patterns().first()->tracks().size();
+    for (Channel& channel : other._channels) {
+        _channels.append(Channel(channel));
+    }
+    _patterns.clear();
+    for (Pattern* pattern : other._patterns) {
+        _patterns.append(new Pattern(*pattern));
+    }
+    _frontPattern = other._frontPattern;
+    _playMode = other._playMode;
 
-    src._patterns.clear();
-
+    _playlist = other._playlist;
     _playlist._project = this;
-    _playlist = std::move(src._playlist);
+    for (Playlist::Item* item : _playlist._items) {
+        item->_project = this;
+    }
 
-    _tempo = src._tempo;
-    _beatsPerBar = src._beatsPerBar;
+    _tempo = other._tempo;
+    _beatsPerBar = other._beatsPerBar;
 
-    _lfoMode = src._lfoMode;
-    _ssgEnvelopeSettings = src._ssgEnvelopeSettings;
-    _ssgEnvelopeFreq = src._ssgEnvelopeFreq;
-    _ssgNoiseFreq = src._ssgNoiseFreq;
-    _userTone = src._userTone;
-    _pcmFile = src._pcmFile;
+    _lfoMode = other._lfoMode;
+    _ssgEnvelopeSettings = other._ssgEnvelopeSettings;
+    _ssgEnvelopeFreq = other._ssgEnvelopeFreq;
+    _ssgNoiseFreq = other._ssgNoiseFreq;
+    _userTone = other._userTone;
+    _opllType = other._opllType;
+    _pcmFile = other._pcmFile;
 
-    _info = src._info;
-    _showInfoOnOpen = src._showInfoOnOpen;
+    _info = other._info;
+    _showInfoOnOpen = other._showInfoOnOpen;
 
     return *this;
 }
 
-Project::Project(Project&& o)
+Project& Project::operator=(Project&& other)
 {
-    _path = o._path;
-    _channels = o._channels;
-    _patterns = o._patterns;
-    _frontPattern = o._frontPattern;
-    _playMode = o._playMode;
+    _path = other._path;
+    _channels.clear();
+    for (Channel& channel : other._channels) {
+        _channels.append(Channel(channel));
+    }
+    _patterns.clear();
+    for (Pattern* pattern : other._patterns) {
+        _patterns.append(new Pattern(*pattern));
+    }
+    _frontPattern = other._frontPattern;
+    _playMode = other._playMode;
 
-    o._patterns.clear();
-
+    _playlist = other._playlist;
     _playlist._project = this;
-    _playlist = std::move(o._playlist);
+    for (Playlist::Item* item : _playlist._items) {
+        item->_project = this;
+    }
 
-    _tempo = o._tempo;
-    _beatsPerBar = o._beatsPerBar;
+    _tempo = other._tempo;
+    _beatsPerBar = other._beatsPerBar;
 
-    _lfoMode = o._lfoMode;
-    _ssgEnvelopeSettings = o._ssgEnvelopeSettings;
-    _ssgEnvelopeFreq = o._ssgEnvelopeFreq;
-    _ssgNoiseFreq = o._ssgNoiseFreq;
-    _userTone = o._userTone;
-    _pcmFile = o._pcmFile;
+    _lfoMode = other._lfoMode;
+    _ssgEnvelopeSettings = other._ssgEnvelopeSettings;
+    _ssgEnvelopeFreq = other._ssgEnvelopeFreq;
+    _ssgNoiseFreq = other._ssgNoiseFreq;
+    _userTone = other._userTone;
+    _opllType = other._opllType;
+    _pcmFile = other._pcmFile;
 
-    _info = o._info;
-    _showInfoOnOpen = o._showInfoOnOpen;
+    _info = other._info;
+    _showInfoOnOpen = other._showInfoOnOpen;
+
+    return *this;
+}
+
+Project::Project(Project& other) {
+    _path = other._path;
+    _channels.clear();
+    for (Channel& channel : other._channels) {
+        _channels.append(Channel(channel));
+    }
+    _patterns.clear();
+    for (Pattern* pattern : other._patterns) {
+        _patterns.append(new Pattern(*pattern));
+    }
+    _frontPattern = other._frontPattern;
+    _playMode = other._playMode;
+
+    _playlist = other._playlist;
+    _playlist._project = this;
+    for (Playlist::Item* item : _playlist._items) {
+        item->_project = this;
+    }
+
+    _tempo = other._tempo;
+    _beatsPerBar = other._beatsPerBar;
+
+    _lfoMode = other._lfoMode;
+    _ssgEnvelopeSettings = other._ssgEnvelopeSettings;
+    _ssgEnvelopeFreq = other._ssgEnvelopeFreq;
+    _ssgNoiseFreq = other._ssgNoiseFreq;
+    _userTone = other._userTone;
+    _opllType = other._opllType;
+    _pcmFile = other._pcmFile;
+
+    _info = other._info;
+    _showInfoOnOpen = other._showInfoOnOpen;
+}
+
+Project::Project(Project&& other)
+{
+    _path = other._path;
+    _channels.clear();
+    for (Channel& channel : other._channels) {
+        _channels.append(Channel(channel));
+    }
+    _patterns.clear();
+    for (Pattern* pattern : other._patterns) {
+        _patterns.append(new Pattern(*pattern));
+    }
+    _frontPattern = other._frontPattern;
+    _playMode = other._playMode;
+
+    _playlist = other._playlist;
+    _playlist._project = this;
+    for (Playlist::Item* item : _playlist._items) {
+        item->_project = this;
+    }
+
+    _tempo = other._tempo;
+    _beatsPerBar = other._beatsPerBar;
+
+    _lfoMode = other._lfoMode;
+    _ssgEnvelopeSettings = other._ssgEnvelopeSettings;
+    _ssgEnvelopeFreq = other._ssgEnvelopeFreq;
+    _ssgNoiseFreq = other._ssgNoiseFreq;
+    _userTone = other._userTone;
+    _opllType = other._opllType;
+    _pcmFile = other._pcmFile;
+
+    _info = other._info;
+    _showInfoOnOpen = other._showInfoOnOpen;
 }
 
 Project::Info& Project::info()

@@ -2,6 +2,16 @@
 
 QColor Track::SettingsChange::COLOR(255, 128, 128);
 
+Track::SettingsChange::SettingsChange(SettingsChange &other) {
+    _time = other._time;
+    _settings = other._settings->copy();
+}
+
+Track::SettingsChange::SettingsChange(SettingsChange &&other) {
+    _time = other._time;
+    _settings = other._settings->copy();
+}
+
 Track::Track()
     : _usePianoRoll(false)
 {
@@ -20,28 +30,53 @@ Track::~Track()
         delete pc;
 }
 
-Track::Track(Track&& o)
-{
-    _items = o._items;
-    _settingsChanges = o._settingsChanges;
-    _pitchChanges = o._pitchChanges;
-    _usePianoRoll = o._usePianoRoll;
-
-    o.items().clear();
-    o.settingsChanges().clear();
-    o.pitchChanges().clear();
+Track::Track(Track &other) {
+    for (Item* item : other._items) {
+        _items.append(new Item(*item));
+    }
+    for (SettingsChange* sc : other._settingsChanges) {
+        _settingsChanges.append(new SettingsChange(*sc));
+    }
+    for (PitchChange* pc : other._pitchChanges) {
+        _pitchChanges.append(new PitchChange(*pc));
+    }
+    _usePianoRoll = other._usePianoRoll;
 }
 
-Track& Track::operator=(Track&& o)
+Track::Track(Track&& other)
 {
-    _items = o._items;
-    _settingsChanges = o._settingsChanges;
-    _pitchChanges = o._pitchChanges;
-    _usePianoRoll = o._usePianoRoll;
+    for (Item* item : other._items) {
+        _items.append(new Item(*item));
+    }
+    for (SettingsChange* sc : other._settingsChanges) {
+        _settingsChanges.append(new SettingsChange(*sc));
+    }
+    for (PitchChange* pc : other._pitchChanges) {
+        _pitchChanges.append(new PitchChange(*pc));
+    }
+    _usePianoRoll = other._usePianoRoll;
 
-    o.items().clear();
-    o.settingsChanges().clear();
-    o.pitchChanges().clear();
+    other.items().clear();
+    other.settingsChanges().clear();
+    other.pitchChanges().clear();
+}
+
+Track& Track::operator=(Track&& other)
+{
+    for (Item* item : other._items) {
+        _items.append(new Item(*item));
+    }
+    for (SettingsChange* sc : other._settingsChanges) {
+        _settingsChanges.append(new SettingsChange(*sc));
+    }
+    for (PitchChange* pc : other._pitchChanges) {
+        _pitchChanges.append(new PitchChange(*pc));
+    }
+    _usePianoRoll = other._usePianoRoll;
+
+    other.items().clear();
+    other.settingsChanges().clear();
+    other.pitchChanges().clear();
 
     return *this;
 }

@@ -6,9 +6,15 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>441</width>
-    <height>579</height>
+    <width>607</width>
+    <height>633</height>
    </rect>
+  </property>
+  <property name="sizePolicy">
+   <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+    <horstretch>0</horstretch>
+    <verstretch>0</verstretch>
+   </sizepolicy>
   </property>
   <property name="minimumSize">
    <size>
@@ -26,14 +32,32 @@
    <string>AI Songmaker</string>
   </property>
   <widget class="QWidget" name="centralwidget">
+   <property name="maximumSize">
+    <size>
+     <width>16777215</width>
+     <height>16777215</height>
+    </size>
+   </property>
    <layout class="QGridLayout" name="gridLayout_3">
+    <property name="sizeConstraint">
+     <enum>QLayout::SizeConstraint::SetFixedSize</enum>
+    </property>
     <item row="0" column="0">
      <widget class="QStackedWidget" name="stackedWidget">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
       <property name="currentIndex">
        <number>1</number>
       </property>
       <widget class="QWidget" name="page">
        <layout class="QGridLayout" name="gridLayout_2">
+        <property name="sizeConstraint">
+         <enum>QLayout::SizeConstraint::SetFixedSize</enum>
+        </property>
         <item row="0" column="0">
          <widget class="QLabel" name="label_8">
           <property name="text">
@@ -49,7 +73,7 @@
       <widget class="QWidget" name="page_2">
        <layout class="QVBoxLayout" name="verticalLayout">
         <item>
-         <layout class="QGridLayout" name="gridLayout">
+         <layout class="QGridLayout" name="gridLayout" columnstretch="0,0,1,0">
           <item row="0" column="0">
            <widget class="QLabel" name="label_9">
             <property name="text">
@@ -57,7 +81,7 @@
             </property>
            </widget>
           </item>
-          <item row="0" column="1" colspan="5">
+          <item row="0" column="1" colspan="3">
            <widget class="QComboBox" name="styleComboBox">
             <item>
              <property name="text">
@@ -123,7 +147,7 @@
             </property>
            </widget>
           </item>
-          <item row="1" column="1" colspan="5">
+          <item row="1" column="1" colspan="3">
            <widget class="QComboBox" name="genreComboBox">
             <item>
              <property name="text">
@@ -177,7 +201,7 @@
             </item>
            </widget>
           </item>
-          <item row="2" column="1" colspan="5">
+          <item row="2" column="1" colspan="3">
            <widget class="QLabel" name="label_5">
             <property name="text">
              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; color:#808080;&quot;&gt;Choose a genre of music for your song.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
@@ -191,14 +215,14 @@
             </property>
            </widget>
           </item>
-          <item row="3" column="1">
+          <item row="3" column="1" colspan="3">
            <widget class="QComboBox" name="octavesComboBox">
             <property name="editable">
              <bool>true</bool>
             </property>
            </widget>
           </item>
-          <item row="4" column="1" colspan="5">
+          <item row="4" column="1" colspan="3">
            <widget class="QLabel" name="label_3">
             <property name="text">
              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; color:#808080;&quot;&gt;Choose an octave range.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
@@ -212,7 +236,7 @@
             </property>
            </widget>
           </item>
-          <item row="5" column="1">
+          <item row="5" column="1" colspan="2">
            <widget class="QSpinBox" name="barsSpinBox">
             <property name="minimumSize">
              <size>
@@ -237,6 +261,19 @@
             </property>
            </widget>
           </item>
+          <item row="5" column="3">
+           <spacer name="horizontalSpacer_3">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>358</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
           <item row="6" column="0">
            <widget class="QLabel" name="label_7">
             <property name="text">
@@ -244,7 +281,7 @@
             </property>
            </widget>
           </item>
-          <item row="6" column="1">
+          <item row="6" column="1" colspan="2">
            <widget class="QSpinBox" name="tempoSpinBox">
             <property name="minimumSize">
              <size>
@@ -272,14 +309,58 @@
             </property>
            </widget>
           </item>
+          <item row="6" column="3">
+           <spacer name="horizontalSpacer_4">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>358</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
           <item row="7" column="0">
+           <widget class="QLabel" name="label_10">
+            <property name="text">
+             <string>Loop:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="7" column="1">
+           <widget class="QCheckBox" name="loopCheckBox">
+            <property name="text">
+             <string/>
+            </property>
+           </widget>
+          </item>
+          <item row="7" column="2" colspan="2">
+           <spacer name="horizontalSpacer_5">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>418</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QGridLayout" name="gridLayout_4">
+          <item row="0" column="0">
            <widget class="QLabel" name="label_4">
             <property name="text">
              <string>Instruments:</string>
             </property>
            </widget>
           </item>
-          <item row="8" column="0" colspan="6">
+          <item row="1" column="0" colspan="5">
            <widget class="QListWidget" name="instrumentsListWidget">
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
@@ -287,22 +368,34 @@
               <verstretch>0</verstretch>
              </sizepolicy>
             </property>
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>96</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>96</height>
+             </size>
+            </property>
            </widget>
           </item>
-          <item row="9" column="0" colspan="2">
+          <item row="2" column="0">
            <spacer name="horizontalSpacer">
             <property name="orientation">
              <enum>Qt::Orientation::Horizontal</enum>
             </property>
             <property name="sizeHint" stdset="0">
              <size>
-              <width>388</width>
+              <width>468</width>
               <height>20</height>
              </size>
             </property>
            </spacer>
           </item>
-          <item row="9" column="2">
+          <item row="2" column="1">
            <widget class="QPushButton" name="upPushButton">
             <property name="maximumSize">
              <size>
@@ -315,7 +408,7 @@
             </property>
            </widget>
           </item>
-          <item row="9" column="3">
+          <item row="2" column="2">
            <widget class="QPushButton" name="downPushButton">
             <property name="maximumSize">
              <size>
@@ -328,7 +421,7 @@
             </property>
            </widget>
           </item>
-          <item row="9" column="4">
+          <item row="2" column="3">
            <widget class="QPushButton" name="addPushButton">
             <property name="maximumSize">
              <size>
@@ -341,7 +434,7 @@
             </property>
            </widget>
           </item>
-          <item row="9" column="5">
+          <item row="2" column="4">
            <widget class="QPushButton" name="removePushButton">
             <property name="maximumSize">
              <size>
@@ -449,7 +542,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>441</width>
+     <width>607</width>
      <height>24</height>
     </rect>
    </property>

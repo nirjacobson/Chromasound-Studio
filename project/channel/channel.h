@@ -28,7 +28,11 @@ class Channel
         };
 
         Channel();
+        Channel(const Channel& other);
+        Channel(Channel& other);
+        Channel(Channel&& other);
         Channel(const QString& name);
+        ~Channel();
 
         bool enabled() const;
         void setEnabled(const bool enabled);
@@ -44,6 +48,10 @@ class Channel
 
         static QString channelTypeToString(const Channel::Type type);
         static Channel::Type channelTypeFromString(const QString& str);
+
+        Channel& operator=(const Channel& other);
+        Channel& operator=(Channel& other);
+        Channel& operator=(Channel&& other);
 
     private:
         bool _enabled;

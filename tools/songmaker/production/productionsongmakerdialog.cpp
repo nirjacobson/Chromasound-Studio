@@ -174,22 +174,35 @@ void ProductionSongMakerDialog::removeClicked()
 
 void ProductionSongMakerDialog::okClicked() {
     SongGenerationWorker* worker = new SongGenerationWorker(this);
+
     connect(worker, &SongGenerationWorker::finished, this, [this,worker]() {
         delete worker;
 
-        _mainWindow->loadEmptyTemplate();
-
-        QString filePath = QDir::temp().absoluteFilePath("song.mid");
+        QString filePath = QDir::temp().absoluteFilePath(QString("%1%2_%3bpm.mid")
+            .arg(ui->styleComboBox->currentText())
+            .arg(ui->genreComboBox->currentText())
+            .arg(QString::number(ui->tempoSpinBox->value())));
 
         LoadMultiTrackMIDICommand* loadCommand = new LoadMultiTrackMIDICommand(_mainWindow, filePath);
         _mainWindow->app()->undoStack().push(loadCommand);
-
-        QFile::remove(filePath);
+        _mainWindow->setStatusMessage("Enjoy!");
 
         _claudeTextTimer.stop();
         _claudeMovie->stop();
+
         ui->progressTextLabel->hide();
         ui->progressIconLabel->hide();
+
+        ui->styleComboBox->setEnabled(true);
+        ui->genreComboBox->setEnabled(true);
+        ui->octavesComboBox->setEnabled(true);
+        ui->barsSpinBox->setEnabled(true);
+        ui->tempoSpinBox->setEnabled(true);
+        ui->instrumentsListWidget->setEnabled(true);
+        ui->upPushButton->setEnabled(true);
+        ui->downPushButton->setEnabled(true);
+        ui->addPushButton->setEnabled(true);
+        ui->removePushButton->setEnabled(true);
         ui->okPushButton->setEnabled(true);
     });
 
@@ -206,10 +219,22 @@ void ProductionSongMakerDialog::okClicked() {
         ui->octavesComboBox->currentText(),
         instruments,
         ui->barsSpinBox->value(),
-        ui->tempoSpinBox->value()
+        ui->tempoSpinBox->value(),
+        ui->loopCheckBox->isChecked()
     };
 
+    ui->styleComboBox->setDisabled(true);
+    ui->genreComboBox->setDisabled(true);
+    ui->octavesComboBox->setDisabled(true);
+    ui->barsSpinBox->setDisabled(true);
+    ui->tempoSpinBox->setDisabled(true);
+    ui->instrumentsListWidget->setDisabled(true);
+    ui->upPushButton->setDisabled(true);
+    ui->downPushButton->setDisabled(true);
+    ui->addPushButton->setDisabled(true);
+    ui->removePushButton->setDisabled(true);
     ui->okPushButton->setDisabled(true);
+
     _claudeTextAnimator->reset();
     ui->progressIconLabel->show();
     ui->progressTextLabel->show();
@@ -260,6 +285,7 @@ void SongGenerationWorker::generate_song(const SongGenerationArgs &args) {
     _instruments = args.instruments;
     _bars = args.bars;
     _tempo = args.tempo;
+    _loop = args.loop;
 
     start();
 }
@@ -311,6 +337,8 @@ QString SongGenerationWorker::generate_file(const QString& apiKey) const {
         .replace("$INSTRUMENTS", _instruments.join(", "))
         .replace("$BARS", QString::number(_bars))
         .replace("$TEMPO", QString::number(_tempo))
+        .replace("$SHOULD_ENDING", _loop ? "should not" : "should")
+        .replace("$CAN_LOOP", _loop ? "can" : "cannot")
         .replace("\n", " ");
 
     std::string promptString = prompt.toStdString();
@@ -362,9 +390,15 @@ QString SongGenerationWorker::generate_file(const QString& apiKey) const {
     return extract_file_id(response);
 }
 
-void SongGenerationWorker::download_file(const QString& apiKey, const QString& fileId) {
+void SongGenerationWorker::download_file(const QString& apiKey, const QString& fileId) const {
     std::string downloadUrl = "https://api.anthropic.com/v1/files/" + fileId.toStdString() + "/content";
-    std::ofstream outFile(QDir::temp().absoluteFilePath("song.mid").toStdString(), std::ios::binary);
+
+    QString filePath = QDir::temp().absoluteFilePath(QString("%1%2_%3bpm.mid")
+            .arg(_style)
+            .arg(_genre)
+            .arg(QString::number(_tempo)));
+
+    std::ofstream outFile(filePath.toStdString(), std::ios::binary);
 
     std::list<std::string> baseHeaders = {
         "x-api-key: " + apiKey.toStdString(),

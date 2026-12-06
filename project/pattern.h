@@ -15,8 +15,9 @@ class Pattern
         Pattern();
         ~Pattern();
 
-        Pattern(Pattern&& o);
-        Pattern& operator=(Pattern&& o);
+        Pattern(Pattern& other);
+        Pattern(Pattern&& other);
+        Pattern& operator=(Pattern&& other);
 
         bool hasTrack(const int idx) const;
         const Track& getTrack(const int idx) const;

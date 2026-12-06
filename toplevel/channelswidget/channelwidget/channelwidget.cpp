@@ -591,7 +591,7 @@ void ChannelWidget::volumeDialChanged(const int val)
 
 void ChannelWidget::deleteTriggered()
 {
-    _app->undoStack().push(new DeleteChannelCommand(_app->window(), _app->project().getChannel(_index), _index));
+    _app->undoStack().push(new DeleteChannelCommand(_app->window(), _index));
 }
 
 void ChannelWidget::moveUpTriggered()

@@ -12,20 +12,31 @@ Pattern::~Pattern()
     }
 }
 
-Pattern::Pattern(Pattern&& o)
-{
-    _name = o._name;
-    _tracks = o._tracks;
-
-    o._tracks.clear();
+Pattern::Pattern(Pattern &other) {
+    _name = other._name;
+    for (auto it = other._tracks.begin(); it != other._tracks.end(); ++it) {
+        _tracks.insert(it.key(), new Track(**it));
+    }
 }
 
-Pattern& Pattern::operator=(Pattern&& o)
+Pattern::Pattern(Pattern&& other)
 {
-    _name = o._name;
-    _tracks = o._tracks;
+    _name = other._name;
+    for (auto it = other._tracks.begin(); it != other._tracks.end(); ++it) {
+        _tracks.insert(it.key(), new Track(**it));
+    }
 
-    o._tracks.clear();
+    other._tracks.clear();
+}
+
+Pattern& Pattern::operator=(Pattern&& other)
+{
+    _name = other._name;
+    for (auto it = other._tracks.begin(); it != other._tracks.end(); ++it) {
+        _tracks.insert(it.key(), new Track(**it));
+    }
+
+    other._tracks.clear();
 
     return *this;
 }

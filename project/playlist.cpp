@@ -77,30 +77,32 @@ Playlist::Playlist(Project* const project)
     _project = project;
 }
 
-Playlist::Playlist(Playlist&& o)
+Playlist::Playlist(Playlist&& other)
 {
-    _loopOffset = o._loopOffset;
-    _items = o._items;
-    o._items.clear();
+    _loopOffset = other._loopOffset;
+
+    for (Item* item : other._items) {
+        _items.append(new Item(*item));
+    }
+    for (LFOChange* lfoChange : other._lfoChanges) {
+        _lfoChanges.append(new LFOChange(*lfoChange));
+    }
+    for (NoiseFrequencyChange* nfc : other._noiseFreqChanges) {
+        _noiseFreqChanges.append(new NoiseFrequencyChange(*nfc));
+    }
+    for (EnvelopeFrequencyChange* efc : other._envFreqChanges) {
+        _envFreqChanges.append(new EnvelopeFrequencyChange(*efc));
+    }
+    for (EnvelopeShapeChange* esc : other._envShapeChanges) {
+        _envShapeChanges.append(new EnvelopeShapeChange(*esc));
+    }
+    for (UserToneChange* utc : other._userToneChanges) {
+        _userToneChanges.append(new UserToneChange(*utc));
+    }
 
     for (Item* item : _items) {
         item->_project = _project;
     }
-
-    _lfoChanges = o._lfoChanges;
-    o._lfoChanges.clear();
-
-    _noiseFreqChanges = o._noiseFreqChanges;
-    o._noiseFreqChanges.clear();
-
-    _envFreqChanges = o._envFreqChanges;
-    o._envFreqChanges.clear();
-
-    _envShapeChanges = o._envShapeChanges;
-    o._envShapeChanges.clear();
-
-    _userToneChanges = o._userToneChanges;
-    o._userToneChanges.clear();
 }
 
 Playlist::~Playlist()
@@ -184,23 +186,71 @@ QMap<int, float> Playlist::activePatternsAtTime(const float time) const
     return result;
 }
 
+Playlist & Playlist::operator=(Playlist& other) {
+    _loopOffset = other._loopOffset;
 
-Playlist& Playlist::operator=(Playlist&& o)
+    _items.clear();
+    _lfoChanges.clear();
+    _noiseFreqChanges.clear();
+    _envFreqChanges.clear();
+    _envShapeChanges.clear();
+    _userToneChanges.clear();
+
+    for (Item* item : other._items) {
+        _items.append(new Item(*item));
+    }
+    for (LFOChange* lfoChange : other._lfoChanges) {
+        _lfoChanges.append(new LFOChange(*lfoChange));
+    }
+    for (NoiseFrequencyChange* nfc : other._noiseFreqChanges) {
+        _noiseFreqChanges.append(new NoiseFrequencyChange(*nfc));
+    }
+    for (EnvelopeFrequencyChange* efc : other._envFreqChanges) {
+        _envFreqChanges.append(new EnvelopeFrequencyChange(*efc));
+    }
+    for (EnvelopeShapeChange* esc : other._envShapeChanges) {
+        _envShapeChanges.append(new EnvelopeShapeChange(*esc));
+    }
+    for (UserToneChange* utc : other._userToneChanges) {
+        _userToneChanges.append(new UserToneChange(*utc));
+    }
+
+    for (Item* item : _items) {
+        item->_project = _project;
+    }
+
+    return *this;
+}
+
+Playlist& Playlist::operator=(Playlist&& other)
 {
-    _loopOffset = o._loopOffset;
-    _items = o._items;
-    _lfoChanges = o._lfoChanges;
-    _noiseFreqChanges = o._noiseFreqChanges;
-    _envFreqChanges = o._envFreqChanges;
-    _envShapeChanges = o._envShapeChanges;
-    _userToneChanges = o._userToneChanges;
+    _loopOffset = other._loopOffset;
 
-    o._items.clear();
-    o._lfoChanges.clear();
-    o._noiseFreqChanges.clear();
-    o._envFreqChanges.clear();
-    o._envShapeChanges.clear();
-    o._userToneChanges.clear();
+    _items.clear();
+    _lfoChanges.clear();
+    _noiseFreqChanges.clear();
+    _envFreqChanges.clear();
+    _envShapeChanges.clear();
+    _userToneChanges.clear();
+
+    for (Item* item : other._items) {
+        _items.append(new Item(*item));
+    }
+    for (LFOChange* lfoChange : other._lfoChanges) {
+        _lfoChanges.append(new LFOChange(*lfoChange));
+    }
+    for (NoiseFrequencyChange* nfc : other._noiseFreqChanges) {
+        _noiseFreqChanges.append(new NoiseFrequencyChange(*nfc));
+    }
+    for (EnvelopeFrequencyChange* efc : other._envFreqChanges) {
+        _envFreqChanges.append(new EnvelopeFrequencyChange(*efc));
+    }
+    for (EnvelopeShapeChange* esc : other._envShapeChanges) {
+        _envShapeChanges.append(new EnvelopeShapeChange(*esc));
+    }
+    for (UserToneChange* utc : other._userToneChanges) {
+        _userToneChanges.append(new UserToneChange(*utc));
+    }
 
     for (Item* item : _items) {
         item->_project = _project;

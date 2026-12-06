@@ -21,6 +21,7 @@ class Playlist
         class Item : public GanttItem {
                 friend class BSON;
                 friend class Playlist;
+                friend class Project;
 
             public:
                 Item(Project* const project, const float time, const int pattern);
@@ -157,7 +158,7 @@ class Playlist
         };
 
         Playlist(Project* const project);
-        Playlist(Playlist&& o);
+        Playlist(Playlist&& other);
         ~Playlist();
 
         const QList<Item*>& items() const;
@@ -169,7 +170,6 @@ class Playlist
         float getLength() const;
 
         QMap<int, float> activePatternsAtTime(const float time) const;
-        Playlist& operator=(Playlist&& o);
 
         bool doesLoop() const;
         float loopOffset() const;
@@ -202,6 +202,9 @@ class Playlist
         void removeUserToneChange(const UserToneChange* utc, const bool keep = false);
 
         bool empty() const;
+
+        Playlist& operator=(Playlist& other);
+        Playlist& operator=(Playlist&& other);
     private:
         Playlist();
 

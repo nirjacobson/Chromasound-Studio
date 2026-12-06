@@ -4,10 +4,13 @@
 LoadMultiTrackMIDICommand::LoadMultiTrackMIDICommand(MainWindow* window, const QString& path)
     : _mainWindow(window)
     , _midiFilePath(path)
+    , _loadTemplateCommand(new LoadTemplateCommand(window, window->app()->project(), ":/templates/empty.csp"))
 {}
 
 LoadMultiTrackMIDICommand::~LoadMultiTrackMIDICommand()
 {
+    delete _loadTemplateCommand;
+
     for (AddTrackCommand* atc : _addTrackCommands) {
         delete atc;
     }
@@ -18,10 +21,14 @@ void LoadMultiTrackMIDICommand::undo()
     for (auto it = _addTrackCommands.rbegin(); it != _addTrackCommands.rend(); ++it) {
         (*it)->undo();
     }
+
+    _loadTemplateCommand->undo();
 }
 
 void LoadMultiTrackMIDICommand::redo()
 {
+    _loadTemplateCommand->redo();
+
     for (AddTrackCommand* atc : _addTrackCommands) {
         delete atc;
     }
@@ -71,5 +78,6 @@ void LoadMultiTrackMIDICommand::redo()
         }
 
         _mainWindow->app()->project().setTempo(midiFile.tempo());
+        _mainWindow->postLoad(QString("Opened %1.").arg(QFileInfo(_midiFilePath).fileName()));
     }
 }

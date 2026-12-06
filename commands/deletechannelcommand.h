@@ -10,17 +10,17 @@ class MainWindow;
 class DeleteChannelCommand : public QUndoCommand
 {
     public:
-        DeleteChannelCommand(MainWindow* window, const Channel& channel, const int index);
+        DeleteChannelCommand(MainWindow* window, const int index);
+
+        // QUndoCommand interface
+        void undo();
+        void redo();
+
     private:
         MainWindow* _mainWindow;
         int _index;
 
         Channel _deletedChannel;
-
-        // QUndoCommand interface
-    public:
-        void undo();
-        void redo();
 };
 
 #endif // DELETECHANNELCOMMAND_H

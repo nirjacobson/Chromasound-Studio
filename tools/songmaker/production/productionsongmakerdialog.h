@@ -69,6 +69,7 @@ struct SongGenerationArgs {
     QStringList instruments;
     int bars;
     int tempo;
+    bool loop;
 };
 
 class SongGenerationWorker : public QThread {
@@ -91,12 +92,13 @@ private:
     QStringList _instruments;
     int _bars;
     int _tempo;
+    bool _loop;
 
     static QString extract_file_id(const Json::Value& message);
     void generate_and_download_song() const;
     QString generate_file(const QString& apiKey) const;
 
-    static void download_file(const QString& apiKey, const QString& fileId);
+    void download_file(const QString& apiKey, const QString& fileId) const;
 };
 
 #endif // PRODUCTIONSONGMAKERDIALOG_H

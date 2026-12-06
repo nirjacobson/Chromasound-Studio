@@ -1,5 +1,6 @@
 Generate a MIDI file in the genre $STYLE $GENRE that is $BARS bars long, has tempo $TEMPO bpm, and has the following instruments, in order: $INSTRUMENTS.
-Each track should be written for the instrument that it's named for. All melody notes should lie in the range $OCTAVES in the octave range 3-4.
+Each track should be written for the instrument that it's named for. All melody notes should lie in the range $OCTAVES in the octave range 3-4, favoring 3.
 Include rests between notes in half of the melody tracks. One track should be for a polyphonic instrument and should only have three-note chords and no rests.
 Note velocities in a track should be 82/100 (denominator is 100, not 127) plus or minus 6/100. Notes in a chord should have the same velocity. Note velocities
-in a drum track should be no less than 90/100.
+in a drum track should be no less than 90/100. The tempo of the song should be written to a track with a 0x51 meta event. The song $SHOULD_ENDING have an ending
+that sounds final so it $CAN_LOOP loop.

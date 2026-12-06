@@ -1,7 +1,7 @@
 #include "deletechannelcommand.h"
 #include "mainwindow.h"
 
-DeleteChannelCommand::DeleteChannelCommand(MainWindow* window, const Channel& channel, const int index)
+DeleteChannelCommand::DeleteChannelCommand(MainWindow* window, const int index)
     : _mainWindow(window)
     , _index(index)
 {

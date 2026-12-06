@@ -179,25 +179,25 @@ void AcademicSongMakerDialog::okButtonClicked()
             _mainWindow->loadEmptyTemplate();
 
             AddChannelCommand* channelCommand = new AddChannelCommand(_mainWindow);
-            _mainWindow->_app->undoStack().push(channelCommand);
+            _mainWindow->app()->undoStack().push(channelCommand);
 
             _mainWindow->setChannelVolume(0, 40);
 
-            SetChannelNameCommand* channelNameCommand = new SetChannelNameCommand(_mainWindow, _mainWindow->_app->project().getChannel(0), "Chords");
-            _mainWindow->_app->undoStack().push(channelNameCommand);
+            SetChannelNameCommand* channelNameCommand = new SetChannelNameCommand(_mainWindow, _mainWindow->app()->project().getChannel(0), "Chords");
+            _mainWindow->app()->undoStack().push(channelNameCommand);
 
-            SetChannelTypeCommand* channelTypeCommand = new SetChannelTypeCommand(_mainWindow, _mainWindow->_app->project().getChannel(0), Channel::Type::FM);
-            _mainWindow->_app->undoStack().push(channelTypeCommand);
+            SetChannelTypeCommand* channelTypeCommand = new SetChannelTypeCommand(_mainWindow, _mainWindow->app()->project().getChannel(0), Channel::Type::FM);
+            _mainWindow->app()->undoStack().push(channelTypeCommand);
 
             FMChannelSettings ivoryEbondy = OPM::parseOPM(":/factory/dx100_1_1.opm")["IvoryEbony"];
-            SetFMChannelSettingsCommand* fmSettingsCommand = new SetFMChannelSettingsCommand(_mainWindow, dynamic_cast<FMChannelSettings&>(_mainWindow->_app->project().getChannel(0).settings()), ivoryEbondy);
-            _mainWindow->_app->undoStack().push(fmSettingsCommand);
+            SetFMChannelSettingsCommand* fmSettingsCommand = new SetFMChannelSettingsCommand(_mainWindow, dynamic_cast<FMChannelSettings&>(_mainWindow->app()->project().getChannel(0).settings()), ivoryEbondy);
+            _mainWindow->app()->undoStack().push(fmSettingsCommand);
 
             Track& track = _mainWindow->app()->project().getPattern(0).getTrack(0);
             ReplaceTrackItemsCommand* itemsCommand = new ReplaceTrackItemsCommand(_mainWindow, track, items);
-            _mainWindow->_app->undoStack().push(itemsCommand);
+            _mainWindow->app()->undoStack().push(itemsCommand);
 
-            _mainWindow->_app->project().getPattern(0).getTrack(0).usePianoRoll();
+            _mainWindow->app()->project().getPattern(0).getTrack(0).usePianoRoll();
 
             auto generatingWorkerPhrases = new MusicBrain::PhraseGenerationWorker(_backend);
             connect(generatingWorkerPhrases, &MusicBrain::PhraseGenerationWorker::progressUpdated, ui->taskProgressBar, &QProgressBar::setValue);
@@ -224,46 +224,46 @@ void AcademicSongMakerDialog::okButtonClicked()
                         }
 
                         AddChannelCommand* channelCommand = new AddChannelCommand(_mainWindow);
-                        _mainWindow->_app->undoStack().push(channelCommand);
+                        _mainWindow->app()->undoStack().push(channelCommand);
 
                         _mainWindow->setChannelVolume(1, 60);
 
-                        SetChannelNameCommand* channelNameCommand = new SetChannelNameCommand(_mainWindow, _mainWindow->_app->project().getChannel(1), "Melody");
-                        _mainWindow->_app->undoStack().push(channelNameCommand);
+                        SetChannelNameCommand* channelNameCommand = new SetChannelNameCommand(_mainWindow, _mainWindow->app()->project().getChannel(1), "Melody");
+                        _mainWindow->app()->undoStack().push(channelNameCommand);
 
-                        SetChannelTypeCommand* channelTypeCommand = new SetChannelTypeCommand(_mainWindow, _mainWindow->_app->project().getChannel(1), Channel::Type::FM);
-                        _mainWindow->_app->undoStack().push(channelTypeCommand);
+                        SetChannelTypeCommand* channelTypeCommand = new SetChannelTypeCommand(_mainWindow, _mainWindow->app()->project().getChannel(1), Channel::Type::FM);
+                        _mainWindow->app()->undoStack().push(channelTypeCommand);
 
                         FMChannelSettings panFloot = OPM::parseOPM(":/factory/dx100_3_2.opm")["Pan Floot"];
-                        SetFMChannelSettingsCommand* fmSettingsCommand = new SetFMChannelSettingsCommand(_mainWindow, dynamic_cast<FMChannelSettings&>(_mainWindow->_app->project().getChannel(1).settings()), panFloot);
-                        _mainWindow->_app->undoStack().push(fmSettingsCommand);
+                        SetFMChannelSettingsCommand* fmSettingsCommand = new SetFMChannelSettingsCommand(_mainWindow, dynamic_cast<FMChannelSettings&>(_mainWindow->app()->project().getChannel(1).settings()), panFloot);
+                        _mainWindow->app()->undoStack().push(fmSettingsCommand);
 
                         Track& track = _mainWindow->app()->project().getPattern(1).getTrack(1);
                         ReplaceTrackItemsCommand* itemsCommand = new ReplaceTrackItemsCommand(_mainWindow, track, items);
-                        _mainWindow->_app->undoStack().push(itemsCommand);
-                        _mainWindow->_app->project().getPattern(1).getTrack(1).usePianoRoll();
+                        _mainWindow->app()->undoStack().push(itemsCommand);
+                        _mainWindow->app()->project().getPattern(1).getTrack(1).usePianoRoll();
 
                         QString path = QFile(ui->drumTrackComboBox->currentText()).exists()
                                            ? ui->drumTrackComboBox->currentText()
                                            : _drumkitsPaths[ui->drumTrackComboBox->currentText()];
 
                         channelCommand = new AddChannelCommand(_mainWindow);
-                        _mainWindow->_app->undoStack().push(channelCommand);
+                        _mainWindow->app()->undoStack().push(channelCommand);
 
-                        channelNameCommand = new SetChannelNameCommand(_mainWindow, _mainWindow->_app->project().getChannel(2), "Drums");
-                        _mainWindow->_app->undoStack().push(channelNameCommand);
+                        channelNameCommand = new SetChannelNameCommand(_mainWindow, _mainWindow->app()->project().getChannel(2), "Drums");
+                        _mainWindow->app()->undoStack().push(channelNameCommand);
 
-                        channelTypeCommand = new SetChannelTypeCommand(_mainWindow, _mainWindow->_app->project().getChannel(2), Channel::Type::PCM);
-                        _mainWindow->_app->undoStack().push(channelTypeCommand);
+                        channelTypeCommand = new SetChannelTypeCommand(_mainWindow, _mainWindow->app()->project().getChannel(2), Channel::Type::PCM);
+                        _mainWindow->app()->undoStack().push(channelTypeCommand);
 
-                        SetProjectPCMFileCommand* pcmFileCommand = new SetProjectPCMFileCommand(_mainWindow, _mainWindow->_app->project(), ":/factory/drums.rom");
-                        _mainWindow->_app->undoStack().push(pcmFileCommand);
+                        SetProjectPCMFileCommand* pcmFileCommand = new SetProjectPCMFileCommand(_mainWindow, _mainWindow->app()->project(), ":/factory/drums.rom");
+                        _mainWindow->app()->undoStack().push(pcmFileCommand);
 
                         QString tempFilePath = QDir::homePath() + "/" + ".tmp";
                         QFile (":/factory/drums.lay").copy(tempFilePath);
-                        SetPCMChannelCommand* pcmChannelCommand = new SetPCMChannelCommand(_mainWindow, _mainWindow->_app->project().getChannel(2), *BSON::decodePCMLayout(tempFilePath));
+                        SetPCMChannelCommand* pcmChannelCommand = new SetPCMChannelCommand(_mainWindow, _mainWindow->app()->project().getChannel(2), *BSON::decodePCMLayout(tempFilePath));
                         QFile(tempFilePath).remove();
-                        _mainWindow->_app->undoStack().push(pcmChannelCommand);
+                        _mainWindow->app()->undoStack().push(pcmChannelCommand);
 
                         QFile midFile = QFile(path);
                         MIDIFile mfile(midFile);
@@ -286,8 +286,8 @@ void AcademicSongMakerDialog::okButtonClicked()
 
                             Track& track = _mainWindow->app()->project().getPattern(2).getTrack(2);
                             ReplaceTrackItemsCommand* itemsCommand = new ReplaceTrackItemsCommand(_mainWindow, track, drumItems);
-                            _mainWindow->_app->undoStack().push(itemsCommand);
-                            _mainWindow->_app->project().getPattern(2).getTrack(2).usePianoRoll();
+                            _mainWindow->app()->undoStack().push(itemsCommand);
+                            _mainWindow->app()->project().getPattern(2).getTrack(2).usePianoRoll();
                         }
 
                         int chordsMelodySum =  items.last()->time() + items.last()->duration();
@@ -298,30 +298,30 @@ void AcademicSongMakerDialog::okButtonClicked()
                             for (int i = 0; i < drumsSum / chordsMelodySum; i++) {
                                 AddPlaylistItemCommand* playlistCommand1 = new AddPlaylistItemCommand(_mainWindow, _mainWindow->app()->project().playlist(), i * chordsMelodySum, 0);
                                 AddPlaylistItemCommand* playlistCommand2 = new AddPlaylistItemCommand(_mainWindow, _mainWindow->app()->project().playlist(), i * chordsMelodySum, 1);
-                                _mainWindow->_app->undoStack().push(playlistCommand1);
-                                _mainWindow->_app->undoStack().push(playlistCommand2);
+                                _mainWindow->app()->undoStack().push(playlistCommand1);
+                                _mainWindow->app()->undoStack().push(playlistCommand2);
                             }
                             AddPlaylistItemCommand* playlistCommand3 = new AddPlaylistItemCommand(_mainWindow, _mainWindow->app()->project().playlist(), 0, 2);
-                            _mainWindow->_app->undoStack().push(playlistCommand3);
+                            _mainWindow->app()->undoStack().push(playlistCommand3);
                         } else if (chordsMelodySum == drumsSum) {
                             AddPlaylistItemCommand* playlistCommand1 = new AddPlaylistItemCommand(_mainWindow, _mainWindow->app()->project().playlist(), 0, 0);
                             AddPlaylistItemCommand* playlistCommand2 = new AddPlaylistItemCommand(_mainWindow, _mainWindow->app()->project().playlist(), 0, 1);
                             AddPlaylistItemCommand* playlistCommand3 = new AddPlaylistItemCommand(_mainWindow, _mainWindow->app()->project().playlist(), 0, 2);
-                            _mainWindow->_app->undoStack().push(playlistCommand1);
-                            _mainWindow->_app->undoStack().push(playlistCommand2);
-                            _mainWindow->_app->undoStack().push(playlistCommand3);
+                            _mainWindow->app()->undoStack().push(playlistCommand1);
+                            _mainWindow->app()->undoStack().push(playlistCommand2);
+                            _mainWindow->app()->undoStack().push(playlistCommand3);
                         } else {
                             AddPlaylistItemCommand* playlistCommand1 = new AddPlaylistItemCommand(_mainWindow, _mainWindow->app()->project().playlist(), 0, 0);
                             AddPlaylistItemCommand* playlistCommand2 = new AddPlaylistItemCommand(_mainWindow, _mainWindow->app()->project().playlist(), 0, 1);
-                            _mainWindow->_app->undoStack().push(playlistCommand1);
-                            _mainWindow->_app->undoStack().push(playlistCommand2);
+                            _mainWindow->app()->undoStack().push(playlistCommand1);
+                            _mainWindow->app()->undoStack().push(playlistCommand2);
                             for (int i = 0; i < chordsMelodySum / drumsSum; i++) {
                                 AddPlaylistItemCommand* playlistCommand3 = new AddPlaylistItemCommand(_mainWindow, _mainWindow->app()->project().playlist(), i * drumsSum, 2);
-                                _mainWindow->_app->undoStack().push(playlistCommand3);
+                                _mainWindow->app()->undoStack().push(playlistCommand3);
                             }
                         }
 
-                        _mainWindow->_app->project().playlist().setLoopOffset(0);
+                        _mainWindow->app()->project().playlist().setLoopOffset(0);
                         _mainWindow->setPlayMode(Project::PlayMode::SONG);
 
 

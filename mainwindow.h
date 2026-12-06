@@ -54,6 +54,8 @@
 #include "commands/setprojecttempocommand.h"
 #include "commands/setprojectbeatsperbarcommand.h"
 #include "commands/setprojectmodecommand.h"
+#include "commands/loadprojectcommand.h"
+#include "commands/loadtemplatecommand.h"
 
 #include "toplevel/browser/filesystemmodel.h"
 #include "toplevel/browser/sortfilterproxymodel.h"
@@ -68,7 +70,9 @@ class MainWindow : public QMainWindow
 {
         Q_OBJECT
 
-    friend class AcademicSongMakerDialog;
+    friend class LoadProjectCommand;
+    friend class LoadTemplateCommand;
+    friend class LoadMultiTrackMIDICommand;
 
     public:
         MainWindow(QWidget *parent = nullptr, Application* app = nullptr);
@@ -81,6 +85,7 @@ class MainWindow : public QMainWindow
         void addChannel();
         int getChannelVolume(const int index);
         void setChannelVolume(const int index, const int volume);
+        void setPlayMode(const Project::PlayMode mode);
 
         void movePatternUp(const int index);
         void movePatternDown(const int index);
@@ -93,6 +98,7 @@ class MainWindow : public QMainWindow
         void channelSettingsUpdated();
 
         void setChannelType(Channel& channel, const Channel::Type type);
+        void setStatusMessage(const QString& message);
 
         Application* app();
 
@@ -255,11 +261,9 @@ class MainWindow : public QMainWindow
         void preLoad();
         void load(const QString& path);
         void loadTemplate(const QString& path);
-        void postLoad();
+        void postLoad(const QString& statusMessage);
 
         void updateWindowTitle();
-        void setStatusMessage(const QString& message);
-        void setPlayMode(const Project::PlayMode mode);
 
         // QWidget interface
     protected:
