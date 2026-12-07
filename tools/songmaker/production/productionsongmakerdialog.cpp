@@ -54,6 +54,7 @@ ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
     connect(ui->addPushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::addClicked);
     connect(ui->removePushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::removeClicked);
     connect(ui->okPushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::okClicked);
+    connect(ui->menuFile, &QMenu::aboutToShow, this, &ProductionSongMakerDialog::fileMenuAboutToShow);
     connect(ui->actionOpen, &QAction::triggered, this, &ProductionSongMakerDialog::openEnsembleClicked);
     connect(ui->actionSave, &QAction::triggered, this, &ProductionSongMakerDialog::saveEnsembleClicked);
     connect(ui->actionClose, &QAction::triggered, this, &QMainWindow::close);
@@ -242,6 +243,17 @@ void ProductionSongMakerDialog::okClicked() {
     _claudeTextTimer.start(1000/60);
 
     worker->generate_song(args);
+}
+
+void ProductionSongMakerDialog::fileMenuAboutToShow() {
+    ui->actionOpen->setVisible(ui->stackedWidget->currentIndex() > 0);
+    ui->actionSave->setVisible(ui->stackedWidget->currentIndex() > 0);
+    for (QAction *action : ui->menuFile->actions()) {
+        if (action->isSeparator()) {
+            action->setVisible(ui->stackedWidget->currentIndex() > 0);
+            break;
+        }
+    }
 }
 
 void ProductionSongMakerDialog::openEnsembleClicked() {

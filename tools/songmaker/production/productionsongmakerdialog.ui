@@ -51,15 +51,18 @@
        </sizepolicy>
       </property>
       <property name="currentIndex">
-       <number>1</number>
+       <number>0</number>
       </property>
       <widget class="QWidget" name="page">
        <layout class="QGridLayout" name="gridLayout_2">
-        <property name="sizeConstraint">
-         <enum>QLayout::SizeConstraint::SetFixedSize</enum>
-        </property>
         <item row="0" column="0">
          <widget class="QLabel" name="label_8">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
           <property name="text">
            <string>Please provide your &lt;b&gt;Claude API key&lt;/b&gt; in the &lt;b&gt;Settings&lt;/b&gt;.</string>
           </property>
@@ -72,6 +75,9 @@
       </widget>
       <widget class="QWidget" name="page_2">
        <layout class="QVBoxLayout" name="verticalLayout">
+        <property name="sizeConstraint">
+         <enum>QLayout::SizeConstraint::SetFixedSize</enum>
+        </property>
         <item>
          <layout class="QGridLayout" name="gridLayout" columnstretch="0,0,1,0">
           <item row="0" column="0">

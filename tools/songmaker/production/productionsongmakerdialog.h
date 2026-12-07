@@ -57,6 +57,7 @@ private slots:
     void addClicked();
     void removeClicked();
     void okClicked();
+    void fileMenuAboutToShow();
 
     void openEnsembleClicked();
     void saveEnsembleClicked();
