@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>607</width>
+    <width>633</width>
     <height>633</height>
    </rect>
   </property>
@@ -334,6 +334,9 @@
             <property name="text">
              <string/>
             </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
            </widget>
           </item>
           <item row="7" column="2" colspan="2">
@@ -542,7 +545,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>607</width>
+     <width>633</width>
      <height>24</height>
     </rect>
    </property>
