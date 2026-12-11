@@ -21,7 +21,6 @@ ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
     }
     int targetHeight = ui->progressIconLabel->height();
     if (origSize.height() > 0) {
-        // Scale proportionally to fit within a box of (large width, targetHeight)
         QSize targetSize = origSize.scaled(QWIDGETSIZE_MAX, targetHeight, Qt::KeepAspectRatio);
         _claudeMovie->setScaledSize(targetSize);
     }
@@ -47,6 +46,8 @@ ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
     });
 
     refresh();
+
+    connect(this, &ProductionSongMakerDialog::finished, this, &ProductionSongMakerDialog::didFinish);
 
     connect(ui->instrumentsListWidget, &QListWidget::itemDoubleClicked, this, &ProductionSongMakerDialog::instrumentDoubleClicked);
     connect(ui->upPushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::upClicked);
@@ -174,55 +175,12 @@ void ProductionSongMakerDialog::removeClicked()
 }
 
 void ProductionSongMakerDialog::okClicked() {
-    SongGenerationWorker* worker = new SongGenerationWorker(this);
-
-    connect(worker, &SongGenerationWorker::finished, this, [this,worker]() {
-        delete worker;
-
-        QString filePath = QDir::temp().absoluteFilePath(QString("%1%2_%3bpm.mid")
-            .arg(ui->styleComboBox->currentText())
-            .arg(ui->genreComboBox->currentText())
-            .arg(QString::number(ui->tempoSpinBox->value())));
-
-        LoadMultiTrackMIDICommand* loadCommand = new LoadMultiTrackMIDICommand(_mainWindow, filePath);
-        _mainWindow->app()->undoStack().push(loadCommand);
-        _mainWindow->setStatusMessage("Enjoy!");
-
-        _claudeTextTimer.stop();
-        _claudeMovie->stop();
-
-        ui->progressTextLabel->hide();
-        ui->progressIconLabel->hide();
-
-        ui->styleComboBox->setEnabled(true);
-        ui->genreComboBox->setEnabled(true);
-        ui->octavesComboBox->setEnabled(true);
-        ui->barsSpinBox->setEnabled(true);
-        ui->tempoSpinBox->setEnabled(true);
-        ui->instrumentsListWidget->setEnabled(true);
-        ui->upPushButton->setEnabled(true);
-        ui->downPushButton->setEnabled(true);
-        ui->addPushButton->setEnabled(true);
-        ui->removePushButton->setEnabled(true);
-        ui->okPushButton->setEnabled(true);
-    });
-
-    QStringList instruments;
-    for (int i = 0; i < ui->instrumentsListWidget->count(); ++i) {
-        if (QListWidgetItem *item = ui->instrumentsListWidget->item(i)) {
-            instruments.append(item->text());
-        }
-    }
-
-    SongGenerationArgs args = {
-        ui->styleComboBox->currentText(),
-        ui->genreComboBox->currentText(),
-        ui->octavesComboBox->currentText(),
-        instruments,
-        ui->barsSpinBox->value(),
-        ui->tempoSpinBox->value(),
-        ui->loopCheckBox->isChecked()
-    };
+#ifdef Q_OS_WIN
+    QSettings settings(Chromasound_Studio::SettingsFile, QSettings::IniFormat);
+#else
+    QSettings settings(Chromasound_Studio::Organization, Chromasound_Studio::Application);
+#endif
+    QString apiKey = settings.value(Chromasound_Studio::ClaudeAPIKeyKey).toString();
 
     ui->styleComboBox->setDisabled(true);
     ui->genreComboBox->setDisabled(true);
@@ -242,7 +200,7 @@ void ProductionSongMakerDialog::okClicked() {
     _claudeMovie->start();
     _claudeTextTimer.start(1000/60);
 
-    worker->generate_song(args);
+    generate_file(apiKey);
 }
 
 void ProductionSongMakerDialog::fileMenuAboutToShow() {
@@ -285,45 +243,49 @@ void ProductionSongMakerDialog::saveEnsembleClicked() {
     }
 }
 
-SongGenerationWorker::SongGenerationWorker(QObject *parent)
-    : QThread(parent) {
+void ProductionSongMakerDialog::didFinish(bool success) {
+    if (success) {
+        QString filePath = QDir::temp().absoluteFilePath(QString("%1%2_%3bpm.mid")
+                .arg(ui->styleComboBox->currentText())
+                .arg(ui->genreComboBox->currentText())
+                .arg(QString::number(ui->tempoSpinBox->value()))
+                .replace("/", ""));
 
+        LoadMultiTrackMIDICommand* loadCommand = new LoadMultiTrackMIDICommand(_mainWindow, filePath);
+        _mainWindow->app()->undoStack().push(loadCommand);
+        _mainWindow->setStatusMessage("Enjoy!");
+    }
+
+    _claudeTextTimer.stop();
+    _claudeMovie->stop();
+
+    ui->progressTextLabel->hide();
+    ui->progressIconLabel->hide();
+
+    ui->styleComboBox->setEnabled(true);
+    ui->genreComboBox->setEnabled(true);
+    ui->octavesComboBox->setEnabled(true);
+    ui->barsSpinBox->setEnabled(true);
+    ui->tempoSpinBox->setEnabled(true);
+    ui->instrumentsListWidget->setEnabled(true);
+    ui->upPushButton->setEnabled(true);
+    ui->downPushButton->setEnabled(true);
+    ui->addPushButton->setEnabled(true);
+    ui->removePushButton->setEnabled(true);
+    ui->okPushButton->setEnabled(true);
 }
 
-void SongGenerationWorker::generate_song(const SongGenerationArgs &args) {
-    _style = args.style;
-    _genre = args.genre;
-    _octaves = args.octaves;
-    _instruments = args.instruments;
-    _bars = args.bars;
-    _tempo = args.tempo;
-    _loop = args.loop;
-
-    start();
-}
-
-void SongGenerationWorker::generate_and_download_song() const {
-#ifdef Q_OS_WIN
-    QSettings settings(Chromasound_Studio::SettingsFile, QSettings::IniFormat);
-#else
-    QSettings settings(Chromasound_Studio::Organization, Chromasound_Studio::Application);
-#endif
-    QString apiKey = settings.value(Chromasound_Studio::ClaudeAPIKeyKey).toString();
-
-    download_file(apiKey, generate_file(apiKey));
-}
-
-QString SongGenerationWorker::extract_file_id(const Json::Value& message) {
-    const Json::Value& contentArray = message["content"];
+QString ProductionSongMakerDialog::extract_file_id(const QJsonDocument &message) {
+    const QJsonArray& contentArray = message["content"].toArray();
 
     for (const auto& block : contentArray) {
-        if (block["type"].asString() == "bash_code_execution_tool_result") {
-            const Json::Value& innerContent = block["content"];
-            if (innerContent["type"].asString() == "bash_code_execution_result" &&
+        if (block.toObject()["type"].toString() == "bash_code_execution_tool_result") {
+            const QJsonObject& innerContent = block.toObject()["content"].toObject();
+            if (innerContent["type"].toString() == "bash_code_execution_result" &&
                 innerContent["content"].isArray()) {
-                for (const auto& outputItem : innerContent["content"]) {
-                    if (outputItem.isMember("file_id")) {
-                        return QString::fromStdString(outputItem["file_id"].asString());
+                for (const auto& outputItem : innerContent["content"].toArray()) {
+                    if (outputItem.toObject().contains("file_id")) {
+                        return outputItem.toObject()["file_id"].toString();
                     }
                 }
             }
@@ -333,97 +295,141 @@ QString SongGenerationWorker::extract_file_id(const Json::Value& message) {
     return "";
 }
 
-QString SongGenerationWorker::generate_file(const QString& apiKey) const {
+void ProductionSongMakerDialog::generate_file(const QString &apiKey) {
     QFile promptFile(":/prompts/makesong.txt");
 
     if (!promptFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-       throw std::runtime_error("Could not open file for reading.");
+        throw std::runtime_error("Could not open file for reading.");
     }
 
     QTextStream in(&promptFile);
     QString prompt = in.readAll();
 
-    prompt = prompt.replace("$STYLE", _style)
-        .replace("$GENRE", _genre)
-        .replace("$OCTAVES", _octaves)
-        .replace("$INSTRUMENTS", _instruments.join(", "))
-        .replace("$BARS", QString::number(_bars))
-        .replace("$TEMPO", QString::number(_tempo))
-        .replace("$SHOULD_ENDING", _loop ? "should not" : "should")
-        .replace("$CAN_LOOP", _loop ? "can" : "cannot")
+    QStringList instruments;
+    for (int i = 0; i < ui->instrumentsListWidget->count(); ++i) {
+        if (QListWidgetItem *item = ui->instrumentsListWidget->item(i)) {
+            instruments.append(item->text());
+        }
+    }
+
+    prompt = prompt.replace("$STYLE", ui->styleComboBox->currentText())
+        .replace("$GENRE", ui->genreComboBox->currentText())
+        .replace("$OCTAVES", ui->octavesComboBox->currentText())
+        .replace("$INSTRUMENTS", instruments.join(", "))
+        .replace("$BARS", QString::number(ui->barsSpinBox->value()))
+        .replace("$TEMPO", QString::number(ui->tempoSpinBox->value()))
+        .replace("$SHOULD_ENDING", ui->loopCheckBox->isChecked() ? "should not" : "should")
+        .replace("$CAN_LOOP", ui->loopCheckBox->isChecked() ? "can" : "cannot")
         .replace("\n", " ");
 
-    std::string promptString = prompt.toStdString();
+    auto* manager = new QNetworkAccessManager();
 
-    Json::Value payload;
-    payload["model"] = "claude-opus-5-5";
-    payload["max_tokens"] = 65536;
+    QUrl url("https://api.anthropic.com/v1/messages");
+    QNetworkRequest request(url);
+    request.setRawHeader("x-api-key", apiKey.toStdString().c_str());
+    request.setRawHeader("anthropic-version", "2026-10-21");
+    request.setRawHeader("content-type", "application/json");
 
-    Json::Value outputConfig;
+    QJsonObject json;
+    json["model"] = "claude-opus-5-5";
+    json["max_tokens"] = 65536;
+
+    QJsonObject outputConfig;
     outputConfig["effort"] = "high";
-    payload["output_config"] = outputConfig;
+    json["output_config"] = outputConfig;
 
-    Json::Value userMessage;
+    QJsonObject userMessage;
     userMessage["role"] = "user";
-    userMessage["content"] = promptString.c_str();
-    payload["messages"].append(userMessage);
+    userMessage["content"] = prompt.toStdString().c_str();
 
-    Json::Value codeExecTool;
+    QJsonArray messages;
+    messages.append(userMessage);
+    json["messages"] = messages;
+
+    QJsonObject codeExecTool;
     codeExecTool["type"] = "code_execution_20260521";
     codeExecTool["name"] = "code_execution";
-    payload["tools"].append(codeExecTool);
 
-    Json::StreamWriterBuilder writer;
-    writer["indentation"] = "";
-    std::string requestBody = Json::writeString(writer, payload);
+    QJsonArray tools;
+    tools.append(codeExecTool);
+    json["tools"] = tools;
 
-    std::list<std::string> baseHeaders = {
-        "x-api-key: " + apiKey.toStdString(),
-        "anthropic-version: 2026-10-21"
-    };
+    QByteArray payload = QJsonDocument(json).toJson(QJsonDocument::Compact);
 
-    std::list<std::string> postHeaders = baseHeaders;
-    postHeaders.push_back("content-type: application/json");
+    QNetworkReply* reply = manager->post(request, payload);
 
-    curlpp::Easy request;
-    std::stringstream responseStream;
+    QObject::connect(reply, &QNetworkReply::finished,[this, reply, manager, apiKey] {
+        if (reply->error() == QNetworkReply::NoError) {
+            QByteArray responseData = reply->readAll();
+            QJsonDocument responseDoc = QJsonDocument::fromJson(responseData);
+            QString fileId = extract_file_id(responseDoc);
 
-    request.setOpt(new curlpp::options::Url("https://api.anthropic.com/v1/messages"));
-    request.setOpt(new curlpp::options::HttpHeader(postHeaders));
-    request.setOpt(new curlpp::options::PostFields(requestBody));
-    request.setOpt(new curlpp::options::PostFieldSize(static_cast<long>(requestBody.size())));
-    request.setOpt(new curlpp::options::WriteStream(&responseStream));
+            download_file(apiKey, fileId);
+        } else {
+            QMessageBox::critical(this, tr("Error"),
+                tr("An error occurred while asking Claude to generate the song."));
+            emit finished(false);
+        }
 
-    request.perform();
 
-    Json::Value response;
-    responseStream >> response;
-
-    return extract_file_id(response);
+        reply->deleteLater();
+        manager->deleteLater();
+    });
 }
 
-void SongGenerationWorker::download_file(const QString& apiKey, const QString& fileId) const {
-    std::string downloadUrl = "https://api.anthropic.com/v1/files/" + fileId.toStdString() + "/content";
+void ProductionSongMakerDialog::download_file(const QString &apiKey, const QString &fileId) {
+    if (fileId.isEmpty()) {
+        QMessageBox::critical(this, tr("Error"),
+            tr("For some reason, Claude did not generate the song. Please try again."));
+        emit finished(false);
+        return;
+    }
+
+    auto* manager = new QNetworkAccessManager();
+
+    QUrl url("https://api.anthropic.com/v1/files/" + fileId + "/content");
+    QNetworkRequest request(url);
+    request.setRawHeader("x-api-key", apiKey.toStdString().c_str());
+    request.setRawHeader("anthropic-version", "2026-10-21");
+    request.setRawHeader("Accept", "application/octet-stream");
 
     QString filePath = QDir::temp().absoluteFilePath(QString("%1%2_%3bpm.mid")
-            .arg(_style)
-            .arg(_genre)
-            .arg(QString::number(_tempo)));
+            .arg(ui->styleComboBox->currentText())
+            .arg(ui->genreComboBox->currentText())
+            .arg(QString::number(ui->tempoSpinBox->value()))
+            .replace("/", ""));
 
-    std::ofstream outFile(filePath.toStdString(), std::ios::binary);
+    QFile* file = new QFile(filePath);
+    if (!file->open(QIODevice::WriteOnly)) {
+        QMessageBox::critical(this, tr("Error"),
+            tr("An error occurred while trying to create the song file locally."));
+        emit finished(false);
+        return;
+    }
 
-    std::list<std::string> baseHeaders = {
-        "x-api-key: " + apiKey.toStdString(),
-        "anthropic-version: 2026-10-21"
-    };
+    QNetworkReply* reply = manager->get(request);
 
-    curlpp::Easy request;
+    QObject::connect(reply, &QNetworkReply::readyRead, [reply, file]() {
+        if (file->isOpen()) {
+            file->write(reply->readAll());
+        }
+    });
 
-    request.setOpt(new curlpp::options::Url(downloadUrl));
-    request.setOpt(new curlpp::options::HttpHeader(baseHeaders));
-    request.setOpt(new curlpp::options::WriteStream(&outFile));
+    QObject::connect(reply, &QNetworkReply::finished, [this, reply, file]() {
+        if (reply->error() == QNetworkReply::NoError) {
+            file->flush();
+            file->close();
+        } else {
+            QMessageBox::critical(this, tr("Error"),
+                tr("An error occurred while trying to download the song from Claude."));
+            file->close();
+            file->remove();
+        }
 
-    request.perform();
+        emit finished(reply->error() == QNetworkReply::NoError);
 
-    outFile.close();
+        file->deleteLater();
+        reply->deleteLater();
+    });
+
 }

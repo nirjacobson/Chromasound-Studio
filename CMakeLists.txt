@@ -41,8 +41,8 @@ if (NOT APPLE AND
 endif()
 
 find_package(Torch REQUIRED)
-find_package(QT NAMES Qt6 REQUIRED COMPONENTS Widgets Svg)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Svg)
+find_package(QT NAMES Qt6 REQUIRED COMPONENTS Widgets Svg Network)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Svg Network)
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 
@@ -678,10 +678,8 @@ if (LINUX)
     if (LINUX_CUDA)
         target_link_libraries(Chromasound-Studio PRIVATE Qt${QT_VERSION_MAJOR}::Widgets
                 Qt${QT_VERSION_MAJOR}::Svg
+                Qt${QT_VERSION_MAJOR}::Network
                 bson-1.0
-                curl
-                curlpp
-                jsoncpp
                 portaudio
                 portmidi
                 ${TORCH_LIBRARIES}
@@ -690,10 +688,8 @@ if (LINUX)
     else()
         target_link_libraries(Chromasound-Studio PRIVATE Qt${QT_VERSION_MAJOR}::Widgets
                 Qt${QT_VERSION_MAJOR}::Svg
+                Qt${QT_VERSION_MAJOR}::Network
                 bson-1.0
-                curl
-                curlpp
-                jsoncpp
                 portaudio
                 portmidi
                 ${TORCH_LIBRARIES}
