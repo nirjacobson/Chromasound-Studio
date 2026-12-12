@@ -8,6 +8,7 @@ MainWindow::MainWindow(QWidget *parent, Application* app)
     , _midiInput(MIDIInput::instance())
     , _channelsWindow(nullptr)
     , _playlistWindow(nullptr)
+    , _presetsWindow(nullptr)
     , _settingsDialogWindow(nullptr)
     , _styleDialogWindow(nullptr)
     , _opnImportDialogWindow(nullptr)
@@ -130,6 +131,8 @@ MainWindow::MainWindow(QWidget *parent, Application* app)
 
     connect(_mdiArea, &MdiArea::viewModeChanged, this, &MainWindow::mdiViewModeChanged);
 
+    connect(ui->menuView, &QMenu::aboutToShow, this, &MainWindow::viewMenuAboutToShow);
+
     connect(ui->actionEmptyProject, &QAction::triggered, this, &MainWindow::loadEmptyTemplate);
     connect(&_actionPSG, &QAction::triggered, this, &MainWindow::loadPSGTemplate);
     connect(&_actionFM4, &QAction::triggered, this, &MainWindow::loadFM4Template);
@@ -151,6 +154,7 @@ MainWindow::MainWindow(QWidget *parent, Application* app)
     connect(ui->actionStyles, &QAction::triggered, this, &MainWindow::stylesTriggered);
     connect(ui->actionChannels, &QAction::triggered, this, &MainWindow::showChannelsWindow);
     connect(ui->actionPlaylist, &QAction::triggered, this, &MainWindow::showPlaylistWindow);
+    connect(ui->actionPresets, &QAction::triggered, this, &MainWindow::showPresetsWindow);
     connect(ui->actionOPN, &QAction::triggered, this, &MainWindow::opnImportTriggered);
     connect(ui->actionOPL, &QAction::triggered, this, &MainWindow::oplImportTriggered);
     connect(ui->actionMediaPlayer, &QAction::triggered, this, &MainWindow::playerTriggered);
@@ -1421,6 +1425,29 @@ void MainWindow::showPlaylistWindow()
     }
 }
 
+void MainWindow::showPresetsWindow() {
+    if (_presetsWindow == nullptr) {
+        _presetsWidget = new PresetsWidget(this, _app);
+
+        MdiSubWindow* presetsWindow = new MdiSubWindow(_mdiArea);
+        connect(presetsWindow, &MdiSubWindow::closed, this, [&]() {
+            _presetsWindow = nullptr;
+        });
+        presetsWindow->setAttribute(Qt::WA_DeleteOnClose);
+        presetsWindow->setWidget(_presetsWidget);
+
+        if (_mdiArea->viewMode() == QMdiArea::SubWindowView) {
+            presetsWindow->layout()->setSizeConstraint(QLayout::SizeConstraint::SetFixedSize);
+        }
+
+        _mdiArea->addSubWindow(presetsWindow);
+        presetsWindow->show();
+        _presetsWindow = presetsWindow;
+    } else {
+        _mdiArea->setActiveSubWindow(_presetsWindow);
+    }
+}
+
 void MainWindow::showWindow(QWidget *widget, bool resizable) {
     auto it = std::ranges::find_if(_otherWindows.begin(), _otherWindows.end(), [widget](MdiSubWindow* w) {
         return w->widget() == widget;
@@ -1449,6 +1476,18 @@ void MainWindow::showWindow(QWidget *widget, bool resizable) {
     } else {
         _mdiArea->setActiveSubWindow(*it);
     }
+}
+
+void MainWindow::viewMenuAboutToShow() {
+
+#ifdef Q_OS_WIN
+    QSettings settings(Chromasound_Studio::SettingsFile, QSettings::IniFormat);
+#else
+    QSettings settings(Chromasound_Studio::Organization, Chromasound_Studio::Application);
+#endif
+    QString supportPackPath = settings.value(Chromasound_Studio::SupportPackPathKey).toString();
+
+    ui->actionPresets->setVisible(!supportPackPath.isEmpty());
 }
 
 void MainWindow::mdiViewModeChanged(const QString& viewMode)

@@ -612,6 +612,12 @@ set(PROJECT_SOURCES
     commands/loadprojectcommand.h
     commands/loadtemplatecommand.cpp
     commands/loadtemplatecommand.h
+    dialogs/settings/supportpacksettingswidget.h
+    dialogs/settings/supportpacksettingswidget.cpp
+    dialogs/settings/supportpacksettingswidget.ui
+    toplevel/presetswidget/presetswidget.h
+    toplevel/presetswidget/presetswidget.cpp
+    toplevel/presetswidget/presetswidget.ui
 )
 
 if (LINUX)

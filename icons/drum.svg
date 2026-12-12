@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <defs>
+    <!-- three solid panels, split at the lugs (x=5.5 and x=10.5) -->
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1e88e5"/>
+      <stop offset="0.3077" stop-color="#1e88e5"/>
+      <stop offset="0.3077" stop-color="#f3ecd9"/>
+      <stop offset="0.6923" stop-color="#f3ecd9"/>
+      <stop offset="0.6923" stop-color="#ffc400"/>
+      <stop offset="1" stop-color="#ffc400"/>
+    </linearGradient>
+    <!-- cylindrical shading laid over the wrap -->
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+      <stop offset="0.3" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.2"/>
+    </linearGradient>
+    <!-- chrome hoops -->
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#546e7a"/>
+      <stop offset="0.35" stop-color="#cfd8dc"/>
+      <stop offset="0.7" stop-color="#78909c"/>
+      <stop offset="1" stop-color="#37474f"/>
+    </linearGradient>
+    <!-- drumhead -->
+    <radialGradient id="head" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#f7f9fc"/>
+      <stop offset="1" stop-color="#b8c6d6"/>
+    </radialGradient>
+    <!-- wooden sticks -->
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4893a"/>
+      <stop offset="1" stop-color="#9c5a1f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sticks -->
+  <g stroke="url(#wood)" stroke-width="1.4" stroke-linecap="round">
+    <line x1="1.5" y1="1.5" x2="5.3" y2="6"/>
+    <line x1="14.5" y1="1.5" x2="10.7" y2="6"/>
+  </g>
+  <circle cx="5.4" cy="6.3" r="1" fill="#f0b46a"/>
+  <circle cx="10.6" cy="6.3" r="1" fill="#f0b46a"/>
+
+  <!-- shell -->
+  <path d="M1.5 8.5 V13 A6.5 2 0 0 0 14.5 13 V8.5 Z" fill="url(#shell)"/>
+  <path d="M1.5 8.5 V13 A6.5 2 0 0 0 14.5 13 V8.5 Z" fill="url(#shade)"/>
+
+  <!-- lugs -->
+  <g stroke="#90a4ae" stroke-width="1">
+    <line x1="5.5" y1="10.5" x2="5.5" y2="14.5"/>
+    <line x1="10.5" y1="10.5" x2="10.5" y2="14.5"/>
+  </g>
+
+  <!-- bottom hoop -->
+  <path d="M1.5 13 A6.5 2 0 0 0 14.5 13" fill="none" stroke="url(#chrome)" stroke-width="1.2"/>
+
+  <!-- head with top hoop -->
+  <ellipse cx="8" cy="8.5" rx="6.5" ry="2" fill="url(#head)" stroke="url(#chrome)" stroke-width="1.2"/>
+</svg>

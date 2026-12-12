@@ -4,11 +4,12 @@
 #include <fstream>
 
 #include <QMainWindow>
-#include <QListWidgetItem>
+#include <QTreeWidgetItem>
 #include <QMovie>
 #include <QThread>
 #include <QTimer>
 #include <QFontDatabase>
+#include <QDirIterator>
 
 #include <QCoreApplication>
 #include <QNetworkAccessManager>
@@ -59,10 +60,14 @@ private:
     void download_file(const QString& apiKey, const QString& fileId);
 
 private slots:
-    void instrumentDoubleClicked(QListWidgetItem *item);
+    void instrumentDoubleClicked(QTreeWidgetItem *item, int column);
+    void drumClicked();
     void upClicked();
     void downClicked();
     void addClicked();
+    void addPresetClicked();
+    void instrumentSelectionChanged(const QItemSelection &selected, const QItemSelection &deselected);
+    void presetSelectionChanged(const QItemSelection &selected, const QItemSelection &deselected);
     void removeClicked();
     void okClicked();
     void fileMenuAboutToShow();

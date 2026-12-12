@@ -1184,6 +1184,7 @@
         <file>factory/drums.rom</file>
         <file>icons/cpu.png</file>
         <file>icons/cuda.svg</file>
+        <file>icons/drum.svg</file>
         <file>icons/metal.png</file>
         <file>icons/notation/clefs/bass.svg</file>
         <file>icons/notation/clefs/treble.svg</file>

@@ -17,6 +17,7 @@
 #include "toplevel/channelswidget/channelswidget.h"
 #include "psg/noisewidget.h"
 #include "toplevel/playlistwidget/playlistwidget.h"
+#include "toplevel/presetswidget/presetswidget.h"
 #include "toplevel/browser/filesystemtreeview.h"
 #include "toplevel/topwidget/midipadsdialog.h"
 #include "dialogs/pianorollwidget/pianorollwidget.h"
@@ -154,8 +155,11 @@ class MainWindow : public QMainWindow
 
         void showChannelsWindow();
         void showPlaylistWindow();
+        void showPresetsWindow();
 
         void showWindow(QWidget* widget, bool resizable = true);
+
+        void viewMenuAboutToShow();
 
         void mdiViewModeChanged(const QString& viewMode);
 
@@ -195,9 +199,11 @@ class MainWindow : public QMainWindow
 
         ChannelsWidget* _channelsWidget;
         PlaylistWidget* _playlistWidget;
+        PresetsWidget* _presetsWidget;
 
         MdiSubWindow* _channelsWindow;
         MdiSubWindow* _playlistWindow;
+        MdiSubWindow* _presetsWindow;
 
         QMap<int, QList<MdiSubWindow*>> _channelWindows;
 

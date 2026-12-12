@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
-    <height>600</height>
+    <width>443</width>
+    <height>330</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -16,12 +16,22 @@
   <widget class="QWidget" name="centralwidget">
    <layout class="QGridLayout" name="gridLayout">
     <item row="0" column="0" colspan="2">
+     <widget class="QLabel" name="label">
+      <property name="text">
+       <string>Drop a .VGM or .OPM file to scan for FM patches.</string>
+      </property>
+     </widget>
+    </item>
+    <item row="1" column="0" colspan="2">
      <widget class="TableView" name="patchTableView"/>
     </item>
-    <item row="1" column="0">
+    <item row="2" column="0">
      <spacer name="horizontalSpacer">
       <property name="orientation">
-       <enum>Qt::Horizontal</enum>
+       <enum>Qt::Orientation::Horizontal</enum>
+      </property>
+      <property name="sizeType">
+       <enum>QSizePolicy::Policy::Preferred</enum>
       </property>
       <property name="sizeHint" stdset="0">
        <size>
@@ -31,7 +41,7 @@
       </property>
      </spacer>
     </item>
-    <item row="1" column="1">
+    <item row="2" column="1">
      <layout class="QHBoxLayout" name="horizontalLayout_2">
       <item>
        <widget class="QLabel" name="sendLabel">
@@ -58,6 +68,9 @@
         </item>
         <item>
          <widget class="QSpinBox" name="channelSpinBox">
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+          </property>
           <property name="minimum">
            <number>1</number>
           </property>
@@ -81,8 +94,8 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>800</width>
-     <height>20</height>
+     <width>443</width>
+     <height>24</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">

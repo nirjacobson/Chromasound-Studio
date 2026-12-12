@@ -40,6 +40,27 @@ ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
 
     ui->upPushButton->setIcon(ui->upPushButton->style()->standardIcon(QStyle::SP_ArrowUp));
     ui->downPushButton->setIcon(ui->downPushButton->style()->standardIcon(QStyle::SP_ArrowDown));
+    ui->addPresetPushButton->setIcon(ui->addPresetPushButton->style()->standardIcon(QStyle::SP_ArrowLeft));
+
+    ui->instrumentsTreeWidget->hideColumn(1);
+    ui->presetsTreeWidget->hideColumn(1);
+
+    OPLL::Type opllType = _mainWindow->app()->project().opllType();
+    QStringList opllInstruments = OPLL::patches(opllType);
+
+    for (int i = 0; i < opllInstruments.count(); i++) {
+        QTreeWidgetItem* child = new QTreeWidgetItem(ui->presetsTreeWidget->topLevelItem(0));
+        child->setText(0, opllInstruments[i]);
+        child->setText(1, QString("Melody/%1").arg(i));
+        ui->presetsTreeWidget->topLevelItem(0)->addChild(child);
+    }
+
+    QTreeWidgetItem* last = ui->presetsTreeWidget->topLevelItem(ui->presetsTreeWidget->topLevelItemCount() - 1);
+    last->setIcon(0, QIcon(":/icons/drum.svg"));
+    for (int j = 0; j < last->childCount(); ++j) {
+        QTreeWidgetItem *child = last->child(j);
+        child->setIcon(0, QIcon(":/icons/drum.svg"));
+    }
 
     connect(&_claudeTextTimer, &QTimer::timeout, this, [this]() {
         _claudeTextAnimator->update();
@@ -49,10 +70,14 @@ ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
 
     connect(this, &ProductionSongMakerDialog::finished, this, &ProductionSongMakerDialog::didFinish);
 
-    connect(ui->instrumentsListWidget, &QListWidget::itemDoubleClicked, this, &ProductionSongMakerDialog::instrumentDoubleClicked);
+    connect(ui->instrumentsTreeWidget, &QTreeWidget::itemDoubleClicked, this, &ProductionSongMakerDialog::instrumentDoubleClicked);
+    connect(ui->instrumentsTreeWidget->selectionModel(), &QItemSelectionModel::selectionChanged, this, &ProductionSongMakerDialog::instrumentSelectionChanged);
+    connect(ui->presetsTreeWidget->selectionModel(), &QItemSelectionModel::selectionChanged, this, &ProductionSongMakerDialog::presetSelectionChanged);
+    connect(ui->drumPushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::drumClicked);
     connect(ui->upPushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::upClicked);
     connect(ui->downPushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::downClicked);
     connect(ui->addPushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::addClicked);
+    connect(ui->addPresetPushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::addPresetClicked);
     connect(ui->removePushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::removeClicked);
     connect(ui->okPushButton, &QPushButton::clicked, this, &ProductionSongMakerDialog::okClicked);
     connect(ui->menuFile, &QMenu::aboutToShow, this, &ProductionSongMakerDialog::fileMenuAboutToShow);
@@ -123,54 +148,107 @@ void ProductionSongMakerDialog::load(const QString& path) {
 
     QTextStream in(&ensFile);
     QString ensemble = in.readAll();
-    QStringList instruments = ensemble.replace("\r", "").split("\n");
+    QStringList instruments = ensemble.replace("\r", "").split("\n\n");
     for (const QString& instrument : instruments) {
-        ui->instrumentsListWidget->addItem(instrument);
+        QStringList instrumentParts = instrument.split("\n");
+        bool drum = instrumentParts[0] == "Drum";
+        QString name = instrumentParts[drum ? 1 : 0];
+        QString accessor = instrumentParts.length() > (drum ? 2 : 1) ? instrumentParts[drum ? 2 : 1] : "";
+
+        QTreeWidgetItem* item = new QTreeWidgetItem(ui->instrumentsTreeWidget);
+        if (drum) {
+            item->setIcon(0, QIcon(":/icons/drum.svg"));
+        }
+        item->setText(0, name);
+        item->setText(1, accessor);
+
+        ui->instrumentsTreeWidget->addTopLevelItem(item);
     }
 }
 
-void ProductionSongMakerDialog::instrumentDoubleClicked(QListWidgetItem *item)
+void ProductionSongMakerDialog::instrumentDoubleClicked(QTreeWidgetItem *item, int column)
 {
-    ui->instrumentsListWidget->editItem(item);
+    ui->instrumentsTreeWidget->editItem(item, column);
+}
+
+void ProductionSongMakerDialog::drumClicked() {
+    if (!ui->instrumentsTreeWidget->selectedItems().isEmpty()) {
+        if (ui->instrumentsTreeWidget->selectedItems().at(0)->icon(0).isNull()) {
+            for (auto& item : ui->instrumentsTreeWidget->selectedItems()) {
+                item->setIcon(0, QIcon(":/icons/drum.svg"));
+            }
+        } else {
+            for (auto& item : ui->instrumentsTreeWidget->selectedItems()) {
+                item->setIcon(0, QIcon());
+            }
+        }
+    }
 }
 
 void ProductionSongMakerDialog::upClicked()
 {
-    if (ui->instrumentsListWidget->count() > 1) {
-        int currentRow = ui->instrumentsListWidget->currentRow();
+    if (ui->instrumentsTreeWidget->topLevelItemCount() > 1) {
+        int currentRow = ui->instrumentsTreeWidget->currentIndex().row();
         if (currentRow > 0) {
-            QListWidgetItem* item = ui->instrumentsListWidget->takeItem(currentRow);
-            ui->instrumentsListWidget->insertItem(currentRow - 1, item);
-            ui->instrumentsListWidget->setCurrentRow(currentRow - 1);
+            QTreeWidgetItem* item = ui->instrumentsTreeWidget->takeTopLevelItem(currentRow);
+            ui->instrumentsTreeWidget->insertTopLevelItem(currentRow - 1, item);
+            QModelIndex index = ui->instrumentsTreeWidget->currentIndex();
+            index = index.model()->index(currentRow - 1, index.column(), index.parent());
+            ui->instrumentsTreeWidget->setCurrentIndex(index);
         }
     }
 }
 
 void ProductionSongMakerDialog::downClicked()
 {
-    if (ui->instrumentsListWidget->count() > 1) {
-        int currentRow = ui->instrumentsListWidget->currentRow();
-        if (currentRow >= 0 && currentRow < ui->instrumentsListWidget->count() - 1) {
-            QListWidgetItem* item = ui->instrumentsListWidget->takeItem(currentRow);
-            ui->instrumentsListWidget->insertItem(currentRow + 1, item);
-            ui->instrumentsListWidget->setCurrentRow(currentRow + 1);
+    if (ui->instrumentsTreeWidget->topLevelItemCount() > 1) {
+        int currentRow = ui->instrumentsTreeWidget->currentIndex().row();
+        if (currentRow >= 0 && currentRow < ui->instrumentsTreeWidget->topLevelItemCount() - 1) {
+            QTreeWidgetItem* item = ui->instrumentsTreeWidget->takeTopLevelItem(currentRow);
+            ui->instrumentsTreeWidget->insertTopLevelItem(currentRow + 1, item);
+            QModelIndex index = ui->instrumentsTreeWidget->currentIndex();
+            index = index.model()->index(currentRow + 1, index.column(), index.parent());
+            ui->instrumentsTreeWidget->setCurrentIndex(index);
         }
     }
 }
 
 void ProductionSongMakerDialog::addClicked()
 {
-    QListWidgetItem* newItem = new QListWidgetItem();
-    newItem->setText("[Instrument name]");
+    QTreeWidgetItem* newItem = new QTreeWidgetItem(ui->instrumentsTreeWidget);
+    newItem->setText(0, "[Instrument name]");
     newItem->setFlags(Qt::ItemIsSelectable | Qt::ItemIsEditable | Qt::ItemIsDragEnabled | Qt::ItemIsUserCheckable | Qt::ItemIsEnabled);
-    ui->instrumentsListWidget->insertItem(ui->instrumentsListWidget->count(), newItem);
+    ui->instrumentsTreeWidget->insertTopLevelItem(ui->instrumentsTreeWidget->topLevelItemCount(), newItem);
+}
+
+void ProductionSongMakerDialog::addPresetClicked() {
+    for (auto& item : ui->presetsTreeWidget->selectedItems()) {
+        QStringList values;
+        for (int col = 0; col < item->columnCount(); ++col) {
+            values.append(item->text(col));
+        }
+
+        QTreeWidgetItem* newItem = new QTreeWidgetItem(ui->instrumentsTreeWidget, values, item->type());
+        newItem->setIcon(0, item->icon(0));
+        newItem->setFlags(Qt::ItemIsSelectable | Qt::ItemIsEditable | Qt::ItemIsDragEnabled | Qt::ItemIsUserCheckable | Qt::ItemIsEnabled);
+        ui->instrumentsTreeWidget->addTopLevelItem(newItem);
+    }
+}
+
+void ProductionSongMakerDialog::instrumentSelectionChanged(const QItemSelection &selected,
+    const QItemSelection &deselected) {
+    ui->drumPushButton->setDisabled(ui->instrumentsTreeWidget->selectedItems().empty());
+}
+
+void ProductionSongMakerDialog::presetSelectionChanged(const QItemSelection &selected, const QItemSelection &deselected) {
+    ui->addPresetPushButton->setDisabled(ui->presetsTreeWidget->selectedItems().empty());
 }
 
 void ProductionSongMakerDialog::removeClicked()
 {
-    if (ui->instrumentsListWidget->selectedItems().size() == 1) {
-        int currentRow = ui->instrumentsListWidget->currentRow();
-        ui->instrumentsListWidget->takeItem(currentRow);
+    if (ui->instrumentsTreeWidget->selectedItems().size() == 1) {
+        int currentRow = ui->instrumentsTreeWidget->currentIndex().row();
+        ui->instrumentsTreeWidget->takeTopLevelItem(currentRow);
     }
 }
 
@@ -187,7 +265,7 @@ void ProductionSongMakerDialog::okClicked() {
     ui->octavesComboBox->setDisabled(true);
     ui->barsSpinBox->setDisabled(true);
     ui->tempoSpinBox->setDisabled(true);
-    ui->instrumentsListWidget->setDisabled(true);
+    ui->instrumentsTreeWidget->setDisabled(true);
     ui->upPushButton->setDisabled(true);
     ui->downPushButton->setDisabled(true);
     ui->addPushButton->setDisabled(true);
@@ -223,13 +301,17 @@ void ProductionSongMakerDialog::openEnsembleClicked() {
 }
 
 void ProductionSongMakerDialog::saveEnsembleClicked() {
-    QString path = QFileDialog::getSaveFileName(this, tr("Save ensemble"), QString("%1.ens").arg(ui->genreComboBox->currentText()), "Ensembles (*.ens)", nullptr, QFileDialog::DontUseNativeDialog);
+    QString path = QFileDialog::getSaveFileName(this, tr("Save ensemble"), QString("%1%2.ens").arg(ui->styleComboBox->currentText()).arg(ui->genreComboBox->currentText()), "Ensembles (*.ens)", nullptr, QFileDialog::DontUseNativeDialog);
 
     if (!path.isNull()) {
+        QStringList drum;
         QStringList instruments;
-        for (int i = 0; i < ui->instrumentsListWidget->count(); ++i) {
-            if (QListWidgetItem *item = ui->instrumentsListWidget->item(i)) {
-                instruments.append(item->text());
+        QStringList accessors;
+        for (int i = 0; i < ui->instrumentsTreeWidget->topLevelItemCount(); ++i) {
+            if (QTreeWidgetItem *item = ui->instrumentsTreeWidget->topLevelItem(i)) {
+                drum.append(!item->icon(0).isNull() ? "Drum" : "");
+                instruments.append(item->text(0));
+                accessors.append(item->text(1));
             }
         }
 
@@ -238,7 +320,18 @@ void ProductionSongMakerDialog::saveEnsembleClicked() {
             throw std::runtime_error("Could not open file for writing.");
         }
         QTextStream out(&ensFile);
-        out << instruments.join("\n");
+
+        for (int i = 0; i < instruments.size(); i++) {
+            if (!drum.at(i).isEmpty()) {
+                out << drum.at(i) << Qt::endl;
+            }
+            out << instruments.at(i) << Qt::endl;
+            out << accessors.at(i) << Qt::endl;
+            if (i < instruments.size() - 1) {
+                out << Qt::endl;
+            }
+        }
+
         ensFile.close();
     }
 }
@@ -253,6 +346,86 @@ void ProductionSongMakerDialog::didFinish(bool success) {
 
         LoadMultiTrackMIDICommand* loadCommand = new LoadMultiTrackMIDICommand(_mainWindow, filePath);
         _mainWindow->app()->undoStack().push(loadCommand);
+
+#ifdef Q_OS_WIN
+        QSettings settings(Chromasound_Studio::SettingsFile, QSettings::IniFormat);
+#else
+        QSettings settings(Chromasound_Studio::Organization, Chromasound_Studio::Application);
+#endif
+        QString supportPackPath = settings.value(Chromasound_Studio::SupportPackPathKey).toString();
+
+        if (supportPackPath.isEmpty()) {
+            return;
+        }
+
+        bool loadedPCMROM = false;
+
+        for (int i = 0; i < ui->instrumentsTreeWidget->topLevelItemCount(); i++) {
+            QTreeWidgetItem* item = ui->instrumentsTreeWidget->topLevelItem(i);
+            QString accessor = item->text(1);
+            if (item->icon(0).isNull() && accessor.isEmpty()) {
+                continue;
+            }
+
+            QString container = accessor.left(accessor.indexOf(('/')));
+            QString patch = accessor.mid(accessor.indexOf('/')+1);
+
+            Channel& channel = _mainWindow->app()->project().getChannel(i);
+
+            if (!item->icon(0).isNull()) {
+                if (!loadedPCMROM) {
+                    QStringList matchingFiles;
+                    QDirIterator it(supportPackPath,
+                                    {"drums.rom"},
+                                    QDir::Files | QDir::NoDotAndDotDot,
+                                    QDirIterator::Subdirectories);
+
+                    if (!it.hasNext()) {
+                        continue;
+                    }
+
+                    _mainWindow->app()->undoStack().push(new SetProjectPCMFileCommand(_mainWindow, _mainWindow->app()->project(), it.next()));
+
+                    loadedPCMROM = true;
+                }
+
+                QStringList matchingFiles;
+                QDirIterator it(supportPackPath,
+                                {"drums.lay"},
+                                QDir::Files | QDir::NoDotAndDotDot,
+                                QDirIterator::Subdirectories);
+
+                if (!it.hasNext()) {
+                    continue;
+                }
+
+                PCMChannelSettings* newSettings = BSON::decodePCMLayout(it.next());
+                _mainWindow->app()->undoStack().push(new SetChannelTypeCommand(_mainWindow, channel, Channel::Type::PCM));
+                _mainWindow->app()->undoStack().push(new SetPCMChannelSettingsCommand(_mainWindow, dynamic_cast<PCMChannelSettings&>(channel.settings()), *newSettings));
+                delete newSettings;
+            } else if (container == "Melody") {
+                MelodyChannelSettings newSettings;
+                newSettings.setPatch(patch.toInt());
+
+                _mainWindow->app()->undoStack().push(new SetChannelTypeCommand(_mainWindow, channel, Channel::Type::MELODY));
+                _mainWindow->app()->undoStack().push(new EditMelodyChannelSettingsCommand(_mainWindow, dynamic_cast<MelodyChannelSettings&>(channel.settings()), newSettings));
+            } else if (container.endsWith(".opm")) {
+                QStringList matchingFiles;
+                QDirIterator it(supportPackPath,
+                                {container},
+                                QDir::Files | QDir::NoDotAndDotDot,
+                                QDirIterator::Subdirectories);
+
+                if (!it.hasNext()) {
+                    continue;
+                }
+
+                auto patches = OPM::parseOPM(it.next());
+
+                _mainWindow->app()->undoStack().push(new SetFMChannelCommand(_mainWindow, channel, patches[patch.toStdString()], channel.name()));
+            }
+        }
+
         _mainWindow->setStatusMessage("Enjoy!");
     }
 
@@ -267,7 +440,7 @@ void ProductionSongMakerDialog::didFinish(bool success) {
     ui->octavesComboBox->setEnabled(true);
     ui->barsSpinBox->setEnabled(true);
     ui->tempoSpinBox->setEnabled(true);
-    ui->instrumentsListWidget->setEnabled(true);
+    ui->instrumentsTreeWidget->setEnabled(true);
     ui->upPushButton->setEnabled(true);
     ui->downPushButton->setEnabled(true);
     ui->addPushButton->setEnabled(true);
@@ -306,9 +479,13 @@ void ProductionSongMakerDialog::generate_file(const QString &apiKey) {
     QString prompt = in.readAll();
 
     QStringList instruments;
-    for (int i = 0; i < ui->instrumentsListWidget->count(); ++i) {
-        if (QListWidgetItem *item = ui->instrumentsListWidget->item(i)) {
-            instruments.append(item->text());
+    QStringList percussion;
+    for (int i = 0; i < ui->instrumentsTreeWidget->topLevelItemCount(); ++i) {
+        if (QTreeWidgetItem *item = ui->instrumentsTreeWidget->topLevelItem(i)) {
+            instruments.append(item->text(0));
+            if (!item->icon(0).isNull()) {
+                percussion.append(item->text(0));
+            }
         }
     }
 
@@ -316,6 +493,7 @@ void ProductionSongMakerDialog::generate_file(const QString &apiKey) {
         .replace("$GENRE", ui->genreComboBox->currentText())
         .replace("$OCTAVES", ui->octavesComboBox->currentText())
         .replace("$INSTRUMENTS", instruments.join(", "))
+        .replace("$PERCUSSION", percussion.join(", "))
         .replace("$BARS", QString::number(ui->barsSpinBox->value()))
         .replace("$TEMPO", QString::number(ui->tempoSpinBox->value()))
         .replace("$SHOULD_ENDING", ui->loopCheckBox->isChecked() ? "should not" : "should")

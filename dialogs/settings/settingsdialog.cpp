@@ -42,6 +42,7 @@ void SettingsDialog::accepted()
     settings.setValue(Chromasound_Studio::Chromasound2Key, ui->chromasoundLayoutWidget->chromasound2());
     settings.setValue(Chromasound_Studio::OutputDeviceKey, ui->emulatorOutputDeviceWidget->outputDevice());
     settings.setValue(Chromasound_Studio::ClaudeAPIKeyKey, ui->claudeSettingsWidget->apiKey());
+    settings.setValue(Chromasound_Studio::SupportPackPathKey, ui->supportPackSettingsWidget->path());
 
     emit done();
 
