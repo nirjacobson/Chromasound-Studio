@@ -1,6 +1,8 @@
 #include "presetswidget.h"
 
+#include <QFile>
 #include <QPushButton>
+#include <QXmlStreamReader>
 
 #include "ui_presetswidget.h"
 #include "commands/addchannelcommand.h"
@@ -13,6 +15,7 @@ PresetsWidget::PresetsWidget(QWidget *parent, Application* app)
     ui->setupUi(this);
 
     ui->presetsTreeWidget->hideColumn(1);
+    loadPresets();
 
     OPLL::Type opllType = _app->project().opllType();
     QStringList opllInstruments = OPLL::patches(opllType);
@@ -37,6 +40,48 @@ PresetsWidget::PresetsWidget(QWidget *parent, Application* app)
 PresetsWidget::~PresetsWidget()
 {
     delete ui;
+}
+
+void PresetsWidget::loadPresets()
+{
+    QFile file(":/toplevel/presetswidget/presets.xml");
+    if (!file.open(QIODevice::ReadOnly)) {
+        qWarning() << "Could not open" << file.fileName() << file.errorString();
+        return;
+    }
+
+    QXmlStreamReader xml(&file);
+    QTreeWidgetItem* parent = ui->presetsTreeWidget->invisibleRootItem();
+
+    while (!xml.atEnd()) {
+        xml.readNext();
+
+        const bool folder = xml.name() == QLatin1String("folder");
+        if (!folder && xml.name() != QLatin1String("preset")) {
+            continue;
+        }
+
+        if (xml.isStartElement()) {
+            const QXmlStreamAttributes attributes = xml.attributes();
+
+            QTreeWidgetItem* item = new QTreeWidgetItem(parent);
+            item->setText(0, attributes.value("name").toString());
+            item->setText(1, attributes.value("accessor").toString());
+
+            // Folders can't be selected (and therefore sent) unless marked otherwise
+            if (folder && attributes.value("selectable") != QLatin1String("true")) {
+                item->setFlags(item->flags() & ~Qt::ItemIsSelectable);
+            }
+
+            parent = item;
+        } else if (xml.isEndElement()) {
+            parent = parent->parent() ? parent->parent() : ui->presetsTreeWidget->invisibleRootItem();
+        }
+    }
+
+    if (xml.hasError()) {
+        qWarning() << "Error reading" << file.fileName() << xml.errorString();
+    }
 }
 
 void PresetsWidget::sendClicked() {

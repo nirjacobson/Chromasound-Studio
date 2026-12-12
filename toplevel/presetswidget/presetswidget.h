@@ -30,6 +30,8 @@ private:
     Ui::PresetsWidget *ui;
     Application* _app;
 
+    void loadPresets();
+
 private slots:
     void sendClicked();
 };

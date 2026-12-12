@@ -1,0 +1,574 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<presets>
+    <folder name="Melody"/>
+    <folder name="Yamaha DX-100">
+        <folder name="Normal Mode">
+            <folder name="Piano">
+                <preset name="IvoryEbony Piano" accessor="dx100_1_1.opm/IvoryEbony"/>
+                <preset name="Upright Piano" accessor="dx100_1_1.opm/Uprt piano"/>
+                <preset name="Honkey Tonk Piano" accessor="dx100_1_1.opm/HonkeyTonk"/>
+                <preset name="Elec. Grand Piano" accessor="dx100_1_1.opm/Elec Grand"/>
+                <preset name="Piano Bells" accessor="dx100_1_1.opm/Pianobells"/>
+                <preset name="Acoustic Electric Piano" accessor="dx100_1_1.opm/Acous Elec"/>
+            </folder>
+            <folder name="Electric Piano">
+                <preset name="Old Electro Piano" accessor="dx100_1_1.opm/OldElectro"/>
+                <preset name="New Electro Piano" accessor="dx100_1_1.opm/NewElectro"/>
+                <preset name="High Tines Electric Piano" accessor="dx100_1_2.opm/High Tines"/>
+                <preset name="Electric Wood Piano" accessor="dx100_1_2.opm/Wood Piano"/>
+                <preset name="Vibrabelle Piano" accessor="dx100_1_2.opm/Vibrabelle"/>
+                <preset name="Brass Electric Piano" accessor="dx100_1_2.opm/Pianobrass"/>
+            </folder>
+            <folder name="Organ">
+                <preset name="Jazz Organ" accessor="dx100_1_2.opm/Jazz Organ"/>
+                <preset name="Ham n Eggs Organ" accessor="dx100_1_2.opm/Ham n Eggs"/>
+                <preset name="Club Organ" accessor="dx100_1_2.opm/Club Organ"/>
+                <preset name="Tease Organ" accessor="dx100_1_2.opm/Tease"/>
+                <preset name="Gentle Pipe Organ" accessor="dx100_1_3.opm/GentlePipe"/>
+                <preset name="Full Ranks Organ" accessor="dx100_1_3.opm/Full Ranks"/>
+            </folder>
+            <folder name="Plucked Strings">
+                <preset name="Pluck Guitar" accessor="dx100_1_3.opm/Plukguitar"/>
+                <preset name="Soft Harp" accessor="dx100_1_3.opm/Soft Harp"/>
+                <preset name="Jazz Guitar" accessor="dx100_1_3.opm/Jazz Guit"/>
+                <preset name="Old Banjo" accessor="dx100_1_3.opm/Old Banjo"/>
+                <preset name="Kotokoto" accessor="dx100_1_3.opm/Kotokoto"/>
+                <preset name="Folk Guitar" accessor="dx100_1_3.opm/Folk Guit"/>
+            </folder>
+            <folder name="Bass">
+                <preset name="Solid Bass" accessor="dx100_2_1.opm/Solid Bass"/>
+                <preset name="Synth Bass" accessor="dx100_2_1.opm/SyntheBass"/>
+                <preset name="Mono Bass" accessor="dx100_2_1.opm/Mono Bass"/>
+                <preset name="Electric Bass" accessor="dx100_2_1.opm/Elec Bass"/>
+                <preset name="Fretless Bass" accessor="dx100_2_1.opm/Fretless"/>
+            </folder>
+            <folder name="Brass">
+                <preset name="Horns" accessor="dx100_2_1.opm/Horns"/>
+                <preset name="Flugelhorn" accessor="dx100_2_1.opm/Flugelhorn"/>
+                <preset name="Hard Brass" accessor="dx100_2_1.opm/Hard Brass"/>
+                <preset name="Power Brass" accessor="dx100_2_2.opm/PowerBrass"/>
+                <preset name="Breath Controller Trumpet" accessor="dx100_2_2.opm/BC1Trumpet"/>
+            </folder>
+            <folder name="Strings">
+                <preset name="Strings" accessor="dx100_2_2.opm/Strings"/>
+                <preset name="Silk Cello" accessor="dx100_2_2.opm/Silk Cello"/>
+                <preset name="Orchestra" accessor="dx100_2_2.opm/Orchestra"/>
+                <preset name="Solo Violin" accessor="dx100_2_2.opm/SoloViolin"/>
+                <preset name="Box Cello" accessor="dx100_2_2.opm/Box Cello"/>
+                <preset name="Rich String" accessor="dx100_2_2.opm/Richstring"/>
+                <preset name="5th String" accessor="dx100_2_3.opm/5th String"/>
+            </folder>
+            <folder name="Other">
+                <preset name="Low Harpsichord" accessor="dx100_2_3.opm/Harpsi Low"/>
+                <preset name="High Harpsichord" accessor="dx100_2_3.opm/Harpsi Hi"/>
+                <preset name="Fuzz Clavinet" accessor="dx100_2_3.opm/Fuzz Clav"/>
+                <preset name="Clear Clavinet" accessor="dx100_2_3.opm/Clear Clav"/>
+                <preset name="Squeezebox Keyboard" accessor="dx100_2_3.opm/Squeezebox"/>
+                <preset name="Celeste Keyboard" accessor="dx100_2_3.opm/Celeste"/>
+                <preset name="Circus Time Keyboard" accessor="dx100_2_3.opm/Circustime"/>
+            </folder>
+            <folder name="Accompanying">
+                <preset name="Easy Synth" accessor="dx100_3_1.opm/Easy Synth"/>
+                <preset name="Easy Clavinet" accessor="dx100_3_1.opm/Easy Clav"/>
+                <preset name="WOW Synth" accessor="dx100_3_1.opm/WOW"/>
+                <preset name="Metal Keys" accessor="dx100_3_1.opm/Metal Keys"/>
+                <preset name="Pick Pluck" accessor="dx100_3_1.opm/PickPluck"/>
+                <preset name="S/H Synth" accessor="dx100_3_1.opm/S/H Synth"/>
+            </folder>
+            <folder name="Lead Synth">
+                <preset name="Heavy Synth" accessor="dx100_3_1.opm/Heavysynth"/>
+                <preset name="Harmosolo Synth" accessor="dx100_3_1.opm/Harmosolo"/>
+                <preset name="Feed Lead Synth" accessor="dx100_3_2.opm/Feed Lead"/>
+                <preset name="Mono Lead Synth" accessor="dx100_3_2.opm/Mono Lead"/>
+                <preset name="Lyrisyn Synth" accessor="dx100_3_2.opm/Lyrisyn"/>
+                <preset name="Schmooh Synth" accessor="dx100_3_2.opm/Schmooh"/>
+            </folder>
+            <folder name="Lead Acoustic">
+                <preset name="Clarinet" accessor="dx100_3_2.opm/Claranette"/>
+                <preset name="Pan Flute" accessor="dx100_3_2.opm/Pan Floot"/>
+                <preset name="Lead Reed" accessor="dx100_3_2.opm/Lead Reed"/>
+                <preset name="Mono Sax" accessor="dx100_3_2.opm/Mono Sax"/>
+                <preset name="Wood Flute" accessor="dx100_3_3.opm/Flutewood"/>
+                <preset name="Breath Controller Saxophone" accessor="dx100_3_3.opm/BC1 Sax"/>
+                <preset name="Breath Controller Harmonica" accessor="dx100_3_3.opm/BC1 Hrmnca"/>
+            </folder>
+            <folder name="Percussion I">
+                <preset name="Timpani" accessor="dx100_3_3.opm/Timpani"/>
+                <preset name="Xylophone Snare" accessor="dx100_3_3.opm/Xylosnare"/>
+                <preset name="Synth Balls Percussion" accessor="dx100_3_3.opm/Synballs"/>
+                <preset name="Clockwerks Percussion" accessor="dx100_3_3.opm/Clockwerks"/>
+                <preset name="Heifer Bell" accessor="dx100_3_3.opm/HeiferBell"/>
+            </folder>
+            <folder name="Percussion II">
+                <preset name="Glockenspiel" accessor="dx100_4_1.opm/Glocken"/>
+                <preset name="Hamarimba" accessor="dx100_4_1.opm/Hamarimba"/>
+                <preset name="Steel Drums" accessor="dx100_4_1.opm/SteelDrums"/>
+                <preset name="Tube Bells" accessor="dx100_4_1.opm/Tube Bells"/>
+                <preset name="Temple Gong" accessor="dx100_4_1.opm/Templegong"/>
+                <preset name="Good Vibes Percussion" accessor="dx100_4_1.opm/Good Vibes"/>
+            </folder>
+            <folder name="FX I">
+                <preset name="Racecar FX" accessor="dx100_4_1.opm/Racing Car"/>
+                <preset name="Helicopter FX" accessor="dx100_4_1.opm/Helicopter"/>
+                <preset name="Alarm Call FX" accessor="dx100_4_2.opm/Alarm Call"/>
+                <preset name="Dopplar FX" accessor="dx100_4_2.opm/Dopplar FX"/>
+                <preset name="Storm Wind FX" accessor="dx100_4_2.opm/Storm Wind"/>
+                <preset name="Birds FX" accessor="dx100_4_2.opm/Birds"/>
+                <preset name="Hole-In-One FX" accessor="dx100_4_2.opm/Hole in 1"/>
+                <preset name="Smash FX" accessor="dx100_4_2.opm/Smash"/>
+                <preset name="FM Square FX" accessor="dx100_4_2.opm/FM SQUARE"/>
+                <preset name="FM Pulse FX" accessor="dx100_4_2.opm/FM PULSE"/>
+                <preset name="FM Sawtooth FX" accessor="dx100_4_3.opm/FMSAWTOOTH"/>
+                <preset name="LFO Noise FX" accessor="dx100_4_3.opm/LFO NOISE"/>
+                <preset name="Pink Noise FX" accessor="dx100_4_3.opm/PINK NOISE"/>
+            </folder>
+            <folder name="FX II">
+                <preset name="Wind Bells FX" accessor="dx100_4_3.opm/Windbells"/>
+                <preset name="Synvox FX" accessor="dx100_4_3.opm/Synvox"/>
+                <preset name="Whistling FX" accessor="dx100_4_3.opm/Whistling"/>
+                <preset name="Voices FX" accessor="dx100_4_3.opm/Voices"/>
+                <preset name="Mars to ?? FX" accessor="dx100_4_3.opm/Mars to"/>
+            </folder>
+        </folder>
+        <folder name="Shift Mode">
+            <folder name="Piano">
+                <preset name="Piano 1" accessor="dx100_5_1.opm/Piano 1"/>
+                <preset name="Piano 2" accessor="dx100_5_1.opm/Piano 2"/>
+                <preset name="Piano 3" accessor="dx100_5_1.opm/Piano 3"/>
+                <preset name="Velocity Piano" accessor="dx100_5_1.opm/Piano Vel"/>
+                <preset name="Honkey Tonk Piano 2" accessor="dx100_5_1.opm/Honkeyton2"/>
+                <preset name="Deep Grand Piano" accessor="dx100_5_1.opm/Deep Grand"/>
+                <preset name="Phase Grand Piano" accessor="dx100_5_1.opm/PhaseGrand"/>
+            </folder>
+            <folder name="Electric Piano">
+                <preset name="Left Hand Piano" accessor="dx100_5_1.opm/Left Hand"/>
+                <preset name="Electric Grand Piano 2" accessor="dx100_5_2.opm/Elec Grnd2"/>
+                <preset name="Velocity Electric Grand Piano" accessor="dx100_5_2.opm/E Grnd Vel"/>
+                <preset name="Electric Piano 1" accessor="dx100_5_2.opm/E Piano 1"/>
+                <preset name="Electric Piano 2" accessor="dx100_5_2.opm/E Piano 2"/>
+                <preset name="Electric Piano 3" accessor="dx100_5_2.opm/E Piano 3"/>
+                <preset name="Electric Piano String" accessor="dx100_5_2.opm/E P String"/>
+                <preset name="Hard Tines Electric Piano" accessor="dx100_5_2.opm/Hard Tines"/>
+                <preset name="Perco Electric Piano" accessor="dx100_5_2.opm/PercoPiano"/>
+            </folder>
+            <folder name="Organ">
+                <preset name="Organ 1" accessor="dx100_5_3.opm/Organ 1"/>
+                <preset name="Organ 2" accessor="dx100_5_3.opm/Organ 2"/>
+                <preset name="Electric Organ" accessor="dx100_5_3.opm/Elec organ"/>
+                <preset name="16 8 4 2 F Organ" accessor="dx100_5_3.opm/16 8 4 2 F"/>
+                <preset name="Theater Organ" accessor="dx100_5_3.opm/Theater"/>
+                <preset name="Small Pipe Organ" accessor="dx100_5_3.opm/Small Pipe"/>
+                <preset name="Mid Pipe Organ" accessor="dx100_5_3.opm/Mid Pipe"/>
+                <preset name="Big Pipe Organ" accessor="dx100_5_3.opm/Big Pipe"/>
+                <preset name="Click Organ" accessor="dx100_6_1.opm/Clickorgan"/>
+                <preset name="Drawbars Organ" accessor="dx100_6_1.opm/Drawbars"/>
+            </folder>
+            <folder name="Plucked Strings">
+                <preset name="Guitar 2" accessor="dx100_6_1.opm/Guitar 2"/>
+                <preset name="Fuzz Guitar" accessor="dx100_6_1.opm/Fuzz Guit"/>
+                <preset name="Bright Guitar" accessor="dx100_6_1.opm/Brt Guitar"/>
+                <preset name="Zither" accessor="dx100_6_1.opm/Zither"/>
+                <preset name="Harp" accessor="dx100_6_1.opm/Harp 1"/>
+                <preset name="Lute" accessor="dx100_6_1.opm/Lute"/>
+                <preset name="Sitar" accessor="dx100_6_2.opm/Sitar"/>
+            </folder>
+            <folder name="Bass">
+                <preset name="Synth Bass" accessor="dx100_6_2.opm/SynthBass 1"/>
+                <preset name="Synth Bass 2" accessor="dx100_6_2.opm/SynthBass 2"/>
+                <preset name="Pluck Bass" accessor="dx100_6_2.opm/Pluck Bass"/>
+                <preset name="Flap Bass" accessor="dx100_6_2.opm/Flap Bass"/>
+                <preset name="Upright Bass" accessor="dx100_6_2.opm/Uprt Bass"/>
+            </folder>
+            <folder name="Brass">
+                <preset name="Brass 1" accessor="dx100_6_2.opm/Brass 1"/>
+                <preset name="Brass 2" accessor="dx100_6_2.opm/Brass 2"/>
+                <preset name="Brass 3" accessor="dx100_6_3.opm/Brass 3"/>
+                <preset name="Brass 4" accessor="dx100_6_3.opm/Brass 4"/>
+                <preset name="Brass 5" accessor="dx100_6_3.opm/Brass 5"/>
+                <preset name="Brass 6" accessor="dx100_6_3.opm/Brass 6"/>
+                <preset name="Brass 7" accessor="dx100_6_3.opm/Brass 7"/>
+            </folder>
+            <folder name="Strings">
+                <preset name="Strings 1" accessor="dx100_6_3.opm/Strings 1"/>
+                <preset name="Strings 2" accessor="dx100_6_3.opm/Strings 2"/>
+                <preset name="Strings 3" accessor="dx100_6_3.opm/Strings 3"/>
+                <preset name="Rich String 1" accessor="dx100_7_1.opm/Rich Strg 1"/>
+                <preset name="Rich String 2" accessor="dx100_7_1.opm/Rich Strg 2"/>
+                <preset name="Rich String 3" accessor="dx100_7_1.opm/Rich Strg 3"/>
+                <preset name="Pizzicato" accessor="dx100_7_1.opm/Pizzicato"/>
+            </folder>
+            <folder name="Other">
+                <preset name="Harpsichord 1" accessor="dx100_7_1.opm/Harpsicrd 1"/>
+                <preset name="Harpsichord 2" accessor="dx100_7_1.opm/Harpsicrd 2"/>
+                <preset name="Clavinet 1" accessor="dx100_7_1.opm/Clav 1"/>
+                <preset name="Clavinet 2" accessor="dx100_7_1.opm/Clav 2"/>
+                <preset name="Mute Clavinet 1" accessor="dx100_7_2.opm/Mute Clav 1"/>
+                <preset name="Mute Clavinet 2" accessor="dx100_7_2.opm/Mute Clav 2"/>
+                <preset name="Lead Synth 1" accessor="dx100_7_2.opm/LeadSynth 1"/>
+                <preset name="Cheeky Synth" accessor="dx100_7_2.opm/Cheeky"/>
+                <preset name="Rubber Band Synth" accessor="dx100_7_2.opm/RubberBand"/>
+                <preset name="Hollow Lead Synth" accessor="dx100_7_2.opm/Hollowlead"/>
+                <preset name="Huff Talk Synth" accessor="dx100_7_2.opm/Huff Talk"/>
+            </folder>
+            <folder name="Lead Acoustic">
+                <preset name="Harmonica 1" accessor="dx100_7_2.opm/Harmonica 1"/>
+                <preset name="Harmonica 2" accessor="dx100_7_3.opm/Harmonica 2"/>
+                <preset name="Horn" accessor="dx100_7_3.opm/Horn"/>
+                <preset name="Flute 1" accessor="dx100_7_3.opm/Flute 1"/>
+                <preset name="Flute 2" accessor="dx100_7_3.opm/Flute 2"/>
+                <preset name="Oboe" accessor="dx100_7_3.opm/Oboe"/>
+                <preset name="Trombone" accessor="dx100_7_3.opm/Trombone"/>
+                <preset name="Breath Controller Horns" accessor="dx100_7_3.opm/BC1 Horns"/>
+                <preset name="Bassoon" accessor="dx100_7_3.opm/Bassoon"/>
+            </folder>
+            <folder name="Percussion I">
+                <preset name="Snare Bass" accessor="dx100_8_1.opm/Snare Bass"/>
+                <preset name="Snare Drum 1" accessor="dx100_8_1.opm/SnareDrum 1"/>
+                <preset name="Snare Drum 2" accessor="dx100_8_1.opm/SnareDrum 2"/>
+                <preset name="Tom Toms" accessor="dx100_8_1.opm/Tom Toms"/>
+                <preset name="Steel Drum 2" accessor="dx100_8_1.opm/SteelDrum 2"/>
+                <preset name="Synth Percussion" accessor="dx100_8_1.opm/Synth Perc"/>
+            </folder>
+            <folder name="Percussion II">
+                <preset name="Xylophone 1" accessor="dx100_8_1.opm/Xylophone 1"/>
+                <preset name="Xylophone 2" accessor="dx100_8_1.opm/Xylophone 2"/>
+                <preset name="Marimba" accessor="dx100_8_2.opm/Marimba"/>
+                <preset name="Mamarimba" accessor="dx100_8_2.opm/Mamarimba"/>
+                <preset name="Glockenspiel 2" accessor="dx100_8_2.opm/Glocken 2"/>
+                <preset name="Vibe Percussion" accessor="dx100_8_2.opm/Vibe"/>
+                <preset name="Tubular Bell" accessor="dx100_8_2.opm/TublarBell"/>
+                <preset name="Bells" accessor="dx100_8_2.opm/BellsBells"/>
+            </folder>
+            <folder name="FX">
+                <preset name="Wild War FX" accessor="dx100_8_2.opm/Wild War !!"/>
+                <preset name="YS 11 FX" accessor="dx100_8_2.opm/YS 11"/>
+                <preset name="Wave FX" accessor="dx100_8_3.opm/Wave"/>
+                <preset name="Winds FX" accessor="dx100_8_3.opm/Winds"/>
+                <preset name="Shogakko FX" accessor="dx100_8_3.opm/Shogakko"/>
+                <preset name="Fantasy FX" accessor="dx100_8_3.opm/Fantasy"/>
+                <preset name="Space Chime FX" accessor="dx100_8_3.opm/SpaceChime"/>
+                <preset name="Ghosties FX" accessor="dx100_8_3.opm/Ghosties"/>
+                <preset name="Space Talk FX" accessor="dx100_8_3.opm/Space Talk"/>
+                <preset name="Zing Plop FX" accessor="dx100_8_3.opm/Zing Plop"/>
+            </folder>
+        </folder>
+    </folder>
+    <folder name="Yamaha FB-01">
+        <folder name="Omnibus / SFG-05 Compatible">
+            <preset name="Brass" accessor="FB01ROM1_1.opm/Brass"/>
+            <preset name="Horn" accessor="FB01ROM1_1.opm/Horn"/>
+            <preset name="Trumpet" accessor="FB01ROM1_1.opm/Trumpet"/>
+            <preset name="Low String" accessor="FB01ROM1_1.opm/LoStrig"/>
+            <preset name="Strings" accessor="FB01ROM1_1.opm/Strings"/>
+            <preset name="Piano" accessor="FB01ROM1_1.opm/Piano"/>
+            <preset name="New Electric Piano" accessor="FB01ROM1_1.opm/NewEP"/>
+            <preset name="Electric Grand Piano" accessor="FB01ROM1_1.opm/EGrand"/>
+            <preset name="Jazz Guitar" accessor="FB01ROM1_2.opm/Jazz Gt"/>
+            <preset name="Electric Bass" accessor="FB01ROM1_2.opm/EBass"/>
+            <preset name="Wood Bass" accessor="FB01ROM1_2.opm/WodBdss"/>
+            <preset name="Electric Organ 1" accessor="FB01ROM1_2.opm/EOrgan1"/>
+            <preset name="Electric Organ 2" accessor="FB01ROM1_2.opm/EOrgan2"/>
+            <preset name="Pipe Organ 1" accessor="FB01ROM1_2.opm/POrgan1"/>
+            <preset name="Pipe Organ 2" accessor="FB01ROM1_2.opm/POrgan2"/>
+            <preset name="Flute" accessor="FB01ROM1_2.opm/Flute"/>
+            <preset name="Piccolo" accessor="FB01ROM1_3.opm/Piccolo"/>
+            <preset name="Oboe" accessor="FB01ROM1_3.opm/Oboe"/>
+            <preset name="Clarinet" accessor="FB01ROM1_3.opm/Clarine"/>
+            <preset name="Glockenspiel" accessor="FB01ROM1_3.opm/Glocken"/>
+            <preset name="Vibes" accessor="FB01ROM1_3.opm/Vibes"/>
+            <preset name="Xylophone" accessor="FB01ROM1_3.opm/Xylophn"/>
+            <preset name="Kotokoto" accessor="FB01ROM1_3.opm/Koto"/>
+            <preset name="Zither" accessor="FB01ROM1_3.opm/Zither"/>
+            <preset name="Clavinet" accessor="FB01ROM1_4.opm/Clav"/>
+            <preset name="Harpsichord" accessor="FB01ROM1_4.opm/Harpsic"/>
+            <preset name="Bells" accessor="FB01ROM1_4.opm/Bells"/>
+            <preset name="Harp" accessor="FB01ROM1_4.opm/Harp"/>
+            <preset name="Smad Synth" accessor="FB01ROM1_4.opm/SmadSyn"/>
+            <preset name="Harmonica" accessor="FB01ROM1_4.opm/Harmoni"/>
+            <preset name="Steel Drum" accessor="FB01ROM1_4.opm/SteelDr"/>
+            <preset name="Timpani" accessor="FB01ROM1_4.opm/Timpani"/>
+            <preset name="Low String 2" accessor="FB01ROM1_5.opm/LoStrg2"/>
+            <preset name="Low Horn" accessor="FB01ROM1_5.opm/Horn Lo"/>
+            <preset name="Whistle" accessor="FB01ROM1_5.opm/Whistle"/>
+            <preset name="Zing Plop" accessor="FB01ROM1_5.opm/ZingPlp"/>
+            <preset name="Metal Keys" accessor="FB01ROM1_5.opm/Metal"/>
+            <preset name="Heavy Synth" accessor="FB01ROM1_5.opm/Heavy"/>
+            <preset name="Funk Synth" accessor="FB01ROM1_5.opm/FunkSyn"/>
+            <preset name="Voices Synth" accessor="FB01ROM1_5.opm/Voices"/>
+            <preset name="Marimba" accessor="FB01ROM1_6.opm/Marimba"/>
+            <preset name="Electric Bass 2" accessor="FB01ROM1_6.opm/EBass 2"/>
+            <preset name="Snare Drum 2" accessor="FB01ROM1_6.opm/SnareDr"/>
+            <preset name="RD Cymbal" accessor="FB01ROM1_6.opm/RD Cymb"/>
+            <preset name="Tom Tom" accessor="FB01ROM1_6.opm/Tom Tom"/>
+            <preset name="Mars to ?? FX" accessor="FB01ROM1_6.opm/Mars to"/>
+            <preset name="Storm FX" accessor="FB01ROM1_6.opm/Storm"/>
+            <preset name="Wind Bells FX" accessor="FB01ROM1_6.opm/Windbel"/>
+        </folder>
+        <folder name="Piano">
+            <preset name="Upright Piano" accessor="FB01ROM2_1.opm/UpPiano"/>
+            <preset name="Soft Piano" accessor="FB01ROM2_1.opm/SPiano"/>
+            <preset name="Piano 2" accessor="FB01ROM2_1.opm/Piano2"/>
+            <preset name="Piano 3" accessor="FB01ROM2_1.opm/Piano3"/>
+            <preset name="Piano 4" accessor="FB01ROM2_1.opm/Piano4"/>
+            <preset name="Piano 5" accessor="FB01ROM2_1.opm/Piano5"/>
+            <preset name="Phase Grand Piano" accessor="FB01ROM2_1.opm/PhGrand"/>
+            <preset name="Grand Piano" accessor="FB01ROM2_1.opm/Grand"/>
+            <preset name="Deep Grand Piano" accessor="FB01ROM2_2.opm/DpGrand"/>
+            <preset name="Low Piano 1" accessor="FB01ROM2_2.opm/LPiano1"/>
+            <preset name="Low Piano 2" accessor="FB01ROM2_2.opm/LPiano2"/>
+            <preset name="Electric Grand Piano 2" accessor="FB01ROM2_2.opm/EGrand2"/>
+            <preset name="Honkey Tonk Piano 1" accessor="FB01ROM2_2.opm/Honkey1"/>
+            <preset name="Honkey Tonk Piano 2" accessor="FB01ROM2_2.opm/Honkey2"/>
+            <preset name="Performance Bell Piano" accessor="FB01ROM2_2.opm/Pfbell"/>
+            <preset name="Performance Vibe Piano" accessor="FB01ROM2_2.opm/PfVibe"/>
+        </folder>
+        <folder name="Electric Piano">
+            <preset name="New Electric Piano 2" accessor="FB01ROM2_3.opm/NewEP2"/>
+            <preset name="New Electric Piano 3" accessor="FB01ROM2_3.opm/NewEP3"/>
+            <preset name="New Electric Piano 4" accessor="FB01ROM2_3.opm/NewEP4"/>
+            <preset name="New Electric Piano 5" accessor="FB01ROM2_3.opm/NewEP5"/>
+            <preset name="Electric Piano 1" accessor="FB01ROM2_3.opm/EPiano1"/>
+            <preset name="Electric Piano 2" accessor="FB01ROM2_3.opm/EPiano2"/>
+            <preset name="Electric Piano 3" accessor="FB01ROM2_3.opm/EPiano3"/>
+            <preset name="Electric Piano 4" accessor="FB01ROM2_3.opm/EPiano4"/>
+            <preset name="Electric Piano 5" accessor="FB01ROM2_4.opm/EPiano5"/>
+            <preset name="High Tines Electric Piano" accessor="FB01ROM2_4.opm/HighTin"/>
+            <preset name="Hard Tines Electric Piano" accessor="FB01ROM2_4.opm/HardTin"/>
+            <preset name="Perf. Elec. Perc. Piano" accessor="FB01ROM2_4.opm/PercPf"/>
+            <preset name="Perf. Elec. Wood Piano" accessor="FB01ROM2_4.opm/WoodPf"/>
+            <preset name="Electric Piano String" accessor="FB01ROM2_4.opm/EPStrng"/>
+            <preset name="Electric Piano Brass" accessor="FB01ROM2_4.opm/EPBrass"/>
+        </folder>
+        <folder name="Other">
+            <preset name="Clavinet 2" accessor="FB01ROM2_4.opm/Clav2"/>
+            <preset name="Clavinet 3" accessor="FB01ROM2_5.opm/Clav3"/>
+            <preset name="Clavinet 4" accessor="FB01ROM2_5.opm/Clav4"/>
+            <preset name="Fuzz Clavinet" accessor="FB01ROM2_5.opm/FuzzClv"/>
+            <preset name="Mute Clavinet" accessor="FB01ROM2_5.opm/MuteClv"/>
+            <preset name="Mute Clavinet 2" accessor="FB01ROM2_5.opm/MuteCl2"/>
+            <preset name="Synth Clavinet 1" accessor="FB01ROM2_5.opm/SynClv1"/>
+            <preset name="Synth Clavinet 2" accessor="FB01ROM2_5.opm/SynClv2"/>
+            <preset name="Synth Clavinet 3" accessor="FB01ROM2_5.opm/SynClv3"/>
+            <preset name="Synth Clavinet 4" accessor="FB01ROM2_6.opm/SynClv4"/>
+            <preset name="Harpsichord 2" accessor="FB01ROM2_6.opm/Harpsi2"/>
+            <preset name="Harpsichord 3" accessor="FB01ROM2_6.opm/Harpsi3"/>
+            <preset name="Harpsichord 4" accessor="FB01ROM2_6.opm/Harpsi4"/>
+            <preset name="Harpsichord 5" accessor="FB01ROM2_6.opm/Harpsi5"/>
+            <preset name="Circus Time Keyboard" accessor="FB01ROM2_6.opm/Circust"/>
+            <preset name="Celeste Keyboard" accessor="FB01ROM2_6.opm/Celeste"/>
+            <preset name="Squeezebox Keyboard" accessor="FB01ROM2_6.opm/Squeeze"/>
+        </folder>
+        <folder name="Brass">
+            <preset name="Horn 2" accessor="FB01ROM3_1.opm/Horn2"/>
+            <preset name="Horn 3" accessor="FB01ROM3_1.opm/Horn3"/>
+            <preset name="Horns" accessor="FB01ROM3_1.opm/Horns"/>
+            <preset name="Flugelhorn" accessor="FB01ROM3_1.opm/Flugelh"/>
+            <preset name="Trombone" accessor="FB01ROM3_1.opm/Trombon"/>
+            <preset name="Trumpet 2" accessor="FB01ROM3_1.opm/Trumpt2"/>
+            <preset name="Brass 2" accessor="FB01ROM3_1.opm/Brass2"/>
+            <preset name="Brass 3" accessor="FB01ROM3_1.opm/Brass3"/>
+            <preset name="Hard Brass 1" accessor="FB01ROM3_2.opm/HradBr1"/>
+            <preset name="Hard Brass 2" accessor="FB01ROM3_2.opm/HardBr2"/>
+            <preset name="Hard Brass 3" accessor="FB01ROM3_2.opm/HardBr3"/>
+            <preset name="Hard Brass 4" accessor="FB01ROM3_2.opm/HardBr4"/>
+            <preset name="Huff Brass" accessor="FB01ROM3_2.opm/HuffBrs"/>
+            <preset name="Perc. Brass 1" accessor="FB01ROM3_2.opm/PercBr1"/>
+            <preset name="Perc. Brass 2" accessor="FB01ROM3_2.opm/PercBr2"/>
+        </folder>
+        <folder name="Strings">
+            <preset name="String 1" accessor="FB01ROM3_2.opm/String1"/>
+            <preset name="String 2" accessor="FB01ROM3_3.opm/String2"/>
+            <preset name="String 3" accessor="FB01ROM3_3.opm/String3"/>
+            <preset name="String 4" accessor="FB01ROM3_3.opm/String4"/>
+            <preset name="Solo Violin" accessor="FB01ROM3_3.opm/SoloVio"/>
+            <preset name="Rich String 1" accessor="FB01ROM3_3.opm/RichSt1"/>
+            <preset name="Rich String 2" accessor="FB01ROM3_3.opm/RichSt2"/>
+            <preset name="Rich String 3" accessor="FB01ROM3_3.opm/RichSt3"/>
+            <preset name="Rich String 4" accessor="FB01ROM3_3.opm/RichSt4"/>
+            <preset name="Cello 1" accessor="FB01ROM3_4.opm/Cello1"/>
+            <preset name="Cello 2" accessor="FB01ROM3_4.opm/Cello2"/>
+            <preset name="Low String 3" accessor="FB01ROM3_4.opm/LowStrg3"/>
+            <preset name="Low String 4" accessor="FB01ROM3_4.opm/LowStrg4"/>
+            <preset name="Low String 5" accessor="FB01ROM3_4.opm/LowStrg5"/>
+            <preset name="Orchestra" accessor="FB01ROM3_4.opm/Orchfst"/>
+            <preset name="5th String" accessor="FB01ROM3_4.opm/5th Str"/>
+            <preset name="Pizzicato 1" accessor="FB01ROM3_4.opm/Pizzic1"/>
+            <preset name="Pizzicato 2" accessor="FB01ROM3_5.opm/Pizzic2"/>
+        </folder>
+        <folder name="Woodwind">
+            <preset name="Flute 2" accessor="FB01ROM3_5.opm/Flute2"/>
+            <preset name="Flute 3" accessor="FB01ROM3_5.opm/Flute3"/>
+            <preset name="Flute 4" accessor="FB01ROM3_5.opm/Flute4"/>
+            <preset name="Pan Flute" accessor="FB01ROM3_5.opm/Pan Flt"/>
+            <preset name="Slow Flute" accessor="FB01ROM3_5.opm/SlowFlt"/>
+            <preset name="5th Flute" accessor="FB01ROM3_5.opm/5th Flt"/>
+            <preset name="Oboe 2" accessor="FB01ROM3_5.opm/Oboe2"/>
+            <preset name="Bassoon" accessor="FB01ROM3_6.opm/Bassoon"/>
+            <preset name="Reed" accessor="FB01ROM3_6.opm/Reed"/>
+            <preset name="Harmonica 2" accessor="FB01ROM3_6.opm/Harmon2"/>
+            <preset name="Harmonica 3" accessor="FB01ROM3_6.opm/Harmon3"/>
+            <preset name="Harmonica 4" accessor="FB01ROM3_6.opm/Harmon4"/>
+            <preset name="Mono Sax" accessor="FB01ROM3_6.opm/MonoSax"/>
+            <preset name="Sax 1" accessor="FB01ROM3_6.opm/Sax 1"/>
+            <preset name="Sax 2" accessor="FB01ROM3_6.opm/Sax 2"/>
+        </folder>
+        <folder name="Synthesizer">
+            <preset name="Funk Synth 2" accessor="FB01ROM4_1.opm/FnkSyn2"/>
+            <preset name="Funk Synth 3" accessor="FB01ROM4_1.opm/FnkSyn3"/>
+            <preset name="Synth Organ" accessor="FB01ROM4_1.opm/SynOrgn"/>
+            <preset name="Synth Feed" accessor="FB01ROM4_1.opm/SynFeed"/>
+            <preset name="Synth Harmonica" accessor="FB01ROM4_1.opm/SynHarm"/>
+            <preset name="Synth Clarinet" accessor="FB01ROM4_1.opm/SynClar"/>
+            <preset name="Synth Lead"/>
+            <preset name="Huff Talk Synth" accessor="FB01ROM4_1.opm/HuffTak"/>
+            <preset name="SoHeavy Synth" accessor="FB01ROM4_1.opm/SoHeavy"/>
+            <preset name="Hollow Synth" accessor="FB01ROM4_2.opm/Hollow"/>
+            <preset name="Schmooh Synth" accessor="FB01ROM4_2.opm/Schmooh"/>
+            <preset name="Mono Synth" accessor="FB01ROM4_2.opm/MonoSyn"/>
+            <preset name="Cheeky Synth" accessor="FB01ROM4_2.opm/Cheeky"/>
+            <preset name="Synth Bell" accessor="FB01ROM4_2.opm/SynBell"/>
+            <preset name="Synth Pluck" accessor="FB01ROM4_2.opm/SynPluk"/>
+        </folder>
+        <folder name="Bass">
+            <preset name="Electric Bass 3" accessor="FB01ROM4_2.opm/EBass3"/>
+            <preset name="Rubber Bass" accessor="FB01ROM4_2.opm/RubBass"/>
+            <preset name="Soul Bass" accessor="FB01ROM4_3.opm/SolBass"/>
+            <preset name="Pluck Bass" accessor="FB01ROM4_3.opm/PlukBass"/>
+            <preset name="Upright Bass" accessor="FB01ROM4_3.opm/UprtBass"/>
+            <preset name="Fretless Bass" accessor="FB01ROM4_3.opm/Fretles"/>
+            <preset name="Flap Bass" accessor="FB01ROM4_3.opm/FlapBas"/>
+            <preset name="Mono Bass" accessor="FB01ROM4_3.opm/MonoBas"/>
+            <preset name="Synth Bass 1" accessor="FB01ROM4_3.opm/SynBas1"/>
+            <preset name="Synth Bass 2" accessor="FB01ROM4_3.opm/SynBas2"/>
+            <preset name="Synth Bass 3" accessor="FB01ROM4_4.opm/SynBas3"/>
+            <preset name="Synth Bass 4" accessor="FB01ROM4_4.opm/SynBas4"/>
+            <preset name="Synth Bass 5" accessor="FB01ROM4_4.opm/SynBas5"/>
+            <preset name="Synth Bass 6" accessor="FB01ROM4_4.opm/SynBas6"/>
+            <preset name="Synth Bass 7" accessor="FB01ROM4_4.opm/SynBas7"/>
+        </folder>
+        <folder name="Percussion">
+            <preset name="Marimba 2" accessor="FB01ROM4_4.opm/Marimb2"/>
+            <preset name="Marimba 3" accessor="FB01ROM4_4.opm/Marimb3"/>
+            <preset name="Xylophone 2" accessor="FB01ROM4_4.opm/Xyloph2"/>
+            <preset name="Vibe 2" accessor="FB01ROM4_5.opm/Vibe2"/>
+            <preset name="Vibe 3" accessor="FB01ROM4_5.opm/Vibe3"/>
+            <preset name="Glockenspiel 2" accessor="FB01ROM4_5.opm/Glockn2"/>
+            <preset name="Tube Bell 1" accessor="FB01ROM4_5.opm/TubeBe1"/>
+            <preset name="Tube Bell 2" accessor="FB01ROM4_5.opm/TubeBe2"/>
+            <preset name="Bells 2" accessor="FB01ROM4_5.opm/Bells 2"/>
+            <preset name="Temple Gong" accessor="FB01ROM4_5.opm/TempleG"/>
+            <preset name="Steel Drum" accessor="FB01ROM4_5.opm/SteelDr"/>
+            <preset name="Electric Drum" accessor="FB01ROM4_6.opm/ElectDr"/>
+            <preset name="Hand Drum" accessor="FB01ROM4_6.opm/Hand Dr"/>
+            <preset name="Synth Timpani" accessor="FB01ROM4_6.opm/SynTimp"/>
+            <preset name="Clock" accessor="FB01ROM4_6.opm/Clock"/>
+            <preset name="Heifer Bell" accessor="FB01ROM4_6.opm/Heifer"/>
+            <preset name="Snare Drum 2" accessor="FB01ROM4_6.opm/SnareD2"/>
+            <preset name="Snare Drum 3" accessor="FB01ROM4_6.opm/SnareD3"/>
+        </folder>
+        <folder name="Organ">
+            <preset name="Jazz Organ 1" accessor="FB01ROM5_1.opm/JOrgan1"/>
+            <preset name="Jazz Organ 2" accessor="FB01ROM5_1.opm/JOrgan2"/>
+            <preset name="Church Organ 1" accessor="FB01ROM5_1.opm/COrgan1"/>
+            <preset name="Church Organ 2" accessor="FB01ROM5_1.opm/COrgan2"/>
+            <preset name="Electric Organ 3" accessor="FB01ROM5_1.opm/EOrgan3"/>
+            <preset name="Electric Organ 4" accessor="FB01ROM5_1.opm/EOrgan4"/>
+            <preset name="Electric Organ 5" accessor="FB01ROM5_1.opm/EOrgan5"/>
+            <preset name="Electric Organ 6" accessor="FB01ROM5_1.opm/EOrgan6"/>
+            <preset name="Electric Organ 7" accessor="FB01ROM5_2.opm/EOrgan7"/>
+            <preset name="Electric Organ 8" accessor="FB01ROM5_2.opm/EOrgan8"/>
+            <preset name="Small Pipe Organ" accessor="FB01ROM5_2.opm/SmlPipe"/>
+            <preset name="Mid Pipe Organ" accessor="FB01ROM5_2.opm/MidPipe"/>
+            <preset name="Big Pipe Organ" accessor="FB01ROM5_2.opm/BigPipe"/>
+            <preset name="Soft Pipe Organ" accessor="FB01ROM5_2.opm/SftPipe"/>
+            <preset name="Organ" accessor="FB01ROM5_2.opm/Organ"/>
+        </folder>
+        <folder name="Plucked">
+            <preset name="Guitar" accessor="FB01ROM5_2.opm/Guitar"/>
+            <preset name="Folk Guitar" accessor="FB01ROM5_3.opm/Folk Gt"/>
+            <preset name="Pluck Guitar" accessor="FB01ROM5_3.opm/PluckGt"/>
+            <preset name="Brite Guitar" accessor="FB01ROM5_3.opm/BriteGt"/>
+            <preset name="Fuzz Guitar" accessor="FB01ROM5_3.opm/Fuzz Gt"/>
+            <preset name="Zither 2" accessor="FB01ROM5_3.opm/Zither2"/>
+            <preset name="Lute" accessor="FB01ROM5_3.opm/Lute"/>
+            <preset name="Banjo" accessor="FB01ROM5_3.opm/Banjo"/>
+            <preset name="Soft Harp" accessor="FB01ROM5_3.opm/SftHarp"/>
+            <preset name="Harp 2" accessor="FB01ROM5_4.opm/Harp2"/>
+            <preset name="Harp 3" accessor="FB01ROM5_4.opm/Harp3"/>
+            <preset name="Soft Kotokoto" accessor="FB01ROM5_4.opm/SftKoto"/>
+            <preset name="Hit Kotokoto" accessor="FB01ROM5_4.opm/HitKoto"/>
+            <preset name="Sitar 1" accessor="FB01ROM5_4.opm/Sitar1"/>
+            <preset name="Sitar 2" accessor="FB01ROM5_4.opm/Sitar2"/>
+        </folder>
+        <folder name="FX">
+            <preset name="Huff Talk Synth" accessor="FB01ROM5_4.opm/HuffSyn"/>
+            <preset name="Fantasy FX" accessor="FB01ROM5_4.opm/Fantasy"/>
+            <preset name="Synth Voice FX" accessor="FB01ROM5_5.opm/Synvoic"/>
+            <preset name="Male Voice FX" accessor="FB01ROM5_5.opm/M.Voice"/>
+            <preset name="VSAR FX" accessor="FB01ROM5_5.opm/VSAR"/>
+            <preset name="Racing FX" accessor="FB01ROM5_5.opm/Racing"/>
+            <preset name="Water FX" accessor="FB01ROM5_5.opm/Water"/>
+            <preset name="Wild War FX" accessor="FB01ROM5_5.opm/WildWar"/>
+            <preset name="Ghostie FX" accessor="FB01ROM5_5.opm/Ghostie"/>
+            <preset name="Wave FX" accessor="FB01ROM5_5.opm/Wave"/>
+            <preset name="Space 1 FX" accessor="FB01ROM5_6.opm/Space 1"/>
+            <preset name="Space Chime FX" accessor="FB01ROM5_6.opm/SpChime"/>
+            <preset name="Space Talk FX" accessor="FB01ROM5_6.opm/SpTalk"/>
+            <preset name="Winds FX" accessor="FB01ROM5_6.opm/Winds"/>
+            <preset name="Smash FX" accessor="FB01ROM5_6.opm/Smash"/>
+            <preset name="Alarm FX" accessor="FB01ROM5_6.opm/Alarm"/>
+            <preset name="Helicopter FX" accessor="FB01ROM5_6.opm/Helicop"/>
+            <preset name="Sine Wave FX" accessor="FB01ROM5_6.opm/SineWav"/>
+        </folder>
+    </folder>
+    <folder name="Drums" selectable="true">
+        <preset name="Agogo Hi"/>
+        <preset name="Agogo Low"/>
+        <preset name="Bass Drum 1"/>
+        <preset name="Bass Drum 2"/>
+        <preset name="Bongo Hi"/>
+        <preset name="Bongo Low"/>
+        <preset name="Cabasa"/>
+        <preset name="China"/>
+        <preset name="Clap"/>
+        <preset name="Claves"/>
+        <preset name="Conga Hi"/>
+        <preset name="Conga Low"/>
+        <preset name="Conga Mute"/>
+        <preset name="Cowbell"/>
+        <preset name="Crash 1"/>
+        <preset name="Crash 2"/>
+        <preset name="Guica Hi"/>
+        <preset name="Guica Low"/>
+        <preset name="Guiro"/>
+        <preset name="Guiro Short"/>
+        <preset name="Hihat Closed"/>
+        <preset name="Hihat Opened"/>
+        <preset name="Hihat Pedal"/>
+        <preset name="Maracas"/>
+        <preset name="Ride 1"/>
+        <preset name="Ride 2"/>
+        <preset name="Ride Bell"/>
+        <preset name="Rimshot"/>
+        <preset name="Shaker"/>
+        <preset name="Snare Drum 1"/>
+        <preset name="Snare Drum 2"/>
+        <preset name="Splash"/>
+        <preset name="Tambourine"/>
+        <preset name="Timbale Hi"/>
+        <preset name="Timbale Low"/>
+        <preset name="Tom Hi 1"/>
+        <preset name="Tom Mid 1"/>
+        <preset name="Tom Mid 2"/>
+        <preset name="Tom Low 1"/>
+        <preset name="Tom Low 2"/>
+        <preset name="Tom Hi 2"/>
+        <preset name="Triangle"/>
+        <preset name="Triangle Mute"/>
+        <preset name="Vibraslap"/>
+        <preset name="Whistle Hi"/>
+        <preset name="Whistle Low"/>
+        <preset name="Woodblock Hi"/>
+        <preset name="Woodblock Low"/>
+    </folder>
+</presets>

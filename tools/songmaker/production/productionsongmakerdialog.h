@@ -54,6 +54,7 @@ private:
     QTimer _claudeTextTimer;
 
     void load(const QString &path);
+    void loadPresets();
 
     QString extract_file_id(const QJsonDocument& message);
     void generate_file(const QString& apiKey);

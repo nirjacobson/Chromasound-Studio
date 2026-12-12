@@ -2,6 +2,9 @@
 #include "ui_productionsongmakerdialog.h"
 #include "mainwindow.h"
 
+#include <QFile>
+#include <QXmlStreamReader>
+
 ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
     : QMainWindow(parent)
     , _mainWindow(qobject_cast<MainWindow*>(parent))
@@ -44,6 +47,7 @@ ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
 
     ui->instrumentsTreeWidget->hideColumn(1);
     ui->presetsTreeWidget->hideColumn(1);
+    loadPresets();
 
     OPLL::Type opllType = _mainWindow->app()->project().opllType();
     QStringList opllInstruments = OPLL::patches(opllType);
@@ -92,6 +96,48 @@ ProductionSongMakerDialog::~ProductionSongMakerDialog()
     delete _claudeTextAnimator;
     delete _claudeMovie;
     delete ui;
+}
+
+void ProductionSongMakerDialog::loadPresets()
+{
+    QFile file(":/toplevel/presetswidget/presets.xml");
+    if (!file.open(QIODevice::ReadOnly)) {
+        qWarning() << "Could not open" << file.fileName() << file.errorString();
+        return;
+    }
+
+    QXmlStreamReader xml(&file);
+    QTreeWidgetItem* parent = ui->presetsTreeWidget->invisibleRootItem();
+
+    while (!xml.atEnd()) {
+        xml.readNext();
+
+        const bool folder = xml.name() == QLatin1String("folder");
+        if (!folder && xml.name() != QLatin1String("preset")) {
+            continue;
+        }
+
+        if (xml.isStartElement()) {
+            const QXmlStreamAttributes attributes = xml.attributes();
+
+            QTreeWidgetItem* item = new QTreeWidgetItem(parent);
+            item->setText(0, attributes.value("name").toString());
+            item->setText(1, attributes.value("accessor").toString());
+
+            // Folders can't be selected (and therefore sent) unless marked otherwise
+            if (folder && attributes.value("selectable") != QLatin1String("true")) {
+                item->setFlags(item->flags() & ~Qt::ItemIsSelectable);
+            }
+
+            parent = item;
+        } else if (xml.isEndElement()) {
+            parent = parent->parent() ? parent->parent() : ui->presetsTreeWidget->invisibleRootItem();
+        }
+    }
+
+    if (xml.hasError()) {
+        qWarning() << "Error reading" << file.fileName() << xml.errorString();
+    }
 }
 
 void ProductionSongMakerDialog::refresh() {

@@ -1214,5 +1214,6 @@
         <file>icons/notation/dynamics/piano.svg</file>
         <file>icons/claude-working.webp</file>
         <file>prompts/makesong.txt</file>
+        <file>toplevel/presetswidget/presets.xml</file>
     </qresource>
 </RCC>
