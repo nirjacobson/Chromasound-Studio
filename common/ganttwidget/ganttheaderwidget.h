@@ -95,7 +95,7 @@ class GanttHeaderWidget : public ScrollableWidget
         void setInactiveColor(const QColor& color);
         void setActiveForegroundColor(const QColor& color);
         void setInactiveForegroundColor(const QColor& color);
-        float playlength() const;
+        float playLength() const;
 
         std::function<float(void)> _positionFunction;
         std::function<void(QPainter& painter, QRect rect, float left, float right, float bpp)> _headerPaintFunction;

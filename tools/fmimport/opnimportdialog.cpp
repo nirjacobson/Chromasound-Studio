@@ -48,10 +48,10 @@ void OPNImportDialog::loadVGM(const QString& path)
 {
     clear();
 
-    quint8 ym2612_1[0xFF];
-    quint8 ym2612_2[0xFF];
-    memset(ym2612_1, 0, 0xFF);
-    memset(ym2612_2, 0, 0xFF);
+    quint8 ym2612Regs1[0xFF];
+    quint8 ym2612Regs2[0xFF];
+    memset(ym2612Regs1, 0, 0xFF);
+    memset(ym2612Regs2, 0, 0xFF);
 
     QFile file(path);
     file.open(QIODevice::ReadOnly);
@@ -82,12 +82,12 @@ void OPNImportDialog::loadVGM(const QString& path)
             case 0x52:
                 in >> aa;
                 in >> dd;
-                ym2612_1[aa] = dd;
+                ym2612Regs1[aa] = dd;
                 break;
             case 0x53:
                 in >> aa;
                 in >> dd;
-                ym2612_2[aa] = dd;
+                ym2612Regs2[aa] = dd;
                 break;
             case 0x61:
                 in >> dd;
@@ -114,7 +114,7 @@ void OPNImportDialog::loadVGM(const QString& path)
             int channel = dd & 0x0F;
             if (channel > 2) channel--;
 
-            quint8* mem = channel < 3 ? ym2612_1 : ym2612_2;
+            quint8* mem = channel < 3 ? ym2612Regs1 : ym2612Regs2;
 
             // create FMChannelSettings from memory
             FMChannelSettings channelSettings;

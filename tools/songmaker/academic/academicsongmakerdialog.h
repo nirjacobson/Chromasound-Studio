@@ -77,19 +77,19 @@ private:
     MusicBrain::Backend _backend;
     QList<QIcon> _backendIcons;
 
-    std::pair<torch::Tensor, torch::Tensor> build_chords_dataset(const std::string& path);
-    std::pair<torch::Tensor, torch::Tensor> build_phrases_dataset(const std::string& path);
-    std::pair<torch::Tensor, torch::Tensor> build_times_dataset(const std::string& path);
+    std::pair<torch::Tensor, torch::Tensor> buildChordsDataset(const std::string& path);
+    std::pair<torch::Tensor, torch::Tensor> buildPhrasesDataset(const std::string& path);
+    std::pair<torch::Tensor, torch::Tensor> buildTimesDataset(const std::string& path);
 
-    std::vector<std::pair<torch::Tensor, torch::Tensor>> phrases_by_chord(const std::vector<torch::Tensor>& chords, const torch::Tensor& phrases);
+    std::vector<std::pair<torch::Tensor, torch::Tensor>> phrasesByChord(const std::vector<torch::Tensor>& chords, const torch::Tensor& phrases);
 
     void load(const QString& path);
 
-    void disable_fields();
-    void enable_fields();
+    void disableFields();
+    void enableFields();
 
-    void models_to_bson(bson_t* dst);
-    void models_from_bson(const bson_t& merged_bson);
+    void modelsToBson(bson_t* dst);
+    void modelsFromBson(const bson_t& mergedBson);
 
     // QWidget interface
 protected:

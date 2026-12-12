@@ -113,7 +113,7 @@ float GanttHeaderWidget::loopEnd() const
     return _loopEnd;
 }
 
-float GanttHeaderWidget::playlength() const
+float GanttHeaderWidget::playLength() const
 {
     float end = 0;
     if (_items) {
@@ -158,7 +158,7 @@ void GanttHeaderWidget::paintFull(QPaintEvent* event)
     for (int i = 0; i < numBars; i++) {
         QPoint thisTopLeft = topLeft + QPoint(i * barWidth, 0);
         QPoint thisBottomRight = thisTopLeft + QPoint(barWidth, height());
-        bool active = ((firstBar + i) * beatsPerBar) < playlength();
+        bool active = ((firstBar + i) * beatsPerBar) < playLength();
 
         painter.setPen(active ? _activeForegroundColor : _inactiveForegroundColor);
         painter.setBrush(active ? _activeColor : _inactiveColor);
@@ -361,7 +361,7 @@ void GanttHeaderWidget::setSelectionColor(const QColor& color)
 
 int GanttHeaderWidget::length() const
 {
-    int visibleLength = ((int)(playlength() / _app->project().beatsPerBar()) + 1) * _app->project().beatsPerBar();
+    int visibleLength = ((int)(playLength() / _app->project().beatsPerBar()) + 1) * _app->project().beatsPerBar();
     int totalWidth = _cellWidth * visibleLength / _cellBeats;
 
     return totalWidth;

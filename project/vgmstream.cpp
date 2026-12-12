@@ -26,11 +26,11 @@ QList<QList<int>> VGMStream::slotsByAlg = {
     {0,1,2,3}
 };
 
-QList<int> VGMStream::ym2612_frequencies = {
+QList<int> VGMStream::ym2612Frequencies = {
     653, 692, 733, 777, 823, 872, 924, 979, 1037, 1099, 1164, 1235
 };
 
-QList<int> VGMStream::ym2413_frequencies = {
+QList<int> VGMStream::ym2413Frequencies = {
     172, 181, 192, 204, 216, 229, 242, 257, 272, 288, 305, 323
 };
 
@@ -1753,7 +1753,7 @@ void VGMStream::encodeNoteItem(const Project& project, const StreamNoteItem* ite
         if (item->on()) {
             int octave = item->note().key() / 12 + fmcs->octaveOffset();
             int key = item->note().key() % 12;
-            int n = (octave << 11) | ym2612_frequencies[key];
+            int n = (octave << 11) | ym2612Frequencies[key];
 
             if (doFreq) {
                 data.append((part == 1) ? 0x52 : 0x53);
@@ -1850,7 +1850,7 @@ void VGMStream::encodeNoteItem(const Project& project, const StreamNoteItem* ite
         if (item->on()) {
             int octave = item->note().key() / 12 + settings->octaveOffset();
             int key = item->note().key() % 12;
-            int n = (octave << 9) | ym2413_frequencies[key];
+            int n = (octave << 9) | ym2413Frequencies[key];
 
             int volume = settings->volume() * item->note().velocity() / 100;
             int att = 30 * (100 - volume)/100.0f;
@@ -2059,11 +2059,11 @@ void VGMStream::encodePitchItem(const StreamPitchItem* item, const Note& note, Q
 
         int n;
         if (octave1 < octave2) {
-            n = (octave2 << 11) | (int)(617 + (ym2612_frequencies[key2] - 617) * std::fabs(item->pitch()));
+            n = (octave2 << 11) | (int)(617 + (ym2612Frequencies[key2] - 617) * std::fabs(item->pitch()));
         } else if (octave1 > octave2) {
-            n = (octave2 << 11) | (int)(1305 - (1305 - ym2612_frequencies[key2]) * std::fabs(item->pitch()));
+            n = (octave2 << 11) | (int)(1305 - (1305 - ym2612Frequencies[key2]) * std::fabs(item->pitch()));
         } else {
-            n = (octave1 << 11) | (int)(ym2612_frequencies[key1] + (ym2612_frequencies[key2] - ym2612_frequencies[key1]) * std::fabs(item->pitch()));
+            n = (octave1 << 11) | (int)(ym2612Frequencies[key1] + (ym2612Frequencies[key2] - ym2612Frequencies[key1]) * std::fabs(item->pitch()));
         }
 
         data.append((part == 1) ? 0x52 : 0x53);
@@ -2111,11 +2111,11 @@ void VGMStream::encodePitchItem(const StreamPitchItem* item, const Note& note, Q
 
         int n;
         if (octave1 < octave2) {
-            n = (octave2 << 9) | (int)(163 + (ym2413_frequencies[key2] - 163) * std::fabs(item->pitch()));
+            n = (octave2 << 9) | (int)(163 + (ym2413Frequencies[key2] - 163) * std::fabs(item->pitch()));
         } else if (octave1 > octave2) {
-            n = (octave2 << 9) | (int)(343 - (343 - ym2413_frequencies[key2]) * std::fabs(item->pitch()));
+            n = (octave2 << 9) | (int)(343 - (343 - ym2413Frequencies[key2]) * std::fabs(item->pitch()));
         } else {
-            n = (octave1 << 9) | (int)(ym2413_frequencies[key1] + (ym2413_frequencies[key2] - ym2413_frequencies[key1]) * std::fabs(item->pitch()));
+            n = (octave1 << 9) | (int)(ym2413Frequencies[key1] + (ym2413Frequencies[key2] - ym2413Frequencies[key1]) * std::fabs(item->pitch()));
         }
 
         data.append((unsigned char)0x51);
@@ -2129,7 +2129,7 @@ void VGMStream::encodePitchItem(const StreamPitchItem* item, const Note& note, Q
 
 }
 
-QByteArray VGMStream::generateHeader(const Project& project, const QByteArray& data, const int totalSamples, const int loopOffsetData, const int gd3size, const bool selectionLoop)
+QByteArray VGMStream::generateHeader(const Project& project, const QByteArray& data, const int totalSamples, const int loopOffsetData, const int gd3Size, const bool selectionLoop)
 {
     QByteArray headerData(128, 0);
 
@@ -2140,7 +2140,7 @@ QByteArray VGMStream::generateHeader(const Project& project, const QByteArray& d
     headerData[3] = ' ';
 
     // EOF
-    *(uint32_t*)&headerData[0x4] = data.size() + gd3size + 128 - 0x4;
+    *(uint32_t*)&headerData[0x4] = data.size() + gd3Size + 128 - 0x4;
     // Version
     headerData[0x8] = 0x50;
     headerData[0x9] = 0x01;

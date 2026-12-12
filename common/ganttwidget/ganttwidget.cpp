@@ -287,19 +287,19 @@ void GanttWidget::rebuildMarkersMap()
 
 void GanttWidget::verticalScroll(int amount)
 {
-    float vscroll = (float)amount / ui->verticalScrollBar->maximum();
-    _leftWidget->setScrollPercentage(vscroll);
-    ui->editorWidget->setVerticalScrollPercentage(vscroll);
+    float vScroll = (float)amount / ui->verticalScrollBar->maximum();
+    _leftWidget->setScrollPercentage(vScroll);
+    ui->editorWidget->setVerticalScrollPercentage(vScroll);
 }
 
 void GanttWidget::horizontalScroll(int amount)
 {
-    float hscroll = (float)amount / ui->horizontalScrollBar->maximum();
-    ui->headerWidget->setScrollPercentage(hscroll);
-    ui->editorWidget->setHorizontalScrollPercentage(hscroll);
+    float hScroll = (float)amount / ui->horizontalScrollBar->maximum();
+    ui->headerWidget->setScrollPercentage(hScroll);
+    ui->editorWidget->setHorizontalScrollPercentage(hScroll);
 
     for (GanttBottomWidget* bw : _bottomWidgets) {
-        bw->setScrollPercentage(hscroll);
+        bw->setScrollPercentage(hScroll);
     }
 }
 

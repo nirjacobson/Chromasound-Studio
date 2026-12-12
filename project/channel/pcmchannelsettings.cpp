@@ -34,9 +34,9 @@ bson_t PCMChannelSettings::toBSON() const
 
     BSON_APPEND_DOCUMENT_BEGIN(&bson, "keySampleMappings", &mappings);
     for (auto it = _keySampleMappings.begin(); it != _keySampleMappings.end(); ++it) {
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(it.key(), &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(it.key(), &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_INT32(&mappings, key, it.value());
     }

@@ -134,33 +134,33 @@ void AcademicSongMakerDialog::okButtonClicked()
             QList<Track::Item*> items;
             int time = 0;
             torch::Tensor negOne = torch::tensor({-1});
-            std::vector<torch::Tensor> last_cni = torch::unbind(negOne, 0);
+            std::vector<torch::Tensor> lastCni = torch::unbind(negOne, 0);
             for (const torch::Tensor chord : chords) {
-                std::vector<torch::Tensor> chord_notes;
-                chord_notes.push_back(chord[MusicBrain::Chord::Root]);
+                std::vector<torch::Tensor> chordNotes;
+                chordNotes.push_back(chord[MusicBrain::Chord::Root]);
                 int add = (chord[MusicBrain::Chord::MajorMinor].item().toBool() ? 4 : 3);
-                chord_notes.push_back(chord[MusicBrain::Chord::Root] + add);
-                chord_notes.push_back(chord[MusicBrain::Chord::Root] + add + (7 - add));
-                std::vector<torch::Tensor> chord_notes_inverted;
+                chordNotes.push_back(chord[MusicBrain::Chord::Root] + add);
+                chordNotes.push_back(chord[MusicBrain::Chord::Root] + add + (7 - add));
+                std::vector<torch::Tensor> chordNotesInverted;
                 for (int i = chord[MusicBrain::Chord::Inversion].item().toInt(); i < 3; i++) {
-                    chord_notes_inverted.push_back(chord_notes[i]);
+                    chordNotesInverted.push_back(chordNotes[i]);
                 }
                 for (int i = 0; i < chord[MusicBrain::Chord::Inversion].item().toInt(); i++) {
-                    torch::Tensor note = chord_notes[i] + 12;
+                    torch::Tensor note = chordNotes[i] + 12;
 
-                    chord_notes_inverted.push_back(note);
+                    chordNotesInverted.push_back(note);
                 }
-                chord_notes_inverted.push_back(chord_notes_inverted[0] + 12);
+                chordNotesInverted.push_back(chordNotesInverted[0] + 12);
 
-                if (last_cni.size() > 1) {
-                    if (torch::abs(chord_notes_inverted[0] - last_cni[0]).item().toInt() > 6) {
-                        for (int i = 0; i < chord_notes_inverted.size(); i++) {
-                            bool tooHigh = chord_notes_inverted[i].item().toInt() > last_cni[i].item().toInt();
-                            while (torch::abs(chord_notes_inverted[i] - last_cni[i]).item().toInt() > 6) {
+                if (lastCni.size() > 1) {
+                    if (torch::abs(chordNotesInverted[0] - lastCni[0]).item().toInt() > 6) {
+                        for (int i = 0; i < chordNotesInverted.size(); i++) {
+                            bool tooHigh = chordNotesInverted[i].item().toInt() > lastCni[i].item().toInt();
+                            while (torch::abs(chordNotesInverted[i] - lastCni[i]).item().toInt() > 6) {
                                 if (tooHigh) {
-                                    chord_notes_inverted[i] -= 12;
+                                    chordNotesInverted[i] -= 12;
                                 } else {
-                                    chord_notes_inverted[i] += 12;
+                                    chordNotesInverted[i] += 12;
                                 }
                             }
                         }
@@ -168,12 +168,12 @@ void AcademicSongMakerDialog::okButtonClicked()
                 }
 
                 for (int i = 0; i < 4; i++) {
-                    Track::Item* item = new Track::Item(time, Note(chord_notes_inverted[i].item().toInt(), chord[MusicBrain::Chord::ChordDuration].item().toFloat() / 480));
+                    Track::Item* item = new Track::Item(time, Note(chordNotesInverted[i].item().toInt(), chord[MusicBrain::Chord::ChordDuration].item().toFloat() / 480));
                     items.append(item);
                 }
                 time += chord[MusicBrain::Chord::ChordDuration].item().toFloat() / 480;
 
-                last_cni = chord_notes_inverted;
+                lastCni = chordNotesInverted;
             }
 
             _mainWindow->loadEmptyTemplate();
@@ -208,7 +208,7 @@ void AcademicSongMakerDialog::okButtonClicked()
                 connect(generatingWorkerTimes, &MusicBrain::TimeGenerationWorker::progressUpdated, ui->taskProgressBar, &QProgressBar::setValue);
                 connect(generatingWorkerTimes, &MusicBrain::TimeGenerationWorker::finished, this, [this, generatingWorkerTimes, chords, phrasesModel, phrases](torch::Tensor times) {
                     delete generatingWorkerTimes;
-                    auto chords_phrases = phrases_by_chord(chords, phrases);
+                    auto chordsPhrases = phrasesByChord(chords, phrases);
                     auto generatingWorkerNotes = new MusicBrain::NoteGenerationWorker(_backend);
                     connect(generatingWorkerNotes, &MusicBrain::NoteGenerationWorker::progressUpdated, ui->taskProgressBar, &QProgressBar::setValue);
                     connect(generatingWorkerNotes, &MusicBrain::NoteGenerationWorker::finished, this, [this, generatingWorkerNotes, chords, phrasesModel](torch::Tensor melody) {
@@ -327,13 +327,13 @@ void AcademicSongMakerDialog::okButtonClicked()
 
                         ui->statusbar->showMessage("Done.");
                         _mainWindow->setStatusMessage("Enjoy!");
-                        enable_fields();
+                        enableFields();
                     });
 
                     ui->totalProgressBar->setValue(84);
                     ui->statusbar->showMessage("Generating melody...");
                     _generatingNotesArgs = {
-                        chords_phrases,
+                        chordsPhrases,
                         times
                     };
                     generatingWorkerNotes->doGenerateNotes(_generatingNotesArgs);
@@ -372,13 +372,13 @@ void AcademicSongMakerDialog::okButtonClicked()
     if (folder.exists()) {
         QFileInfo folderInfo = QFileInfo(folder);
         if (folderInfo.isDir()) {
-            disable_fields();
+            disableFields();
             if (ui->retrainCheckBox->isChecked()) {
                 clearModels();
             }
 
             if (std::get<0>(_chordsModel).empty()) {
-                auto XY = build_chords_dataset(folderInfo.filePath().toStdString());
+                auto XY = buildChordsDataset(folderInfo.filePath().toStdString());
 
                 auto trainingWorkerChords = new MusicBrain::TrainingWorker(_backend);
                 connect(trainingWorkerChords, &MusicBrain::TrainingWorker::progressUpdated, ui->taskProgressBar, &QProgressBar::setValue);
@@ -392,13 +392,13 @@ void AcademicSongMakerDialog::okButtonClicked()
                     QFile melodiesFolder = QFile(melodiesPath);
                     QFileInfo melodiesFolderInfo = QFileInfo(melodiesFolder);
                     if (melodiesFolderInfo.isDir()) {
-                        auto XY = build_phrases_dataset(melodiesFolderInfo.filePath().toStdString());
+                        auto XY = buildPhrasesDataset(melodiesFolderInfo.filePath().toStdString());
                         auto trainingWorkerPhrases = new MusicBrain::TrainingWorker(_backend);
                         connect(trainingWorkerPhrases, &MusicBrain::TrainingWorker::progressUpdated, ui->taskProgressBar, &QProgressBar::setValue);
                         connect(trainingWorkerPhrases, &MusicBrain::TrainingWorker::lossUpdate, this, &AcademicSongMakerDialog::lossUpdated);
                         connect(trainingWorkerPhrases, &MusicBrain::TrainingWorker::finished, this, [this, lamb, chordsModel, trainingWorkerPhrases, melodiesFolderInfo, trainingIters](MusicBrain::Model phrasesModel) {
                             _phrasesModel = phrasesModel;
-                            auto XY = build_times_dataset(melodiesFolderInfo.filePath().toStdString());
+                            auto XY = buildTimesDataset(melodiesFolderInfo.filePath().toStdString());
                             auto trainingWorkerTimes = new MusicBrain::TrainingWorker(_backend);
                             connect(trainingWorkerTimes, &MusicBrain::TrainingWorker::progressUpdated, ui->taskProgressBar, &QProgressBar::setValue);
                             connect(trainingWorkerTimes, &MusicBrain::TrainingWorker::lossUpdate, this, &AcademicSongMakerDialog::lossUpdated);
@@ -448,14 +448,14 @@ void AcademicSongMakerDialog::okButtonClicked()
     }
 }
 
-std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_chords_dataset(const std::string& path) {
-    std::vector<torch::Tensor> new_chords;
+std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::buildChordsDataset(const std::string& path) {
+    std::vector<torch::Tensor> newChords;
 
     std::vector<torch::Tensor> chords;
     std::vector<int> chord = std::vector<int>(4+1, 0);
-    std::vector<int> last_chord;
+    std::vector<int> lastChord;
     std::vector<int> notes;
-    int note_idx = 0;
+    int noteIdx = 0;
 
     for (const auto& entry : QDirListing(QString::fromStdString(path), QDirListing::IteratorFlag::FilesOnly)) {
         QFile midFile = QFile(entry.absoluteFilePath());
@@ -479,16 +479,16 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_chords_da
             const MIDIEvent* msg;
             try {
                 msg = &dynamic_cast<const MIDIEvent&>(evt);
-                if (mte.deltaTime() != 0 || note_idx == 4) {
+                if (mte.deltaTime() != 0 || noteIdx == 4) {
                     chord[4] = duration;
                     chords.push_back(torch::cat({std::get<0>(torch::tensor(chord).slice(0, 0, 4).sort()), torch::unsqueeze(torch::tensor(0), 0)}));
-                    last_chord = chord;
+                    lastChord = chord;
                     chord = std::vector<int>(4+1, 0);
-                    note_idx = 0;
+                    noteIdx = 0;
                     duration = 0;
                 }
                 if (msg->isKeyOn()) {
-                    chord[note_idx++] = msg->data1() % 12;
+                    chord[noteIdx++] = msg->data1() % 12;
                 }
                 if (msg->isKeyOff()) {
                     duration += mte.deltaTime();
@@ -501,7 +501,7 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_chords_da
 
     }
 
-    std::map<char, std::vector<int>> letter_rems = {
+    std::map<char, std::vector<int>> letterRems = {
         {'A', {8, 9}},
         {'B', {10, 11}},
         {'C', {0, 1}},
@@ -512,19 +512,19 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_chords_da
     };
 
     for (const auto& chord : chords) {
-        torch::Tensor chord_notes = chord.slice(0, 0, 4);
-        std::map<int, char> chord_notes_names;
-        for (int i = 0; i < chord_notes.size(0); i++) {
-            for (auto& pair : letter_rems) {
-                if (std::find_if(pair.second.begin(), pair.second.end(), [&chord_notes, &i, &chord_notes_names](const int val) {
-                        return val == chord_notes[i].item().toInt();
+        torch::Tensor chordNotes = chord.slice(0, 0, 4);
+        std::map<int, char> chordNotesNames;
+        for (int i = 0; i < chordNotes.size(0); i++) {
+            for (auto& pair : letterRems) {
+                if (std::find_if(pair.second.begin(), pair.second.end(), [&chordNotes, &i, &chordNotesNames](const int val) {
+                        return val == chordNotes[i].item().toInt();
                     }) != pair.second.end()) {
-                    chord_notes_names.insert(std::make_pair(chord_notes[i].item().toInt(), pair.first));
+                    chordNotesNames.insert(std::make_pair(chordNotes[i].item().toInt(), pair.first));
                     break;
                 }
             }
         }
-        std::vector<std::pair<int, char>> vec(chord_notes_names.begin(), chord_notes_names.end());
+        std::vector<std::pair<int, char>> vec(chordNotesNames.begin(), chordNotesNames.end());
 
         std::sort(vec.begin(), vec.end(), [](auto a, auto b) {
             return a.second < b.second;
@@ -539,17 +539,17 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_chords_da
         }
 
         torch::Tensor beginning = chord.slice(0, inversion, 4);
-        torch::Tensor fixed_chord = torch::cat({beginning, chord.slice(0, 0, inversion)});
-        fixed_chord = torch::cat({fixed_chord, torch::unsqueeze(chord[4], 0)});
+        torch::Tensor fixedChord = torch::cat({beginning, chord.slice(0, 0, inversion)});
+        fixedChord = torch::cat({fixedChord, torch::unsqueeze(chord[4], 0)});
 
         for (int i = beginning.size(0); i < 4; i++) {
-            fixed_chord[i] += 12;
+            fixedChord[i] += 12;
         }
-        fixed_chord[3] = fixed_chord[0] + 12;
+        fixedChord[3] = fixedChord[0] + 12;
 
-        bool major = (fixed_chord[1] - fixed_chord[0]).item().toInt() == 4;
-        torch::Tensor new_chord = torch::tensor({fixed_chord[0].item().toInt(), (int)major, inversion, chord[MusicBrain::Chord::ChordDuration].item().toInt()});
-        new_chords.push_back(new_chord);
+        bool major = (fixedChord[1] - fixedChord[0]).item().toInt() == 4;
+        torch::Tensor newChord = torch::tensor({fixedChord[0].item().toInt(), (int)major, inversion, chord[MusicBrain::Chord::ChordDuration].item().toInt()});
+        newChords.push_back(newChord);
     }
 
     std::vector<torch::Tensor> elems;
@@ -560,8 +560,8 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_chords_da
     std::vector<torch::Tensor> X, Y;
 
     X.push_back(context);
-    Y.push_back(new_chords[0]);
-    for (std::tuple<torch::Tensor, torch::Tensor> tuple : std::views::zip(new_chords, std::vector<torch::Tensor>(new_chords.begin() + 1, new_chords.end()))) {
+    Y.push_back(newChords[0]);
+    for (std::tuple<torch::Tensor, torch::Tensor> tuple : std::views::zip(newChords, std::vector<torch::Tensor>(newChords.begin() + 1, newChords.end()))) {
         context = torch::cat({context.slice(0, 1), torch::stack(std::get<0>(tuple))}, 0);
         X.push_back(context);
         Y.push_back(std::get<1>(tuple));
@@ -570,12 +570,12 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_chords_da
     return std::make_pair<torch::Tensor, torch::Tensor>(torch::stack(X, 0), torch::stack(Y, 0));
 }
 
-std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_phrases_dataset(const std::string& path)
+std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::buildPhrasesDataset(const std::string& path)
 {
     std::vector<torch::Tensor> out;
 
     torch::Tensor context;
-    auto clear_context = [&context]() {
+    auto clearContext = [&context]() {
         std::vector<torch::Tensor> elems;
         for (int i = 0; i < CONTEXT_LENGTH; i++) {
             elems.push_back(torch::zeros(MusicBrain::Phrase::HistDir+1));
@@ -600,11 +600,11 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_phrases_d
         torch::Tensor phrase = torch::zeros(MusicBrain::Phrase::HistDir+1);
         torch::Tensor melody;
         const MIDIEvent* msg;
-        const MIDIEvent* last_msg = nullptr;
+        const MIDIEvent* lastMsg = nullptr;
         int diff = -1;
         int direction = -2;
         int _direction = -1;
-        int first_note = -1;
+        int firstNote = -1;
         int count = -1;
         int duration = -1;
 
@@ -617,20 +617,20 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_phrases_d
 
                 if (msg->isKeyOn()) {
 
-                    if (last_msg != nullptr) {
-                        if (first_note < 0) {
-                            first_note = msg->data1();
+                    if (lastMsg != nullptr) {
+                        if (firstNote < 0) {
+                            firstNote = msg->data1();
                         }
-                        diff = msg->data1() - last_msg->data1();
+                        diff = msg->data1() - lastMsg->data1();
                         _direction = (diff == 0) ? 0 : (diff / abs(diff));
 
                         if (direction > -2 && _direction != direction) {
                             phrase[MusicBrain::Phrase::Direction] = direction;
                             phrase[MusicBrain::Phrase::Length] = count;
                             phrase[MusicBrain::Phrase::PhraseDuration] = duration;
-                            phrase[MusicBrain::Phrase::FirstNote] = first_note;
+                            phrase[MusicBrain::Phrase::FirstNote] = firstNote;
 
-                            diff = (melody.size(0) < 2) ? 0 : (first_note - melody[-PHRASE_HISTORY][MusicBrain::Phrase::FirstNote].item().toInt());
+                            diff = (melody.size(0) < 2) ? 0 : (firstNote - melody[-PHRASE_HISTORY][MusicBrain::Phrase::FirstNote].item().toInt());
                             phrase[MusicBrain::Phrase::HistDir] = (diff == 0) ? 0 : (diff / abs(diff));
 
                             if (melody.size(0) == 0) {
@@ -642,13 +642,13 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_phrases_d
                             count = -1;
                             duration = -1;
                             direction = -2;
-                            first_note = -1;
+                            firstNote = -1;
                             phrase = torch::zeros(MusicBrain::Phrase::HistDir+1);
                         } else if (direction < 0) {
                             direction = _direction;
                         }
                     }
-                    last_msg = msg;
+                    lastMsg = msg;
                 } else if (msg->isKeyOff()) {
                     if (mte.deltaTime() != 0) {
                         count++;
@@ -664,13 +664,13 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_phrases_d
 
     }
 
-    clear_context();
+    clearContext();
     std::vector<torch::Tensor> X, Y;
 
     for (const torch::Tensor& mel : out) {
-        clear_context();
-        std::vector<torch::Tensor> mel_unbound = torch::unbind(mel);
-        for (std::tuple<torch::Tensor, torch::Tensor> tuple : std::views::zip(torch::unbind(mel), std::vector<torch::Tensor>(mel_unbound.begin() + 1, mel_unbound.end()))) {
+        clearContext();
+        std::vector<torch::Tensor> melUnbound = torch::unbind(mel);
+        for (std::tuple<torch::Tensor, torch::Tensor> tuple : std::views::zip(torch::unbind(mel), std::vector<torch::Tensor>(melUnbound.begin() + 1, melUnbound.end()))) {
             context = torch::cat({context.slice(0, 1), torch::unsqueeze(std::get<0>(tuple), 0)}, 0);
             X.push_back(context);
             Y.push_back(std::get<1>(tuple));
@@ -680,12 +680,12 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_phrases_d
     return std::make_pair<torch::Tensor, torch::Tensor>(torch::stack(X, 0), torch::stack(Y, 0));
 }
 
-std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_times_dataset(const std::string& path)
+std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::buildTimesDataset(const std::string& path)
 {
     std::vector<torch::Tensor> out;
 
     for (const auto& entry : QDirListing(QString::fromStdString(path), QDirListing::IteratorFlag::FilesOnly)) {
-        torch::Tensor time_sequence;
+        torch::Tensor timeSequence;
 
         QFile midFile = QFile(entry.absoluteFilePath());
         MIDIFile mid(midFile);
@@ -700,7 +700,7 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_times_dat
 
         const MIDITrack* track = dynamic_cast<const MIDITrack*>(*trackIt);
         const MIDIEvent* msg;
-        const MIDIEvent* last_msg = nullptr;
+        const MIDIEvent* lastMsg = nullptr;
 
         bool skip = true;
 
@@ -718,19 +718,19 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_times_dat
                     }
                     if (mte.deltaTime() != 0) {
                         torch::Tensor elem = torch::unsqueeze(torch::tensor((int)mte.deltaTime()), 0);
-                        if (time_sequence.size(0) == 0) {
-                            time_sequence = elem;
+                        if (timeSequence.size(0) == 0) {
+                            timeSequence = elem;
                         } else {
-                            time_sequence = torch::cat({time_sequence, elem});
+                            timeSequence = torch::cat({timeSequence, elem});
                         }
                     }
                 } else if (msg->isKeyOff()) {
                     if (mte.deltaTime() != 0) {
                         torch::Tensor elem = torch::unsqueeze(torch::tensor((int)mte.deltaTime()), 0);
-                        if (time_sequence.size(0) == 0) {
-                            time_sequence = elem;
+                        if (timeSequence.size(0) == 0) {
+                            timeSequence = elem;
                         } else {
-                            time_sequence = torch::cat({time_sequence, elem});
+                            timeSequence = torch::cat({timeSequence, elem});
                         }
                         skip = true;
                     }
@@ -739,11 +739,11 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_times_dat
 
             }
         }
-        out.push_back(time_sequence);
+        out.push_back(timeSequence);
     }
 
     torch::Tensor context;
-    auto clear_context = [&context]() {
+    auto clearContext = [&context]() {
         std::vector<torch::Tensor> elems;
         for (int i = 0; i < CONTEXT_LENGTH; i++) {
             elems.push_back(torch::unsqueeze(torch::tensor(0), 0));
@@ -751,13 +751,13 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_times_dat
         context = torch::stack(elems, 0);
     };
 
-    clear_context();
+    clearContext();
     std::vector<torch::Tensor> X, Y;
 
     for (const torch::Tensor& ts : out) {
-        clear_context();
-        std::vector<torch::Tensor> ts_unbound = torch::unbind(ts);
-        for (std::tuple<torch::Tensor, torch::Tensor> tuple : std::views::zip(ts_unbound, std::vector<torch::Tensor>(ts_unbound.begin() + 1, ts_unbound.end()))) {
+        clearContext();
+        std::vector<torch::Tensor> tsUnbound = torch::unbind(ts);
+        for (std::tuple<torch::Tensor, torch::Tensor> tuple : std::views::zip(tsUnbound, std::vector<torch::Tensor>(tsUnbound.begin() + 1, tsUnbound.end()))) {
             context = torch::cat({context.slice(0, 1), torch::unsqueeze(torch::unsqueeze(std::get<0>(tuple), 0), 0)});
             X.push_back(context);
             Y.push_back(torch::unsqueeze(std::get<1>(tuple), 0));
@@ -769,41 +769,41 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_times_dat
     return std::make_pair<torch::Tensor, torch::Tensor>(torch::stack(X, 0), torch::stack(Y, 0));
 }
 
-std::vector<std::pair<torch::Tensor, torch::Tensor>> AcademicSongMakerDialog::phrases_by_chord(const std::vector<torch::Tensor>& chords, const at::Tensor& phrases)
+std::vector<std::pair<torch::Tensor, torch::Tensor>> AcademicSongMakerDialog::phrasesByChord(const std::vector<torch::Tensor>& chords, const at::Tensor& phrases)
 {
-    torch::Tensor phrases_copy = phrases.clone();
+    torch::Tensor phrasesCopy = phrases.clone();
 
-    std::vector<std::pair<torch::Tensor, torch::Tensor>> chords_phrases;
+    std::vector<std::pair<torch::Tensor, torch::Tensor>> chordsPhrases;
 
     for (const torch::Tensor& chord : chords) {
-        int phrase_i = 0;
-        torch::Tensor chord_phrases;
-        int chord_time = 0;
+        int phraseI = 0;
+        torch::Tensor chordPhrases;
+        int chordTime = 0;
         int rem = 0;
         while (true) {
-            torch::Tensor ph = phrases_copy[phrase_i];
+            torch::Tensor ph = phrasesCopy[phraseI];
             ph[MusicBrain::Phrase::PhraseDuration] += rem;
-            if (chord_phrases.size(0) == 0) {
-                chord_phrases = torch::unsqueeze(ph, 0);
+            if (chordPhrases.size(0) == 0) {
+                chordPhrases = torch::unsqueeze(ph, 0);
             } else {
-                chord_phrases = torch::cat({chord_phrases, torch::unsqueeze(ph, 0)});
+                chordPhrases = torch::cat({chordPhrases, torch::unsqueeze(ph, 0)});
             }
-            chord_time += ph[MusicBrain::Phrase::PhraseDuration].item().toInt();
+            chordTime += ph[MusicBrain::Phrase::PhraseDuration].item().toInt();
 
-            if (chord_time >= chord[MusicBrain::Chord::ChordDuration].item().toInt()) {
-                rem = chord_time - chord[MusicBrain::Chord::ChordDuration].item().toInt();
-                chord_phrases[-1][MusicBrain::Phrase::PhraseDuration] -= rem;
+            if (chordTime >= chord[MusicBrain::Chord::ChordDuration].item().toInt()) {
+                rem = chordTime - chord[MusicBrain::Chord::ChordDuration].item().toInt();
+                chordPhrases[-1][MusicBrain::Phrase::PhraseDuration] -= rem;
 
                 break;
             }
 
-            phrase_i++;
+            phraseI++;
         }
 
-        chords_phrases.push_back(std::make_pair<torch::Tensor, torch::Tensor>(chord.clone(), chord_phrases.clone()));
+        chordsPhrases.push_back(std::make_pair<torch::Tensor, torch::Tensor>(chord.clone(), chordPhrases.clone()));
     }
 
-    return chords_phrases;
+    return chordsPhrases;
 }
 
 void AcademicSongMakerDialog::load(const QString& path) {
@@ -820,12 +820,12 @@ void AcademicSongMakerDialog::load(const QString& path) {
     bson_iter_t iter;
     bson_iter_init(&iter, b);
 
-    models_from_bson(*b);
+    modelsFromBson(*b);
 
     ui->statusbar->showMessage(QString("Opened %1.").arg(QFileInfo(path).fileName()));
 }
 
-void AcademicSongMakerDialog::disable_fields()
+void AcademicSongMakerDialog::disableFields()
 {
     ui->actionOpen->setDisabled(true);
     ui->actionSave->setDisabled(true);
@@ -848,7 +848,7 @@ void AcademicSongMakerDialog::disable_fields()
     ui->okPushButton->setDisabled(true);
 }
 
-void AcademicSongMakerDialog::enable_fields()
+void AcademicSongMakerDialog::enableFields()
 {
     ui->actionOpen->setEnabled(true);
     ui->actionSave->setEnabled(true);
@@ -872,7 +872,7 @@ void AcademicSongMakerDialog::enable_fields()
     ui->okPushButton->setEnabled(true);
 }
 
-void AcademicSongMakerDialog::models_to_bson(bson_t* dst)
+void AcademicSongMakerDialog::modelsToBson(bson_t* dst)
 {
     bson_t b_fields;
 
@@ -904,15 +904,15 @@ void AcademicSongMakerDialog::models_to_bson(bson_t* dst)
     bson_append_document_end(dst, &b_fields);
 }
 
-void AcademicSongMakerDialog::models_from_bson(const bson_t& merged_bson)
+void AcademicSongMakerDialog::modelsFromBson(const bson_t& mergedBson)
 {
-    bson_iter_t merged_bson_inner;
+    bson_iter_t mergedBsonInner;
     bson_iter_t child;
-    bson_iter_t child_inner;
-    bson_iter_init(&merged_bson_inner, &merged_bson);
+    bson_iter_t childInner;
+    bson_iter_init(&mergedBsonInner, &mergedBson);
 
-    if (bson_iter_find_descendant(&merged_bson_inner, "chords", &child) && BSON_ITER_HOLDS_DOCUMENT(&child) && bson_iter_recurse(&child, &child_inner)) {
-        _chordsModel = BSON::toModel(child_inner);
+    if (bson_iter_find_descendant(&mergedBsonInner, "chords", &child) && BSON_ITER_HOLDS_DOCUMENT(&child) && bson_iter_recurse(&child, &childInner)) {
+        _chordsModel = BSON::toModel(childInner);
 
         if (_backend == MusicBrain::Backend::CUDA)
         {
@@ -925,8 +925,8 @@ void AcademicSongMakerDialog::models_from_bson(const bson_t& merged_bson)
         ui->chordsModelWidget->setLayerSizes(std::get<7>(_chordsModel)[0].unbind(0));
     }
 
-    if (bson_iter_find_descendant(&merged_bson_inner, "phrases", &child) && BSON_ITER_HOLDS_DOCUMENT(&child) && bson_iter_recurse(&child, &child_inner)) {
-        _phrasesModel = BSON::toModel(child_inner);
+    if (bson_iter_find_descendant(&mergedBsonInner, "phrases", &child) && BSON_ITER_HOLDS_DOCUMENT(&child) && bson_iter_recurse(&child, &childInner)) {
+        _phrasesModel = BSON::toModel(childInner);
         if (_backend == MusicBrain::Backend::CUDA)
         {
             _phrasesModel = _phrasesModel.cuda();
@@ -938,8 +938,8 @@ void AcademicSongMakerDialog::models_from_bson(const bson_t& merged_bson)
         ui->phrasesModelWidget->setLayerSizes(std::get<7>(_phrasesModel)[0].unbind(0));
     }
 
-    if (bson_iter_find_descendant(&merged_bson_inner, "durations", &child) && BSON_ITER_HOLDS_DOCUMENT(&child) && bson_iter_recurse(&child, &child_inner)) {
-        _durationsModel = BSON::toModel(child_inner);
+    if (bson_iter_find_descendant(&mergedBsonInner, "durations", &child) && BSON_ITER_HOLDS_DOCUMENT(&child) && bson_iter_recurse(&child, &childInner)) {
+        _durationsModel = BSON::toModel(childInner);
         if (_backend == MusicBrain::Backend::CUDA)
         {
             _durationsModel = _durationsModel.cuda();
@@ -960,7 +960,7 @@ void AcademicSongMakerDialog::models_from_bson(const bson_t& merged_bson)
 
     bson_iter_t fields;
     bson_iter_t fieldsChild;
-    if (bson_iter_find_descendant(&merged_bson_inner, "fields", &child) && BSON_ITER_HOLDS_DOCUMENT(&child) && bson_iter_recurse(&child, &fields)) {
+    if (bson_iter_find_descendant(&mergedBsonInner, "fields", &child) && BSON_ITER_HOLDS_DOCUMENT(&child) && bson_iter_recurse(&child, &fields)) {
         if (bson_iter_find_descendant(&fields, "octaves", &fieldsChild) && BSON_ITER_HOLDS_UTF8(&fieldsChild)) {
             ui->octavesComboBox->setCurrentText(bson_iter_utf8(&fieldsChild, nullptr));
         }
@@ -1043,17 +1043,17 @@ void AcademicSongMakerDialog::saveModels()
     if (!path.isNull()) {
         bson_writer_t* writer;
         uint8_t* buf = NULL;
-        size_t buflen = 0;
+        size_t bufLen = 0;
         bson_t* doc;
 
-        writer = bson_writer_new(&buf, &buflen, 0, bson_realloc_ctx, NULL);
+        writer = bson_writer_new(&buf, &bufLen, 0, bson_realloc_ctx, NULL);
 
         bson_writer_begin(writer, &doc);
-        models_to_bson(doc);
+        modelsToBson(doc);
         bson_writer_end(writer);
         bson_writer_destroy(writer);
 
-        QByteArray ret(reinterpret_cast<const char*>(buf), buflen);
+        QByteArray ret(reinterpret_cast<const char*>(buf), bufLen);
         bson_free(buf);
 
         QFile file(path);

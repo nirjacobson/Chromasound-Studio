@@ -56,9 +56,9 @@ private:
     void load(const QString& path);
     void loadPresets();
 
-    QString extract_file_id(const QJsonDocument& message);
-    void generate_file(const QString& apiKey);
-    void download_file(const QString& apiKey, const QString& fileId);
+    QString extractFileId(const QJsonDocument& message);
+    void generateFile(const QString& apiKey);
+    void downloadFile(const QString& apiKey, const QString& fileId);
 
 private slots:
     void instrumentDoubleClicked(QTreeWidgetItem* item, int column);

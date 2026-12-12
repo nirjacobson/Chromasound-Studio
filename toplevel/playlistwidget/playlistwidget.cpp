@@ -259,10 +259,10 @@ void PlaylistWidget::copy()
     bson_writer_t* writer;
 
     uint8_t* buf = nullptr;
-    size_t buflen = 0;
+    size_t bufLen = 0;
     bson_t* doc;
 
-    writer = bson_writer_new(&buf, &buflen, 0, bson_realloc_ctx, NULL);
+    writer = bson_writer_new(&buf, &bufLen, 0, bson_realloc_ctx, NULL);
 
     bson_writer_begin(writer, &doc);
 
@@ -278,9 +278,9 @@ void PlaylistWidget::copy()
         bson_init(&b_item);
         BSON::fromPlaylistItem(&b_item, playlistItem);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i++, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i++, &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_DOCUMENT(&items, key, &b_item);
     }
@@ -290,7 +290,7 @@ void PlaylistWidget::copy()
     bson_writer_destroy(writer);
 
     QMimeData* mimeData = new QMimeData;
-    mimeData->setData("application/bson", QByteArray((const char*)buf, buflen));
+    mimeData->setData("application/bson", QByteArray((const char*)buf, bufLen));
 
     QClipboard* clipboard = QGuiApplication::clipboard();
     clipboard->setMimeData(mimeData);

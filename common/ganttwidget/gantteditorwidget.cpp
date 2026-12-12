@@ -108,7 +108,7 @@ void GanttEditorWidget::setRowHeight(int height)
     _rowHeight = height;
 }
 
-float GanttEditorWidget::playlength() const
+float GanttEditorWidget::playLength() const
 {
     float end = 0;
     if (_items) {
@@ -125,7 +125,7 @@ float GanttEditorWidget::playlength() const
 
 float GanttEditorWidget::visibleLength() const
 {
-    return ((int)(playlength() / _app->project().beatsPerBar()) + 1) * _app->project().beatsPerBar();
+    return ((int)(playLength() / _app->project().beatsPerBar()) + 1) * _app->project().beatsPerBar();
 }
 
 void GanttEditorWidget::paintFull(QPaintEvent* event)

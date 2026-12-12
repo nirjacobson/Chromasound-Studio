@@ -135,15 +135,15 @@ class VGMStream
 
         QByteArray encodeStandardPCM(const Project& project, QList<StreamItem*>& items, const float loopStart = -1, const float loopEnd = -1);
 
-        QByteArray generateHeader(const Project& project, const QByteArray& data, const int totalSamples, const int loopOffsetData, const int gd3size, const bool selectionLoop);
+        QByteArray generateHeader(const Project& project, const QByteArray& data, const int totalSamples, const int loopOffsetData, const int gd3Size, const bool selectionLoop);
 
         void encodePitchItem(const StreamPitchItem* item, const Note& note, QByteArray& data);
 
     private:
         static QList<float> frequencies;
         static QList<QList<int>> slotsByAlg;
-        static QList<int> ym2612_frequencies;
-        static QList<int> ym2413_frequencies;
+        static QList<int> ym2612Frequencies;
+        static QList<int> ym2413Frequencies;
 
         class StreamSettingsItem : public StreamItem {
             public:

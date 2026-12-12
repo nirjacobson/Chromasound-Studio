@@ -5,13 +5,13 @@ SortFilterProxyModel::SortFilterProxyModel()
 
 }
 
-bool SortFilterProxyModel::lessThan(const QModelIndex& source_left, const QModelIndex& source_right) const
+bool SortFilterProxyModel::lessThan(const QModelIndex& sourceLeft, const QModelIndex& sourceRight) const
 {
     FilesystemModel* sourceModel = dynamic_cast<FilesystemModel*>(QSortFilterProxyModel::sourceModel());
 
     if (sourceModel) {
-        QFileInfo leftInfo = sourceModel->fileInfo(source_left);
-        QFileInfo rightInfo = sourceModel->fileInfo(source_right);
+        QFileInfo leftInfo = sourceModel->fileInfo(sourceLeft);
+        QFileInfo rightInfo = sourceModel->fileInfo(sourceRight);
 
         if (leftInfo.isDir() && !rightInfo.isDir()) {
             return false;
@@ -22,7 +22,7 @@ bool SortFilterProxyModel::lessThan(const QModelIndex& source_left, const QModel
         }
     }
 
-    return !QSortFilterProxyModel::lessThan(source_left, source_right);
+    return !QSortFilterProxyModel::lessThan(sourceLeft, sourceRight);
 }
 
 Qt::DropActions SortFilterProxyModel::supportedDropActions() const

@@ -134,7 +134,7 @@ class GanttEditorWidget : public DamageWidget
 
         std::function<float(void)> _positionFunction;
 
-        float playlength() const;
+        float playLength() const;
         float visibleLength() const;
 
         // DamageWidget interface

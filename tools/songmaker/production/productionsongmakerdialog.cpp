@@ -345,7 +345,7 @@ void ProductionSongMakerDialog::okClicked() {
     _claudeMovie->start();
     _claudeTextTimer.start(1000/60);
 
-    generate_file(apiKey);
+    generateFile(apiKey);
 }
 
 void ProductionSongMakerDialog::fileMenuAboutToShow() {
@@ -515,7 +515,7 @@ void ProductionSongMakerDialog::didFinish(bool success) {
     ui->okPushButton->setEnabled(true);
 }
 
-QString ProductionSongMakerDialog::extract_file_id(const QJsonDocument& message) {
+QString ProductionSongMakerDialog::extractFileId(const QJsonDocument& message) {
     const QJsonArray& contentArray = message["content"].toArray();
 
     for (const auto& block : contentArray) {
@@ -535,7 +535,7 @@ QString ProductionSongMakerDialog::extract_file_id(const QJsonDocument& message)
     return "";
 }
 
-void ProductionSongMakerDialog::generate_file(const QString& apiKey) {
+void ProductionSongMakerDialog::generateFile(const QString& apiKey) {
     QFile promptFile(":/prompts/makesong.txt");
 
     if (!promptFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -607,9 +607,9 @@ void ProductionSongMakerDialog::generate_file(const QString& apiKey) {
         if (reply->error() == QNetworkReply::NoError) {
             QByteArray responseData = reply->readAll();
             QJsonDocument responseDoc = QJsonDocument::fromJson(responseData);
-            QString fileId = extract_file_id(responseDoc);
+            QString fileId = extractFileId(responseDoc);
 
-            download_file(apiKey, fileId);
+            downloadFile(apiKey, fileId);
         } else {
             QMessageBox::critical(this, tr("Error"),
                 tr("An error occurred while asking Claude to generate the song."));
@@ -622,7 +622,7 @@ void ProductionSongMakerDialog::generate_file(const QString& apiKey) {
     });
 }
 
-void ProductionSongMakerDialog::download_file(const QString& apiKey, const QString& fileId) {
+void ProductionSongMakerDialog::downloadFile(const QString& apiKey, const QString& fileId) {
     if (fileId.isEmpty()) {
         QMessageBox::critical(this, tr("Error"),
             tr("For some reason, Claude did not generate the song. Please try again."));

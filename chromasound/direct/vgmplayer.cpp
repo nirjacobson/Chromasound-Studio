@@ -232,16 +232,16 @@ quint32 VGMPlayer::fletcher32(const QByteArray& data)
     len = (len + 1) & ~1;
 
     for (c0 = c1 = i = 0; len > 0; ) {
-        quint32 blocklen = len;
-        if (blocklen > 360*2) {
-            blocklen = 360*2;
+        quint32 blockLen = len;
+        if (blockLen > 360*2) {
+            blockLen = 360*2;
         }
-        len -= blocklen;
+        len -= blockLen;
 
         do {
             c0 = c0 + data[i++];
             c1 = c1 + c0;
-        } while ((blocklen -= 2));
+        } while ((blockLen -= 2));
 
         c0 = c0 % 65535;
         c1 = c1 % 65535;

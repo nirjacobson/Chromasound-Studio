@@ -26,26 +26,26 @@ Application::~Application()
 
 bool Application::isRaspberryPi()
 {
-    QFile cpuinfo("/proc/cpuinfo");
+    QFile cpuInfo("/proc/cpuinfo");
 
-    if (cpuinfo.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        if (cpuinfo.isReadable()) {
-            QString contents = cpuinfo.readAll();
+    if (cpuInfo.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        if (cpuInfo.isReadable()) {
+            QString contents = cpuInfo.readAll();
             QTextStream textStream(&contents);
 
             while (!textStream.atEnd()) {
                 QString line = textStream.readLine();
 
                 if (line.startsWith("Model")) {
-                    cpuinfo.close();
+                    cpuInfo.close();
                     return line.contains("Raspberry Pi");
                 }
             }
         }
 
-        cpuinfo.close();
+        cpuInfo.close();
     } else {
-        qDebug() << cpuinfo.errorString();
+        qDebug() << cpuInfo.errorString();
     }
 
     return false;

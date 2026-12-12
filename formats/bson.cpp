@@ -9,10 +9,10 @@ QByteArray BSON::encode(const Project& project)
 {
     bson_writer_t* writer;
     uint8_t* buf = NULL;
-    size_t buflen = 0;
+    size_t bufLen = 0;
     bson_t* doc;
 
-    writer = bson_writer_new(&buf, &buflen, 0, bson_realloc_ctx, NULL);
+    writer = bson_writer_new(&buf, &bufLen, 0, bson_realloc_ctx, NULL);
 
     bson_writer_begin(writer, &doc);
     fromProject(doc, project);
@@ -20,7 +20,7 @@ QByteArray BSON::encode(const Project& project)
 
     bson_writer_destroy(writer);
 
-    QByteArray ret(reinterpret_cast<const char*>(buf), buflen);
+    QByteArray ret(reinterpret_cast<const char*>(buf), bufLen);
 
     bson_free(buf);
 
@@ -54,10 +54,10 @@ QByteArray BSON::encodeSettings(const Settings* settings)
 {
     bson_writer_t* writer;
     uint8_t* buf = NULL;
-    size_t buflen = 0;
+    size_t bufLen = 0;
     bson_t* doc;
 
-    writer = bson_writer_new(&buf, &buflen, 0, bson_realloc_ctx, NULL);
+    writer = bson_writer_new(&buf, &bufLen, 0, bson_realloc_ctx, NULL);
 
     bson_t sb = settings->toBSON();
     bson_writer_begin(writer, &doc);
@@ -66,7 +66,7 @@ QByteArray BSON::encodeSettings(const Settings* settings)
 
     bson_writer_destroy(writer);
 
-    QByteArray ret(reinterpret_cast<const char*>(buf), buflen);
+    QByteArray ret(reinterpret_cast<const char*>(buf), bufLen);
 
     bson_free(buf);
 
@@ -273,9 +273,9 @@ void BSON::fromTrack(bson_t* dst, const Track& track)
         bson_init(&b_item);
         fromTrackItem(&b_item, item);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i++, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i++, &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_DOCUMENT(&items, key, &b_item);
     }
@@ -289,9 +289,9 @@ void BSON::fromTrack(bson_t* dst, const Track& track)
         bson_init(&b_change);
         fromTrackSettingsChange(&b_change, sc);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i++, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i++, &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_DOCUMENT(&settingsChanges, key, &b_change);
     }
@@ -305,9 +305,9 @@ void BSON::fromTrack(bson_t* dst, const Track& track)
         bson_init(&b_change);
         fromTrackPitchChange(&b_change, pc);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i++, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i++, &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_DOCUMENT(&pitchChanges, key, &b_change);
     }
@@ -371,9 +371,9 @@ void BSON::fromPattern(bson_t* dst, const Pattern& pattern)
         bson_init(&b_track);
         fromTrack(&b_track, *it.value());
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(it.key(), &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(it.key(), &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_DOCUMENT(&tracks, key, &b_track);
     }
@@ -661,9 +661,9 @@ void BSON::fromPlaylist(bson_t* dst, const Playlist& playlist)
         bson_init(&b_item);
         fromPlaylistItem(&b_item, item);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i++, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i++, &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_DOCUMENT(&items, key, &b_item);
     }
@@ -677,9 +677,9 @@ void BSON::fromPlaylist(bson_t* dst, const Playlist& playlist)
         bson_init(&b_change);
         fromLFOChange(&b_change, lfoChange);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i++, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i++, &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_DOCUMENT(&lfoChanges, key, &b_change);
     }
@@ -693,9 +693,9 @@ void BSON::fromPlaylist(bson_t* dst, const Playlist& playlist)
         bson_init(&b_change);
         fromNoiseFrequencyChange(&b_change, nfChange);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i++, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i++, &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_DOCUMENT(&noiseFrequencyChanges, key, &b_change);
     }
@@ -709,9 +709,9 @@ void BSON::fromPlaylist(bson_t* dst, const Playlist& playlist)
         bson_init(&b_change);
         fromEnvelopeFrequencyChange(&b_change, efChange);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i++, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i++, &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_DOCUMENT(&envelopeFrequencyChanges, key, &b_change);
     }
@@ -725,9 +725,9 @@ void BSON::fromPlaylist(bson_t* dst, const Playlist& playlist)
         bson_init(&b_change);
         fromEnvelopeShapeChange(&b_change, esChange);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i++, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i++, &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_DOCUMENT(&envelopeShapeChanges, key, &b_change);
     }
@@ -741,9 +741,9 @@ void BSON::fromPlaylist(bson_t* dst, const Playlist& playlist)
         bson_init(&b_change);
         fromUserToneChange(&b_change, utChange);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i++, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i++, &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_DOCUMENT(&userToneChanges, key, &b_change);
     }
@@ -837,9 +837,9 @@ void BSON::fromProject(bson_t* dst,const Project& project)
         bson_init(&b_channel);
         fromChannel(&b_channel, channel);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i++, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i++, &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_DOCUMENT(&channels, key, &b_channel);
     }
@@ -857,9 +857,9 @@ void BSON::fromProject(bson_t* dst,const Project& project)
         bson_init(&b_pattern);
         fromPattern(&b_pattern, *pattern);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i++, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i++, &key, keyBuff, sizeof keyBuff);
 
         BSON_APPEND_DOCUMENT(&patterns, key, &b_pattern);
     }
@@ -1099,16 +1099,16 @@ void BSON::fromTensor(bson_t* dst, const at::Tensor& tensor)
             bson_init(&b_tensor);
             fromTensor(&b_tensor, tensor[i]);
 
-            char keybuff[8];
+            char keyBuff[8];
             const char* key;
-            bson_uint32_to_string(i, &key, keybuff, sizeof keybuff);
+            bson_uint32_to_string(i, &key, keyBuff, sizeof keyBuff);
             BSON_APPEND_ARRAY(dst, key, &b_tensor);
         }
     } else {
         for (int i = 0; i < tensor.size(0); i++) {
-            char keybuff[8];
+            char keyBuff[8];
             const char* key;
-            bson_uint32_to_string(i, &key, keybuff, sizeof keybuff);
+            bson_uint32_to_string(i, &key, keyBuff, sizeof keyBuff);
             BSON_APPEND_DOUBLE(dst, key, tensor[i].item().toDouble());
         }
     }
@@ -1179,9 +1179,9 @@ void BSON::fromModel(bson_t* dst, const MusicBrain::Model& model)
     for (int i = 0; i < W1.size(); i++) {
         bson_init(&b_tensor);
         fromTensor(&b_tensor, W1[i]);
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i, &key, keyBuff, sizeof keyBuff);
         BSON_APPEND_ARRAY(&b_W1, key, &b_tensor);
     }
     bson_append_array_end(dst, &b_W1);
@@ -1190,9 +1190,9 @@ void BSON::fromModel(bson_t* dst, const MusicBrain::Model& model)
     for (int i = 0; i < b1.size(); i++) {
         bson_init(&b_tensor);
         fromTensor(&b_tensor, b1[i]);
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i, &key, keyBuff, sizeof keyBuff);
         BSON_APPEND_ARRAY(&b_b1, key, &b_tensor);
     }
     bson_append_array_end(dst, &b_b1);
@@ -1201,9 +1201,9 @@ void BSON::fromModel(bson_t* dst, const MusicBrain::Model& model)
     for (int i = 0; i < W.size(); i++) {
         bson_init(&b_tensor);
         fromTensor(&b_tensor, W[i]);
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i, &key, keyBuff, sizeof keyBuff);
         BSON_APPEND_ARRAY(&b_W, key, &b_tensor);
     }
     bson_append_array_end(dst, &b_W);
@@ -1212,9 +1212,9 @@ void BSON::fromModel(bson_t* dst, const MusicBrain::Model& model)
     for (int i = 0; i < b.size(); i++) {
         bson_init(&b_tensor);
         fromTensor(&b_tensor, b[i]);
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i, &key, keyBuff, sizeof keyBuff);
         BSON_APPEND_ARRAY(&b_b, key, &b_tensor);
     }
     bson_append_array_end(dst, &b_b);
@@ -1223,9 +1223,9 @@ void BSON::fromModel(bson_t* dst, const MusicBrain::Model& model)
     for (int i = 0; i < W2.size(); i++) {
         bson_init(&b_tensor);
         fromTensor(&b_tensor, W2[i]);
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i, &key, keyBuff, sizeof keyBuff);
         BSON_APPEND_ARRAY(&b_W2, key, &b_tensor);
     }
     bson_append_array_end(dst, &b_W2);
@@ -1234,9 +1234,9 @@ void BSON::fromModel(bson_t* dst, const MusicBrain::Model& model)
     for (int i = 0; i < b2.size(); i++) {
         bson_init(&b_tensor);
         fromTensor(&b_tensor, b2[i]);
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i, &key, keyBuff, sizeof keyBuff);
         BSON_APPEND_ARRAY(&b_b2, key, &b_tensor);
     }
     bson_append_array_end(dst, &b_b2);
@@ -1247,9 +1247,9 @@ void BSON::fromModel(bson_t* dst, const MusicBrain::Model& model)
         bson_init(&_classes);
         fromTensor(&_classes, classes[i]);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i, &key, keyBuff, sizeof keyBuff);
         BSON_APPEND_ARRAY(&b_classes, key, &_classes);
     }
     bson_append_array_end(dst, &b_classes);
@@ -1260,9 +1260,9 @@ void BSON::fromModel(bson_t* dst, const MusicBrain::Model& model)
         bson_init(&_layerSizes);
         fromTensor(&_layerSizes, layerSizes[i]);
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i, &key, keyBuff, sizeof keyBuff);
         BSON_APPEND_ARRAY(&b_layerSizes, key, &_layerSizes);
     }
     bson_append_array_end(dst, &b_layerSizes);

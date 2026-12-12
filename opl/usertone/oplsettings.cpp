@@ -59,9 +59,9 @@ bson_t OPLSettings::toBSON() const
     for (int i = 0; i < 2; i++) {
         bson_t operatorSettings = _operators[i].toBSON();
 
-        char keybuff[8];
+        char keyBuff[8];
         const char* key;
-        bson_uint32_to_string(i, &key, keybuff, sizeof keybuff);
+        bson_uint32_to_string(i, &key, keyBuff, sizeof keyBuff);
         BSON_APPEND_DOCUMENT(&operators, key, &operatorSettings);
     }
     bson_append_array_end(&bson, &operators);

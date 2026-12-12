@@ -50,7 +50,7 @@ class PianoRollVelocitiesWidget : public GanttBottomWidget
         int _cellWidth;
         float _cellBeats;
 
-        float playlength() const;
+        float playLength() const;
 
         // DamageWidget interface
     private:

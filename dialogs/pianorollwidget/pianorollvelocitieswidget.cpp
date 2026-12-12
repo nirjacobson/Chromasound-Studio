@@ -69,7 +69,7 @@ void PianoRollVelocitiesWidget::setDefaultPlaylength(const float length)
 
 int PianoRollVelocitiesWidget::length() const
 {
-    int visibleLength = ((int)(playlength() / _app->project().beatsPerBar()) + 1) * _app->project().beatsPerBar();
+    int visibleLength = ((int)(playLength() / _app->project().beatsPerBar()) + 1) * _app->project().beatsPerBar();
     int totalWidth = _cellWidth * visibleLength / _cellBeats;
 
     return totalWidth;
@@ -109,7 +109,7 @@ void PianoRollVelocitiesWidget::setBarColor(const QColor& color)
     _barColor = color;
 }
 
-float PianoRollVelocitiesWidget::playlength() const
+float PianoRollVelocitiesWidget::playLength() const
 {
     float end = 0;
     if (_items) {

@@ -13,7 +13,7 @@ class SortFilterProxyModel : public QSortFilterProxyModel
 
         // QSortFilterProxyModel interface
     protected:
-        bool lessThan(const QModelIndex& source_left, const QModelIndex& source_right) const;
+        bool lessThan(const QModelIndex& sourceLeft, const QModelIndex& sourceRight) const;
 
         // QAbstractItemModel interface
     public:

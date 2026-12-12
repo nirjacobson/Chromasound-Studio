@@ -53,7 +53,7 @@ namespace MusicBrain
     struct TrainingArgs
     {
         torch::Tensor classes;
-        torch::Tensor ll_sizes;
+        torch::Tensor llSizes;
         int trainingIters;
         torch::Tensor X;
         torch::Tensor Y;
@@ -67,7 +67,7 @@ namespace MusicBrain
 
     struct GeneratingNotesArgs
     {
-        std::vector<std::pair<torch::Tensor, torch::Tensor>> chords_phrases;
+        std::vector<std::pair<torch::Tensor, torch::Tensor>> chordsPhrases;
         torch::Tensor times;
     };
 
@@ -82,7 +82,7 @@ namespace MusicBrain
     protected:
         Backend _backend;
 
-        torch::Tensor moved_tensor(const torch::Tensor& t);
+        torch::Tensor movedTensor(const torch::Tensor& t);
     };
 
     class GenerationWorker : public Worker
@@ -107,7 +107,7 @@ namespace MusicBrain
         void doTrain(const TrainingArgs& args)
         {
             _classes = &args.classes;
-            _ll_sizes = &args.ll_sizes;
+            _llSizes = &args.llSizes;
             _iters = args.trainingIters;
             _X = &args.X;
             _Y = &args.Y;
@@ -118,13 +118,13 @@ namespace MusicBrain
     protected:
         void run() override
         {
-            MusicBrain::Model result = train(*_classes, *_ll_sizes, _iters, *_X, *_Y);
+            MusicBrain::Model result = train(*_classes, *_llSizes, _iters, *_X, *_Y);
             emit finished(result);
         }
 
     private:
         const torch::Tensor* _classes;
-        const torch::Tensor* _ll_sizes;
+        const torch::Tensor* _llSizes;
         int _iters;
         const torch::Tensor* _X;
         const torch::Tensor* _Y;
@@ -133,7 +133,7 @@ namespace MusicBrain
             emit progressUpdated(progress);
         }
 
-        Model train(const torch::Tensor classes, const at::Tensor& ll_sizes, const int iters, const at::Tensor& x, const at::Tensor& y);
+        Model train(const torch::Tensor classes, const at::Tensor& llSizes, const int iters, const at::Tensor& x, const at::Tensor& y);
 
     signals:
         void lossUpdate(const std::vector<torch::Tensor> losses);
@@ -163,7 +163,7 @@ namespace MusicBrain
     protected:
         void run() override
         {
-            Result result = generate_chords(*_model, _bars);
+            Result result = generateChords(*_model, _bars);
 
             emit finished(result);
         }
@@ -180,8 +180,8 @@ namespace MusicBrain
         }
         int _progress = 0;
 
-        std::vector<torch::Tensor> generate_chords(const Model& model, const int bars);
-        torch::Tensor clean_chord(const torch::Tensor& chord);
+        std::vector<torch::Tensor> generateChords(const Model& model, const int bars);
+        torch::Tensor cleanChord(const torch::Tensor& chord);
 
     public:
 
@@ -209,7 +209,7 @@ namespace MusicBrain
     protected:
         void run() override
         {
-            Result result = generate_phrases(*_model, _bars);
+            Result result = generatePhrases(*_model, _bars);
 
             emit finished(result);
         }
@@ -226,7 +226,7 @@ namespace MusicBrain
         }
         int _progress = 0;
 
-        torch::Tensor generate_phrases(const Model& model, const int bars);
+        torch::Tensor generatePhrases(const Model& model, const int bars);
 
     public:
 
@@ -254,7 +254,7 @@ namespace MusicBrain
     protected:
         void run() override
         {
-            Result result = generate_times(*_model, _bars);
+            Result result = generateTimes(*_model, _bars);
 
             emit finished(result);
         }
@@ -271,7 +271,7 @@ namespace MusicBrain
         }
         int _progress = 0;
 
-        torch::Tensor generate_times(const Model& model, const int bars);
+        torch::Tensor generateTimes(const Model& model, const int bars);
 
     public:
 
@@ -290,7 +290,7 @@ namespace MusicBrain
         typedef torch::Tensor Result;
 
         void doGenerateNotes(const GeneratingNotesArgs& args) {
-            _chords_phrases = &args.chords_phrases;
+            _chordsPhrases = &args.chordsPhrases;
             _times = &args.times;
 
             start();
@@ -299,20 +299,20 @@ namespace MusicBrain
     protected:
         void run() override
         {
-            Result result = generate_notes(*_chords_phrases, *_times);
+            Result result = generateNotes(*_chordsPhrases, *_times);
 
             emit finished(result);
         }
 
     private:
-        const std::vector<std::pair<torch::Tensor, torch::Tensor>>* _chords_phrases;
+        const std::vector<std::pair<torch::Tensor, torch::Tensor>>* _chordsPhrases;
         const torch::Tensor* _times;
 
         void updateProgress(const int progress) {
             emit progressUpdated(progress);
         }
 
-        torch::Tensor generate_notes(const std::vector<std::pair<torch::Tensor, torch::Tensor>>& chords_phrases, const torch::Tensor& times);
+        torch::Tensor generateNotes(const std::vector<std::pair<torch::Tensor, torch::Tensor>>& chordsPhrases, const torch::Tensor& times);
 
     public:
 
