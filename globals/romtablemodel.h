@@ -11,7 +11,7 @@ class ROMTableModel : public QAbstractTableModel
     Q_OBJECT
 
 public:
-    explicit ROMTableModel(QObject *parent, const ROM& rom);
+    explicit ROMTableModel(QObject* parent, const ROM& rom);
 
     // Header:
     QVariant headerData(int section,
@@ -19,10 +19,10 @@ public:
                         int role = Qt::DisplayRole) const override;
 
     // Basic functionality:
-    int rowCount(const QModelIndex &parent = QModelIndex()) const override;
-    int columnCount(const QModelIndex &parent = QModelIndex()) const override;
+    int rowCount(const QModelIndex& parent = QModelIndex()) const override;
+    int columnCount(const QModelIndex& parent = QModelIndex()) const override;
 
-    QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
+    QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
 
     void doUpdate();
 

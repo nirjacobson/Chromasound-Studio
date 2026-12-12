@@ -1,7 +1,7 @@
 #include "opnoperatorwidget.h"
 #include "ui_opnoperatorwidget.h"
 
-OPNOperatorWidget::OPNOperatorWidget(QWidget *parent)
+OPNOperatorWidget::OPNOperatorWidget(QWidget* parent)
     : QWidget(parent)
     , ui(new Ui::OPNOperatorWidget)
     , _app(nullptr)

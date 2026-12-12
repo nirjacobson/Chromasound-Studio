@@ -1,6 +1,6 @@
 #include "gantteditorwidget.h"
 
-GanttEditorWidget::GanttEditorWidget(QWidget *parent)
+GanttEditorWidget::GanttEditorWidget(QWidget* parent)
     : DamageWidget{parent}
     , _top(0)
     , _left(0)

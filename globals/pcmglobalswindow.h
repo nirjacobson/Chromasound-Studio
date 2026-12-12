@@ -18,13 +18,13 @@ class PCMGlobalsWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit PCMGlobalsWindow(QWidget *parent = nullptr, Application* app = nullptr);
+    explicit PCMGlobalsWindow(QWidget* parent = nullptr, Application* app = nullptr);
     ~PCMGlobalsWindow();
 
     void doUpdate();
 
 private:
-    Ui::PCMGlobalsWindow *ui;
+    Ui::PCMGlobalsWindow* ui;
     Application* _app;
 
 private slots:

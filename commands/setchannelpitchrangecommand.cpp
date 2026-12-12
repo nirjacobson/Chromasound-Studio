@@ -1,7 +1,7 @@
 #include "setchannelpitchrangecommand.h"
 #include "mainwindow.h"
 
-SetChannelPitchRangeCommand::SetChannelPitchRangeCommand(MainWindow *window, Channel &channel, const int pitchRange)
+SetChannelPitchRangeCommand::SetChannelPitchRangeCommand(MainWindow* window, Channel& channel, const int pitchRange)
     : _mainWindow(window)
     , _channel(channel)
     , _originalPitchRange(channel.settings().pitchRange())

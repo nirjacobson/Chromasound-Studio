@@ -13,11 +13,11 @@ class ProjectInfoScreenDialog : public QDialog
     Q_OBJECT
 
 public:
-    explicit ProjectInfoScreenDialog(QWidget *parent, const Project::Info& info);
+    explicit ProjectInfoScreenDialog(QWidget* parent, const Project::Info& info);
     ~ProjectInfoScreenDialog();
 
 private:
-    Ui::ProjectInfoScreenDialog *ui;
+    Ui::ProjectInfoScreenDialog* ui;
 };
 
 #endif // PROJECTINFOSCREENDIALOG_H

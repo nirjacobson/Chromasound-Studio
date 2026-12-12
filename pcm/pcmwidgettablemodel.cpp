@@ -25,7 +25,7 @@ QVariant PCMWidgetTableModel::headerData(int section, Qt::Orientation orientatio
     }
 }
 
-int PCMWidgetTableModel::rowCount(const QModelIndex &parent) const
+int PCMWidgetTableModel::rowCount(const QModelIndex& parent) const
 {
     if (parent.isValid())
         return 0;
@@ -33,7 +33,7 @@ int PCMWidgetTableModel::rowCount(const QModelIndex &parent) const
     return _keys.size();
 }
 
-int PCMWidgetTableModel::columnCount(const QModelIndex &parent) const
+int PCMWidgetTableModel::columnCount(const QModelIndex& parent) const
 {
     if (parent.isValid())
         return 0;
@@ -41,7 +41,7 @@ int PCMWidgetTableModel::columnCount(const QModelIndex &parent) const
     return 2;
 }
 
-QVariant PCMWidgetTableModel::data(const QModelIndex &index, int role) const
+QVariant PCMWidgetTableModel::data(const QModelIndex& index, int role) const
 {
     if (!index.isValid())
         return QVariant();

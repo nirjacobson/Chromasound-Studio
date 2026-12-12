@@ -1,7 +1,7 @@
 #include "melodypatchsetwidget.h"
 #include "ui_melodypatchsetwidget.h"
 
-MelodyPatchsetWidget::MelodyPatchsetWidget(QWidget *parent, Application* app) :
+MelodyPatchsetWidget::MelodyPatchsetWidget(QWidget* parent, Application* app) :
     QWidget(parent),
     ui(new Ui::MelodyPatchsetWidget),
     _app(app)

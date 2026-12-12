@@ -2,7 +2,7 @@
 #include "ui_channelwidget.h"
 #include <QDial>
 
-ChannelWidget::ChannelWidget(QWidget *parent, Application* app, int index)
+ChannelWidget::ChannelWidget(QWidget* parent, Application* app, int index)
     : QWidget(parent)
     , ui(new Ui::ChannelWidget)
     , _app(app)

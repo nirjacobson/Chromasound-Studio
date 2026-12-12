@@ -7,7 +7,7 @@ AddTrackItemsCommand::AddTrackItemsCommand(MainWindow* window, Track& track, con
 
 }
 
-AddTrackItemsCommand::AddTrackItemsCommand(MainWindow *window, Track &track, const float time, const QList<Track::Item *> &items, const QList<Track::PitchChange *> &pitchChanges, bool ignoreLeadingSilence)
+AddTrackItemsCommand::AddTrackItemsCommand(MainWindow* window, Track& track, const float time, const QList<Track::Item*>& items, const QList<Track::PitchChange*>& pitchChanges, bool ignoreLeadingSilence)
     : _mainWindow(window)
     , _track(track)
     , _time(time)

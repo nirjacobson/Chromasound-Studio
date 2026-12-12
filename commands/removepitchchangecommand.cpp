@@ -1,7 +1,7 @@
 #include "removepitchchangecommand.h"
 #include "mainwindow.h"
 
-RemovePitchChangeCommand::RemovePitchChangeCommand(MainWindow *window, Track &track, Track::PitchChange *change)
+RemovePitchChangeCommand::RemovePitchChangeCommand(MainWindow* window, Track& track, Track::PitchChange* change)
     : _mainWindow(window)
     , _track(track)
     , _change(change)

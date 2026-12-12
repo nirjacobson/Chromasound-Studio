@@ -25,11 +25,11 @@ class Player : public QMainWindow
         Q_OBJECT
 
     public:
-        explicit Player(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit Player(QWidget* parent = nullptr, Application* app = nullptr);
         ~Player();
 
     private:
-        Ui::Player *ui;
+        Ui::Player* ui;
         Application* _app;
 
         QList<PlaylistItem> _playlist;

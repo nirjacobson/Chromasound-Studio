@@ -18,7 +18,7 @@ class PianoWidget : public DamageWidget
         Q_PROPERTY(QColor headerTextColor READ headerTextColor WRITE setHeaderTextColor)
 
     public:
-        explicit PianoWidget(QWidget *parent = nullptr);
+        explicit PianoWidget(QWidget* parent = nullptr);
 
         void pressKey(const int key);
         void releaseKey(const int key);

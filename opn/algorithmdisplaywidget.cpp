@@ -11,7 +11,7 @@ QList<AlgorithmGraph> AlgorithmDisplayWidget::GRAPHS = {
     AlgorithmGraph(1, 4, "1,2,3,4", "")
 };
 
-AlgorithmDisplayWidget::AlgorithmDisplayWidget(QWidget *parent)
+AlgorithmDisplayWidget::AlgorithmDisplayWidget(QWidget* parent)
     : QWidget(parent)
     , _algorithm(0)
     , _feedback(0)

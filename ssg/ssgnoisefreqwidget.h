@@ -12,7 +12,7 @@ class SSGNoiseFreqWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit SSGNoiseFreqWidget(QWidget *parent = nullptr);
+        explicit SSGNoiseFreqWidget(QWidget* parent = nullptr);
         ~SSGNoiseFreqWidget();
 
         int setting() const;
@@ -21,7 +21,7 @@ class SSGNoiseFreqWidget : public QWidget
         void changed();
 
     private:
-        Ui::SSGNoiseFreqWidget *ui;
+        Ui::SSGNoiseFreqWidget* ui;
 
     private slots:
         void freqChanged(int value);

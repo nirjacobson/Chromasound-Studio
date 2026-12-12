@@ -1,6 +1,6 @@
 #include "playlistpatternswidget.h"
 
-PlaylistPatternsWidget::PlaylistPatternsWidget(QWidget *parent, Application* app)
+PlaylistPatternsWidget::PlaylistPatternsWidget(QWidget* parent, Application* app)
     : GanttLeftWidget{parent}
     , _app(app)
     , _rows(0)

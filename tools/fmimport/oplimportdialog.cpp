@@ -1,7 +1,7 @@
 #include "oplimportdialog.h"
 #include "ui_oplimportdialog.h"
 
-OPLImportDialog::OPLImportDialog(QWidget *parent)
+OPLImportDialog::OPLImportDialog(QWidget* parent)
     : QMainWindow(parent)
     , ui(new Ui::OPLImportDialog)
     , _tableModel(this, _patchNames, _patchOctaves)

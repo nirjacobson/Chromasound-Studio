@@ -1,7 +1,7 @@
 #include "emulationsettingswidget.h"
 #include "ui_emulationsettingswidget.h"
 
-EmulationSettingsWidget::EmulationSettingsWidget(QWidget *parent) :
+EmulationSettingsWidget::EmulationSettingsWidget(QWidget* parent) :
     QWidget(parent),
     ui(new Ui::EmulationSettingsWidget)
 {

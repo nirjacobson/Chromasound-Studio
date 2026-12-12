@@ -6,7 +6,7 @@
 class UnselectableStringListModel : public QStringListModel
 {
     public:
-        explicit UnselectableStringListModel(QObject *parent = nullptr);
+        explicit UnselectableStringListModel(QObject* parent = nullptr);
 
         // QAbstractItemModel interface
     public:

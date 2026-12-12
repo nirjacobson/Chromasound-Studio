@@ -1,7 +1,7 @@
 #include "opnwidgetwindow.h"
 #include "ui_opnwidgetwindow.h"
 
-OPNWidgetWindow::OPNWidgetWindow(QWidget *parent, Application* app) :
+OPNWidgetWindow::OPNWidgetWindow(QWidget* parent, Application* app) :
     QMainWindow(parent),
     ui(new Ui::OPNWidgetWindow)
 {

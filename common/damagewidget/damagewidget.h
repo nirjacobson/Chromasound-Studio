@@ -9,7 +9,7 @@ class DamageWidget : public QWidget
 {
     Q_OBJECT
 public:
-    explicit DamageWidget(QWidget *parent = nullptr);
+    explicit DamageWidget(QWidget* parent = nullptr);
     ~DamageWidget();
 
     void setNeedsFullPaint();

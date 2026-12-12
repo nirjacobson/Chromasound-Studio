@@ -1,7 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
-MainWindow::MainWindow(QWidget *parent, Application* app)
+MainWindow::MainWindow(QWidget* parent, Application* app)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
     , _app(app)
@@ -1448,7 +1448,7 @@ void MainWindow::showPresetsWindow() {
     }
 }
 
-void MainWindow::showWindow(QWidget *widget, bool resizable) {
+void MainWindow::showWindow(QWidget* widget, bool resizable) {
     auto it = std::ranges::find_if(_otherWindows.begin(), _otherWindows.end(), [widget](MdiSubWindow* w) {
         return w->widget() == widget;
     });
@@ -1814,7 +1814,7 @@ void MainWindow::updateWindowTitle()
                        .arg(_app->undoStack().isClean() ? "" : "*"));
 }
 
-void MainWindow::setStatusMessage(const QString &message)
+void MainWindow::setStatusMessage(const QString& message)
 {
     ui->topWidget->setStatusMessage(message);
 }

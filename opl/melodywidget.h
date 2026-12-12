@@ -17,7 +17,7 @@ class MelodyWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit MelodyWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit MelodyWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~MelodyWidget();
 
         void setApplication(Application* app);
@@ -26,7 +26,7 @@ class MelodyWidget : public QWidget
         void doUpdate();
 
     private:
-        Ui::MelodyWidget *ui;
+        Ui::MelodyWidget* ui;
         Application* _app;
         MelodyChannelSettings* _settings;
 

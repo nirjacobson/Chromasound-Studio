@@ -12,7 +12,7 @@ Pattern::~Pattern()
     }
 }
 
-Pattern::Pattern(Pattern &other) {
+Pattern::Pattern(Pattern& other) {
     _name = other._name;
     for (auto it = other._tracks.begin(); it != other._tracks.end(); ++it) {
         _tracks.insert(it.key(), new Track(**it));

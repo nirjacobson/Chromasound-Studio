@@ -145,7 +145,7 @@ bool Chromasound_Direct::isPaused() const
     return _vgmPlayer->isPaused();
 }
 
-void Chromasound_Direct::uploadPCM(const QByteArray &pcm)
+void Chromasound_Direct::uploadPCM(const QByteArray& pcm)
 {
     _vgmPlayer->uploadPCM(pcm);
 }

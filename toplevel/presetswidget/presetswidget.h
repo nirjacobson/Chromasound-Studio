@@ -23,11 +23,11 @@ class PresetsWidget : public QWidget
     Q_OBJECT
 
 public:
-    explicit PresetsWidget(QWidget *parent = nullptr, Application* app = nullptr);
+    explicit PresetsWidget(QWidget* parent = nullptr, Application* app = nullptr);
     ~PresetsWidget();
 
 private:
-    Ui::PresetsWidget *ui;
+    Ui::PresetsWidget* ui;
     Application* _app;
 
     void loadPresets();

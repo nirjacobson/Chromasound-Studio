@@ -19,7 +19,7 @@ class OPNEnvelopeDisplayWidget : public QWidget
         Q_PROPERTY(QColor releaseColor READ releaseColor WRITE setReleaseColor)
 
     public:
-        explicit OPNEnvelopeDisplayWidget(QWidget *parent = nullptr);
+        explicit OPNEnvelopeDisplayWidget(QWidget* parent = nullptr);
 
         void setSettings(const OPNEnvelopeSettings* settings);
 

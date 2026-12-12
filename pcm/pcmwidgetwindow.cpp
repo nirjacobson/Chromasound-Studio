@@ -1,7 +1,7 @@
 #include "pcmwidgetwindow.h"
 #include "ui_pcmwidgetwindow.h"
 
-PCMWidgetWindow::PCMWidgetWindow(QWidget *parent, Application* app)
+PCMWidgetWindow::PCMWidgetWindow(QWidget* parent, Application* app)
     : QMainWindow(parent)
     , ui(new Ui::PCMWidgetWindow)
 {

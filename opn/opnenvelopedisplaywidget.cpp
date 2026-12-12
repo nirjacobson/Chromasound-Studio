@@ -2,7 +2,7 @@
 
 QPointF OPNEnvelopeDisplayWidget::NULL_POINTF = QPointF(-1, -1);
 
-OPNEnvelopeDisplayWidget::OPNEnvelopeDisplayWidget(QWidget *parent)
+OPNEnvelopeDisplayWidget::OPNEnvelopeDisplayWidget(QWidget* parent)
     : QWidget(parent)
     , _settings(nullptr)
     , _backgroundColor(Qt::white)

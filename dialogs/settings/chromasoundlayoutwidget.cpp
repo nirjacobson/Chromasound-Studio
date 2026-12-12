@@ -1,7 +1,7 @@
 #include "chromasoundlayoutwidget.h"
 #include "ui_chromasoundlayoutwidget.h"
 
-ChromasoundLayoutWidget::ChromasoundLayoutWidget(QWidget *parent) :
+ChromasoundLayoutWidget::ChromasoundLayoutWidget(QWidget* parent) :
     QWidget(parent),
     ui(new Ui::ChromasoundLayoutWidget)
 {

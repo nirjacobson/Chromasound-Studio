@@ -2,7 +2,7 @@
 #include "commands/composite/updategroupcommand.h"
 #include "ui_pianorollwidget.h"
 
-PianoRollWidget::PianoRollWidget(QWidget *parent, Application* app)
+PianoRollWidget::PianoRollWidget(QWidget* parent, Application* app)
     : QMainWindow(parent)
     , _app(app)
     , ui(new Ui::PianoRollWidget)

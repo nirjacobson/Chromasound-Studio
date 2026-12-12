@@ -1,7 +1,7 @@
 #include "fmglobalswidget.h"
 #include "ui_fmglobalswidget.h"
 
-FMGlobalsWidget::FMGlobalsWidget(QWidget *parent, Application* app) :
+FMGlobalsWidget::FMGlobalsWidget(QWidget* parent, Application* app) :
     QWidget(parent),
     ui(new Ui::FMGlobalsWidget),
     _app(app)

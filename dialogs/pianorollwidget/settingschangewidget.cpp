@@ -1,7 +1,7 @@
 #include "settingschangewidget.h"
 #include "ui_settingschangewidget.h"
 
-SettingsChangeWidget::SettingsChangeWidget(QWidget *parent) :
+SettingsChangeWidget::SettingsChangeWidget(QWidget* parent) :
     QWidget(parent),
     ui(new Ui::SettingsChangeWidget)
 {

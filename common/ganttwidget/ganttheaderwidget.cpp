@@ -1,6 +1,6 @@
 #include "ganttheaderwidget.h"
 
-GanttHeaderWidget::GanttHeaderWidget(QWidget *parent)
+GanttHeaderWidget::GanttHeaderWidget(QWidget* parent)
     : ScrollableWidget{parent}
     , _items(nullptr)
     , _left(0)

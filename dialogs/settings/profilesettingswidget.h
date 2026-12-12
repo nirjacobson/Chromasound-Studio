@@ -15,14 +15,14 @@ class ProfileSettingsWidget : public QWidget
     Q_OBJECT
 
 public:
-    explicit ProfileSettingsWidget(QWidget *parent = nullptr);
+    explicit ProfileSettingsWidget(QWidget* parent = nullptr);
     ~ProfileSettingsWidget();
 
     QString device() const;
     Chromasound_Studio::Profile profile() const;
 
 private:
-    Ui::ProfileSettingsWidget *ui;
+    Ui::ProfileSettingsWidget* ui;
 
 private slots:
     void comboBoxChanged(const int index);

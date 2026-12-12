@@ -1,7 +1,7 @@
 #include "rombuilderdialog.h"
 #include "ui_rombuilderdialog.h"
 
-ROMBuilderDialog::ROMBuilderDialog(QWidget *parent)
+ROMBuilderDialog::ROMBuilderDialog(QWidget* parent)
     : QMainWindow(parent)
     , ui(new Ui::ROMBuilderDialog)
     , _tableModel(this, _names, _paths)

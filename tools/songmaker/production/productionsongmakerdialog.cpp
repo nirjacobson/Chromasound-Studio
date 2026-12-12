@@ -5,7 +5,7 @@
 #include <QFile>
 #include <QXmlStreamReader>
 
-ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
+ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget* parent)
     : QMainWindow(parent)
     , _mainWindow(qobject_cast<MainWindow*>(parent))
     , ui(new Ui::ProductionSongMakerDialog)
@@ -36,7 +36,7 @@ ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
 
     QDirListing octavesDirList(":/unison/progressions/");
 
-    for (const auto &entry : octavesDirList) {
+    for (const auto& entry : octavesDirList) {
         QString name = entry.fileName().mid(5);
         ui->octavesComboBox->addItem(name);
     }
@@ -82,7 +82,7 @@ ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
         QTreeWidgetItem* last = ui->presetsTreeWidget->topLevelItem(ui->presetsTreeWidget->topLevelItemCount() - 1);
         last->setIcon(0, QIcon(":/icons/drum.svg"));
         for (int j = 0; j < last->childCount(); ++j) {
-            QTreeWidgetItem *child = last->child(j);
+            QTreeWidgetItem* child = last->child(j);
             child->setIcon(0, QIcon(":/icons/drum.svg"));
         }
     }
@@ -172,13 +172,13 @@ void ProductionSongMakerDialog::refresh() {
     ui->stackedWidget->setCurrentIndex(!apiKey.isEmpty());
 }
 
-void ProductionSongMakerDialog::dragEnterEvent(QDragEnterEvent *event) {
+void ProductionSongMakerDialog::dragEnterEvent(QDragEnterEvent* event) {
     if (event->mimeData()->hasFormat("text/uri-list")) {
         event->acceptProposedAction();
     }
 }
 
-void ProductionSongMakerDialog::dropEvent(QDropEvent *event) {
+void ProductionSongMakerDialog::dropEvent(QDropEvent* event) {
     QByteArray data = event->mimeData()->data("text/uri-list");
     QString pathsString(data);
     QStringList paths = pathsString.split("\r\n");
@@ -201,7 +201,7 @@ void ProductionSongMakerDialog::dropEvent(QDropEvent *event) {
     }
 }
 
-void ProductionSongMakerDialog::closeEvent(QCloseEvent *event) {
+void ProductionSongMakerDialog::closeEvent(QCloseEvent* event) {
     MdiSubWindow* subwindow = dynamic_cast<MdiSubWindow*>(parent());
     subwindow->close();
 }
@@ -233,7 +233,7 @@ void ProductionSongMakerDialog::load(const QString& path) {
     }
 }
 
-void ProductionSongMakerDialog::instrumentDoubleClicked(QTreeWidgetItem *item, int column)
+void ProductionSongMakerDialog::instrumentDoubleClicked(QTreeWidgetItem* item, int column)
 {
     ui->instrumentsTreeWidget->editItem(item, column);
 }
@@ -302,12 +302,12 @@ void ProductionSongMakerDialog::addPresetClicked() {
     }
 }
 
-void ProductionSongMakerDialog::instrumentSelectionChanged(const QItemSelection &selected,
-    const QItemSelection &deselected) {
+void ProductionSongMakerDialog::instrumentSelectionChanged(const QItemSelection& selected,
+    const QItemSelection& deselected) {
     ui->drumPushButton->setDisabled(ui->instrumentsTreeWidget->selectedItems().empty());
 }
 
-void ProductionSongMakerDialog::presetSelectionChanged(const QItemSelection &selected, const QItemSelection &deselected) {
+void ProductionSongMakerDialog::presetSelectionChanged(const QItemSelection& selected, const QItemSelection& deselected) {
     ui->addPresetPushButton->setDisabled(ui->presetsTreeWidget->selectedItems().empty());
 }
 
@@ -351,7 +351,7 @@ void ProductionSongMakerDialog::okClicked() {
 void ProductionSongMakerDialog::fileMenuAboutToShow() {
     ui->actionOpen->setVisible(ui->stackedWidget->currentIndex() > 0);
     ui->actionSave->setVisible(ui->stackedWidget->currentIndex() > 0);
-    for (QAction *action : ui->menuFile->actions()) {
+    for (QAction* action : ui->menuFile->actions()) {
         if (action->isSeparator()) {
             action->setVisible(ui->stackedWidget->currentIndex() > 0);
             break;
@@ -375,7 +375,7 @@ void ProductionSongMakerDialog::saveEnsembleClicked() {
         QStringList instruments;
         QStringList accessors;
         for (int i = 0; i < ui->instrumentsTreeWidget->topLevelItemCount(); ++i) {
-            if (QTreeWidgetItem *item = ui->instrumentsTreeWidget->topLevelItem(i)) {
+            if (QTreeWidgetItem* item = ui->instrumentsTreeWidget->topLevelItem(i)) {
                 drum.append(!item->icon(0).isNull() ? "Drum" : "");
                 instruments.append(item->text(0));
                 accessors.append(item->text(1));
@@ -515,7 +515,7 @@ void ProductionSongMakerDialog::didFinish(bool success) {
     ui->okPushButton->setEnabled(true);
 }
 
-QString ProductionSongMakerDialog::extract_file_id(const QJsonDocument &message) {
+QString ProductionSongMakerDialog::extract_file_id(const QJsonDocument& message) {
     const QJsonArray& contentArray = message["content"].toArray();
 
     for (const auto& block : contentArray) {
@@ -535,7 +535,7 @@ QString ProductionSongMakerDialog::extract_file_id(const QJsonDocument &message)
     return "";
 }
 
-void ProductionSongMakerDialog::generate_file(const QString &apiKey) {
+void ProductionSongMakerDialog::generate_file(const QString& apiKey) {
     QFile promptFile(":/prompts/makesong.txt");
 
     if (!promptFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -548,7 +548,7 @@ void ProductionSongMakerDialog::generate_file(const QString &apiKey) {
     QStringList instruments;
     QStringList percussion;
     for (int i = 0; i < ui->instrumentsTreeWidget->topLevelItemCount(); ++i) {
-        if (QTreeWidgetItem *item = ui->instrumentsTreeWidget->topLevelItem(i)) {
+        if (QTreeWidgetItem* item = ui->instrumentsTreeWidget->topLevelItem(i)) {
             instruments.append(item->text(0));
             if (!item->icon(0).isNull()) {
                 percussion.append(item->text(0));
@@ -622,7 +622,7 @@ void ProductionSongMakerDialog::generate_file(const QString &apiKey) {
     });
 }
 
-void ProductionSongMakerDialog::download_file(const QString &apiKey, const QString &fileId) {
+void ProductionSongMakerDialog::download_file(const QString& apiKey, const QString& fileId) {
     if (fileId.isEmpty()) {
         QMessageBox::critical(this, tr("Error"),
             tr("For some reason, Claude did not generate the song. Please try again."));

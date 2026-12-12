@@ -2,7 +2,7 @@
 
 OPM::OPM() {}
 
-std::map<std::string, FMChannelSettings> OPM::parseOPM(const QString &path)
+std::map<std::string, FMChannelSettings> OPM::parseOPM(const QString& path)
 {
     QFile file(path);
     file.open(QIODevice::ReadOnly);

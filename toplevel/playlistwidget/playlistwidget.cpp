@@ -1,7 +1,7 @@
 #include "playlistwidget.h"
 #include "ui_playlistwidget.h"
 
-PlaylistWidget::PlaylistWidget(QWidget *parent, Application* app) :
+PlaylistWidget::PlaylistWidget(QWidget* parent, Application* app) :
     QMainWindow(parent),
     _app(app),
     ui(new Ui::PlaylistWidget),

@@ -19,7 +19,7 @@ class NoiseWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit NoiseWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit NoiseWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~NoiseWidget();
 
         void setSettings(NoiseChannelSettings* settings);
@@ -28,7 +28,7 @@ class NoiseWidget : public QWidget
         void setApplication(Application* app);
 
     private:
-        Ui::NoiseWidget *ui;
+        Ui::NoiseWidget* ui;
         Application* _app;
         NoiseChannelSettings* _settings;
 

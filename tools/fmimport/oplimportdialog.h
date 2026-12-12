@@ -25,7 +25,7 @@ class OPLImportDialog : public QMainWindow
         Q_OBJECT
 
     public:
-        explicit OPLImportDialog(QWidget *parent = nullptr);
+        explicit OPLImportDialog(QWidget* parent = nullptr);
         ~OPLImportDialog();
 
         void setApplication(Application* app);
@@ -33,7 +33,7 @@ class OPLImportDialog : public QMainWindow
     private:
         static constexpr quint8 VGM_HEADER_DATA_OFFSET = 0x34;
 
-        Ui::OPLImportDialog *ui;
+        Ui::OPLImportDialog* ui;
         Application* _app;
 
         PatchTableModel _tableModel;

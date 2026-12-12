@@ -1,7 +1,7 @@
 #include "rhythmwidget.h"
 #include "ui_rhythmwidget.h"
 
-RhythmWidget::RhythmWidget(QWidget *parent, Application* app) :
+RhythmWidget::RhythmWidget(QWidget* parent, Application* app) :
     QWidget(parent),
     ui(new Ui::RhythmWidget),
     _app(app),

@@ -131,12 +131,12 @@ constexpr uint64_t bswap64 (uint64_t x)
                        ((f) >= FMT_S16_LE) ? 2 : \
                        ((f) >= FMT_S8) ? 1 : sizeof (float))
 
-void audio_interlace (const void * const * in, int format, int channels, void * out, int frames);
-void audio_deinterlace (const void * in, int format, int channels, void * const * out, int frames);
-void audio_from_int (const void * in, int format, float * out, int samples);
-void audio_to_int (const float * in, void * out, int format, int samples);
-void audio_amplify (float * data, int channels, int frames, const float * factors);
-void audio_amplify (float * data, int channels, int frames, StereoVolume volume);
-void audio_soft_clip (float * data, int samples);
+void audio_interlace (const void* const* in, int format, int channels, void* out, int frames);
+void audio_deinterlace (const void* in, int format, int channels, void* const* out, int frames);
+void audio_from_int (const void* in, int format, float* out, int samples);
+void audio_to_int (const float* in, void* out, int format, int samples);
+void audio_amplify (float* data, int channels, int frames, const float* factors);
+void audio_amplify (float* data, int channels, int frames, StereoVolume volume);
+void audio_soft_clip (float* data, int samples);
 
 #endif /* LIBAUDCORE_AUDIO_H */

@@ -15,14 +15,14 @@ class FMLFOWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit FMLFOWidget(QWidget *parent = nullptr);
+        explicit FMLFOWidget(QWidget* parent = nullptr);
         ~FMLFOWidget();
 
         void setApplication(Application* app);
         void setSettings(LFOSettings* settings);
 
     private:
-        Ui::FMLFOWidget *ui;
+        Ui::FMLFOWidget* ui;
         Application* _app;
         LFOSettings* _settings;
 

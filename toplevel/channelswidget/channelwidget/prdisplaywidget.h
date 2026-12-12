@@ -15,7 +15,7 @@ class PRDisplayWidget : public DamageWidget
         Q_PROPERTY(QColor itemColor READ itemColor WRITE setItemColor)
 
     public:
-        explicit PRDisplayWidget(QWidget *parent = nullptr, Application* app = nullptr, int index = 0);
+        explicit PRDisplayWidget(QWidget* parent = nullptr, Application* app = nullptr, int index = 0);
 
         void setApplication(Application* app);
         void setIndex(const int i);

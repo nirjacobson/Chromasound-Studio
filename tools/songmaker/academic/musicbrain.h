@@ -93,7 +93,7 @@ namespace MusicBrain
             : Worker(backend, parent)
         { }
 
-        std::vector<torch::Tensor> forward(const Model &model, const torch::Tensor& x);
+        std::vector<torch::Tensor> forward(const Model& model, const torch::Tensor& x);
     };
 
     class TrainingWorker : public Worker {
@@ -133,7 +133,7 @@ namespace MusicBrain
             emit progressUpdated(progress);
         }
 
-        Model train(const torch::Tensor classes, const at::Tensor &ll_sizes, const int iters, const at::Tensor &x, const at::Tensor &y);
+        Model train(const torch::Tensor classes, const at::Tensor& ll_sizes, const int iters, const at::Tensor& x, const at::Tensor& y);
 
     signals:
         void lossUpdate(const std::vector<torch::Tensor> losses);
@@ -180,7 +180,7 @@ namespace MusicBrain
         }
         int _progress = 0;
 
-        std::vector<torch::Tensor> generate_chords(const Model &model, const int bars);
+        std::vector<torch::Tensor> generate_chords(const Model& model, const int bars);
         torch::Tensor clean_chord(const torch::Tensor& chord);
 
     public:
@@ -226,7 +226,7 @@ namespace MusicBrain
         }
         int _progress = 0;
 
-        torch::Tensor generate_phrases(const Model &model, const int bars);
+        torch::Tensor generate_phrases(const Model& model, const int bars);
 
     public:
 
@@ -271,7 +271,7 @@ namespace MusicBrain
         }
         int _progress = 0;
 
-        torch::Tensor generate_times(const Model &model, const int bars);
+        torch::Tensor generate_times(const Model& model, const int bars);
 
     public:
 

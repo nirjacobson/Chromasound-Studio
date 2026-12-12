@@ -12,8 +12,8 @@ public:
 
     // QIconEngine interface
 public:
-    void paint(QPainter *painter, const QRect &rect, QIcon::Mode mode, QIcon::State state);
-    QIconEngine *clone() const;
+    void paint(QPainter* painter, const QRect& rect, QIcon::Mode mode, QIcon::State state);
+    QIconEngine* clone() const;
 };
 
 #endif // RECORDICONENGINE_H

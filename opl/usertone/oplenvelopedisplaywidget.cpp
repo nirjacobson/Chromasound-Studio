@@ -2,7 +2,7 @@
 
 QPointF OPLEnvelopeDisplayWidget::NULL_POINTF = QPointF(-1, -1);
 
-OPLEnvelopeDisplayWidget::OPLEnvelopeDisplayWidget(QWidget *parent)
+OPLEnvelopeDisplayWidget::OPLEnvelopeDisplayWidget(QWidget* parent)
     : QWidget{parent}
     , _settings(nullptr)
     , _backgroundColor(Qt::white)

@@ -1,7 +1,7 @@
 #include "application.h"
 #include "mainwindow.h"
 
-Application::Application(int &argc, char **argv, int flags)
+Application::Application(int& argc, char** argv, int flags)
     : QApplication(argc, argv, flags)
     , _undoStack(this)
     , _paused(false)
@@ -206,7 +206,7 @@ void Application::stop()
     _recording = false;
 }
 
-void Application::uploadPCM(const QByteArray &pcm)
+void Application::uploadPCM(const QByteArray& pcm)
 {
 #ifdef Q_OS_LINUX
     Chromasound_Dual* dual;
@@ -275,7 +275,7 @@ Project& Application::project()
     return _project;
 }
 
-void Application::keyOn(const Channel &channel, const int key, const int velocity)
+void Application::keyOn(const Channel& channel, const int key, const int velocity)
 {
     if (_recording) {
         _recordingMap[key] = QPair<float, int>(position(), velocity);
@@ -286,7 +286,7 @@ void Application::keyOn(const Channel &channel, const int key, const int velocit
     }
 }
 
-void Application::keyOn(const Channel &channel, const ChannelSettings &settings, const int key, const int velocity)
+void Application::keyOn(const Channel& channel, const ChannelSettings& settings, const int key, const int velocity)
 {
     if (_recording) {
         _recordingMap[key] = QPair<float, int>(position(), velocity);
@@ -297,7 +297,7 @@ void Application::keyOn(const Channel &channel, const ChannelSettings &settings,
     }
 }
 
-void Application::keyOff(const Channel &channel, int key)
+void Application::keyOff(const Channel& channel, int key)
 {
     if (_recording && _recordingMap.contains(key)) {
         Note n(key, position() - _recordingMap[key].first, _recordingMap[key].second);
@@ -411,7 +411,7 @@ void Application::midiSync()
     _chromasound->sync();
 }
 
-const Track &Application::recording() const
+const Track& Application::recording() const
 {
     return _recordingTrack;
 }

@@ -1,7 +1,7 @@
 #include "noisewidget.h"
 #include "ui_noisewidget.h"
 
-NoiseWidget::NoiseWidget(QWidget *parent, Application* app)
+NoiseWidget::NoiseWidget(QWidget* parent, Application* app)
     : QWidget(parent)
     , ui(new Ui::NoiseWidget)
     , _app(app)

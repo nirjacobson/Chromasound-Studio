@@ -24,7 +24,7 @@ class PlaylistPatternsWidget : public GanttLeftWidget
         Q_PROPERTY(QColor ledColor READ ledColor WRITE setLEDColor);
 
     public:
-        explicit PlaylistPatternsWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit PlaylistPatternsWidget(QWidget* parent = nullptr, Application* app = nullptr);
 
         float getScrollPercentage();
         void setScrollPercentage(const float percent);

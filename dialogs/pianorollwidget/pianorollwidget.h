@@ -41,7 +41,7 @@ class PianoRollWidget : public QMainWindow
         Q_PROPERTY(QColor settingsChangeColor READ settingsChangeColor WRITE setSettingsChangeColor)
 
     public:
-        explicit PianoRollWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit PianoRollWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~PianoRollWidget();
 
         static constexpr int Rows = 12 * 9;
@@ -74,7 +74,7 @@ class PianoRollWidget : public QMainWindow
         Application* _app;
         float _appPosition;
 
-        Ui::PianoRollWidget *ui;
+        Ui::PianoRollWidget* ui;
         PianoRollKeysWidget* _keysWidget;
         PianoRollVelocitiesWidget* _velocitiesWidget;
         PianoRollPitchWidget* _pitchWidget;
@@ -121,7 +121,7 @@ class PianoRollWidget : public QMainWindow
         void quantizeKeyOn();
         void quantizeKeyOnAndDuration();
         void pitchChangeAdded(float time, float pitch);
-        void pitchChangeRemoved(Track::PitchChange *change);
+        void pitchChangeRemoved(Track::PitchChange* change);
 
         // QWidget interface
     protected:

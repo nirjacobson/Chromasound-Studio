@@ -4,7 +4,7 @@
 
 #include "ui_supportpacksettingswidget.h"
 
-SupportPackSettingsWidget::SupportPackSettingsWidget(QWidget *parent)
+SupportPackSettingsWidget::SupportPackSettingsWidget(QWidget* parent)
     : QWidget(parent)
     , ui(new Ui::SupportPackSettingsWidget)
 {

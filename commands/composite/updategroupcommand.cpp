@@ -1,7 +1,7 @@
 #include "updategroupcommand.h"
 #include "mainwindow.h"
 
-UpdateGroupCommand::UpdateGroupCommand(MainWindow *window, QList<QUndoCommand*> commands)
+UpdateGroupCommand::UpdateGroupCommand(MainWindow* window, QList<QUndoCommand*> commands)
     : _mainWindow(window)
     , _commands(commands)
 {

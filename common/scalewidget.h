@@ -9,7 +9,7 @@ class ScaleWidget : public QWidget
 {
         Q_OBJECT
     public:
-        explicit ScaleWidget(QWidget *parent = nullptr);
+        explicit ScaleWidget(QWidget* parent = nullptr);
 
     signals:
         void scaleChanged(float scale);

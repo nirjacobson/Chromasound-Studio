@@ -1,7 +1,7 @@
 #include "ssgenvelopeshapewidget.h"
 #include "ui_ssgenvelopeshapewidget.h"
 
-SSGEnvelopeShapeWidget::SSGEnvelopeShapeWidget(QWidget *parent) :
+SSGEnvelopeShapeWidget::SSGEnvelopeShapeWidget(QWidget* parent) :
     QWidget(parent),
     ui(new Ui::SSGEnvelopeShapeWidget)
 {

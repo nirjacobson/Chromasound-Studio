@@ -1,7 +1,7 @@
 #include "pcmwidget.h"
 #include "ui_pcmwidget.h"
 
-PCMWidget::PCMWidget(QWidget *parent, Application* app)
+PCMWidget::PCMWidget(QWidget* parent, Application* app)
     : QWidget(parent)
     , ui(new Ui::PCMWidget)
     , _app(app)

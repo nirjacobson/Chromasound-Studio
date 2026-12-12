@@ -493,13 +493,13 @@ Track::SettingsChange BSON::toTrackSettingsChange(bson_iter_t& b)
     return sc;
 }
 
-void BSON::fromTrackPitchChange(bson_t *dst, const Track::PitchChange * const change)
+void BSON::fromTrackPitchChange(bson_t* dst, const Track::PitchChange* const change)
 {
     BSON_APPEND_DOUBLE(dst, "time", change->time());
     BSON_APPEND_DOUBLE(dst, "pitch", change->pitch());
 }
 
-Track::PitchChange BSON::toTrackPitchChange(bson_iter_t &b)
+Track::PitchChange BSON::toTrackPitchChange(bson_iter_t& b)
 {
     Track::PitchChange pc;
 
@@ -1089,7 +1089,7 @@ Project::Info BSON::toProjectInfo(bson_iter_t& b)
     return info;
 }
 
-void BSON::fromTensor(bson_t *dst, const at::Tensor &tensor)
+void BSON::fromTensor(bson_t* dst, const at::Tensor& tensor)
 {
     bson_t outer;
 
@@ -1115,7 +1115,7 @@ void BSON::fromTensor(bson_t *dst, const at::Tensor &tensor)
 
 }
 
-torch::Tensor BSON::toTensor(bson_iter_t &b)
+torch::Tensor BSON::toTensor(bson_iter_t& b)
 {
     torch::Tensor tensor;
 
@@ -1138,7 +1138,7 @@ torch::Tensor BSON::toTensor(bson_iter_t &b)
     return tensor;
 }
 
-void BSON::fromModel(bson_t *dst, const MusicBrain::Model &model)
+void BSON::fromModel(bson_t* dst, const MusicBrain::Model& model)
 {
     const Tensors& W1 = std::get<0>(model);
     const Tensors& b1 = std::get<1>(model);
@@ -1268,7 +1268,7 @@ void BSON::fromModel(bson_t *dst, const MusicBrain::Model &model)
     bson_append_array_end(dst, &b_layerSizes);
 }
 
-MusicBrain::Model BSON::toModel(bson_iter_t &bson)
+MusicBrain::Model BSON::toModel(bson_iter_t& bson)
 {
     bson_iter_t W1;
     bson_iter_t b1;

@@ -20,7 +20,7 @@ class PlaylistChangeWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit PlaylistChangeWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit PlaylistChangeWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~PlaylistChangeWidget();
 
         void setApplication(Application* app);
@@ -38,7 +38,7 @@ class PlaylistChangeWidget : public QWidget
         void removeButtonClicked();
 
     private:
-        Ui::PlaylistChangeWidget *ui;
+        Ui::PlaylistChangeWidget* ui;
         Application* _app;
 
         Playlist::LFOChange* _lfoChange;

@@ -1,6 +1,6 @@
 #include "rectled.h"
 
-RectLED::RectLED(QWidget *parent, const QColor& color, const QColor& selectedColor)
+RectLED::RectLED(QWidget* parent, const QColor& color, const QColor& selectedColor)
     : QWidget{parent}
     , _color(color)
     , _selectedColor(selectedColor)

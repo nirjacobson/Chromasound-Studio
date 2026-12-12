@@ -10,9 +10,9 @@ static bool log_err(blargg_err_t err)
     return !!err;
 }
 
-static void log_warning(Music_Emu * emu)
+static void log_warning(Music_Emu* emu)
 {
-    const char *str = emu->warning();
+    const char* str = emu->warning();
     if (str)
         fprintf(stderr, "%s\n", str);
 }

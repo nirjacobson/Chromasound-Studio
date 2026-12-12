@@ -14,7 +14,7 @@ class OPNWidgetWindow : public QMainWindow
         Q_OBJECT
 
     public:
-        explicit OPNWidgetWindow(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit OPNWidgetWindow(QWidget* parent = nullptr, Application* app = nullptr);
         ~OPNWidgetWindow();
 
         void setSettings(FMChannelSettings* settings);
@@ -29,7 +29,7 @@ class OPNWidgetWindow : public QMainWindow
         void keyReleased(const int key);
 
     private:
-        Ui::OPNWidgetWindow *ui;
+        Ui::OPNWidgetWindow* ui;
 
         // QWidget interface
     protected:

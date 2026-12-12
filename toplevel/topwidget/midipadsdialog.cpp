@@ -1,7 +1,7 @@
 #include "midipadsdialog.h"
 #include "ui_midipadsdialog.h"
 
-MIDIPadsDialog::MIDIPadsDialog(QWidget *parent)
+MIDIPadsDialog::MIDIPadsDialog(QWidget* parent)
     : QDialog(parent)
     , ui(new Ui::MIDIPadsDialog)
     , _n(1)

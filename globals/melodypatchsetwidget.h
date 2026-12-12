@@ -16,7 +16,7 @@ class MelodyPatchsetWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit MelodyPatchsetWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit MelodyPatchsetWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~MelodyPatchsetWidget();
 
         void setApplication(Application* app);
@@ -28,7 +28,7 @@ class MelodyPatchsetWidget : public QWidget
         void changed();
 
     private:
-        Ui::MelodyPatchsetWidget *ui;
+        Ui::MelodyPatchsetWidget* ui;
         Application* _app;
 
         UnselectableStringListModel _listModel;

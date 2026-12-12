@@ -3,7 +3,7 @@
 
 #include "mainwindow.h"
 
-AcademicSongMakerDialog::AcademicSongMakerDialog(QWidget *parent)
+AcademicSongMakerDialog::AcademicSongMakerDialog(QWidget* parent)
     : QMainWindow(parent)
     , _mainWindow(dynamic_cast<MainWindow*>(parent))
     , _backend(MusicBrain::Backend::CPU)
@@ -28,7 +28,7 @@ AcademicSongMakerDialog::AcademicSongMakerDialog(QWidget *parent)
 
     QDirListing octavesDirList(":/unison/progressions/");
 
-    for (const auto &entry : octavesDirList) {
+    for (const auto& entry : octavesDirList) {
         QString name = entry.fileName().mid(5);
         _chordsPaths.insert(name, entry.filePath());
         ui->octavesComboBox->addItem(name);
@@ -39,7 +39,7 @@ AcademicSongMakerDialog::AcademicSongMakerDialog(QWidget *parent)
 
     QDirListing drumkitsDirList(":/unison/drumkits/");
 
-    for (const auto &entry : drumkitsDirList) {
+    for (const auto& entry : drumkitsDirList) {
         QString name = entry.fileName().mid(0, entry.fileName().indexOf("."));
         _drumkitsPaths.insert(name, entry.filePath());;
         ui->drumTrackComboBox->addItem(name);
@@ -89,7 +89,7 @@ void AcademicSongMakerDialog::chordsSelectionChanged(const QString& chords)
     QString progressionsDirPath = octavesDirList.begin()->filePath();
 
     QDirListing progressionsDirList(progressionsDirPath);
-    for (const auto &entry : progressionsDirList) {
+    for (const auto& entry : progressionsDirList) {
         QString name = entry.fileName().at(0).toUpper() + entry.fileName().mid(1);
         ui->progressionSetComboBox->addItem(name);
     }
@@ -448,7 +448,7 @@ void AcademicSongMakerDialog::okButtonClicked()
     }
 }
 
-std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_chords_dataset(const std::string &path) {
+std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_chords_dataset(const std::string& path) {
     std::vector<torch::Tensor> new_chords;
 
     std::vector<torch::Tensor> chords;
@@ -570,7 +570,7 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_chords_da
     return std::make_pair<torch::Tensor, torch::Tensor>(torch::stack(X, 0), torch::stack(Y, 0));
 }
 
-std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_phrases_dataset(const std::string &path)
+std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_phrases_dataset(const std::string& path)
 {
     std::vector<torch::Tensor> out;
 
@@ -680,7 +680,7 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_phrases_d
     return std::make_pair<torch::Tensor, torch::Tensor>(torch::stack(X, 0), torch::stack(Y, 0));
 }
 
-std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_times_dataset(const std::string &path)
+std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_times_dataset(const std::string& path)
 {
     std::vector<torch::Tensor> out;
 
@@ -769,7 +769,7 @@ std::pair<torch::Tensor, torch::Tensor> AcademicSongMakerDialog::build_times_dat
     return std::make_pair<torch::Tensor, torch::Tensor>(torch::stack(X, 0), torch::stack(Y, 0));
 }
 
-std::vector<std::pair<torch::Tensor, torch::Tensor>> AcademicSongMakerDialog::phrases_by_chord(const std::vector<torch::Tensor> &chords, const at::Tensor &phrases)
+std::vector<std::pair<torch::Tensor, torch::Tensor>> AcademicSongMakerDialog::phrases_by_chord(const std::vector<torch::Tensor>& chords, const at::Tensor& phrases)
 {
     torch::Tensor phrases_copy = phrases.clone();
 
@@ -986,14 +986,14 @@ void AcademicSongMakerDialog::models_from_bson(const bson_t& merged_bson)
     }
 }
 
-void AcademicSongMakerDialog::dragEnterEvent(QDragEnterEvent *event)
+void AcademicSongMakerDialog::dragEnterEvent(QDragEnterEvent* event)
 {
     if (event->mimeData()->hasFormat("text/uri-list")) {
         event->acceptProposedAction();
     }
 }
 
-void AcademicSongMakerDialog::dropEvent(QDropEvent *event) {
+void AcademicSongMakerDialog::dropEvent(QDropEvent* event) {
     QByteArray data = event->mimeData()->data("text/uri-list");
     QStringList paths = QString(data).split("\r\n");
     QString path = paths.first().mid(QString("file://").length()).replace("%20", " ");
@@ -1009,7 +1009,7 @@ void AcademicSongMakerDialog::dropEvent(QDropEvent *event) {
     }
 }
 
-void AcademicSongMakerDialog::closeEvent(QCloseEvent *event) {
+void AcademicSongMakerDialog::closeEvent(QCloseEvent* event) {
     MdiSubWindow* subwindow = dynamic_cast<MdiSubWindow*>(parent());
     subwindow->close();
 }

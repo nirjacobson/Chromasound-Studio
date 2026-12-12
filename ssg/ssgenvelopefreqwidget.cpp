@@ -1,7 +1,7 @@
 #include "ssgenvelopefreqwidget.h"
 #include "ui_ssgenvelopefreqwidget.h"
 
-SSGEnvelopeFreqWidget::SSGEnvelopeFreqWidget(QWidget *parent) :
+SSGEnvelopeFreqWidget::SSGEnvelopeFreqWidget(QWidget* parent) :
     QWidget(parent),
     ui(new Ui::SSGEnvelopeFreqWidget)
 {

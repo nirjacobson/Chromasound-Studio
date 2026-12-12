@@ -1,7 +1,7 @@
 #include "opnwidget.h"
 #include "ui_opnwidget.h"
 
-OPNWidget::OPNWidget(QWidget *parent, Application* app)
+OPNWidget::OPNWidget(QWidget* parent, Application* app)
     : QWidget(parent)
     , ui(new Ui::OPNWidget)
     , _app(app)

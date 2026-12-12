@@ -15,14 +15,14 @@ class PCMWidgetWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit PCMWidgetWindow(QWidget *parent = nullptr, Application* app = nullptr);
+    explicit PCMWidgetWindow(QWidget* parent = nullptr, Application* app = nullptr);
     ~PCMWidgetWindow();
 
     void setSettings(PCMChannelSettings* settings);
     void doUpdate();
 
 private:
-    Ui::PCMWidgetWindow *ui;
+    Ui::PCMWidgetWindow* ui;
     PCMChannelSettings* _settings;
 
     // QWidget interface

@@ -1,7 +1,7 @@
 #include "pcmglobalswidget.h"
 #include "ui_pcmglobalswidget.h"
 
-PCMGlobalsWidget::PCMGlobalsWidget(QWidget *parent, Application* app, const QString& romFilePath)
+PCMGlobalsWidget::PCMGlobalsWidget(QWidget* parent, Application* app, const QString& romFilePath)
     : QWidget(parent)
     , ui(new Ui::ROMGlobalsWidget)
     , _app(app)

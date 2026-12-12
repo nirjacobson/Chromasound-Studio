@@ -205,7 +205,7 @@ torch::Tensor MusicBrain::Worker::moved_tensor(const torch::Tensor& t)
     }
 }
 
-MusicBrain::Model MusicBrain::TrainingWorker::train(const torch::Tensor classes, const torch::Tensor& ll_sizes, const int iters, const torch::Tensor &x, const at::Tensor &y)
+MusicBrain::Model MusicBrain::TrainingWorker::train(const torch::Tensor classes, const torch::Tensor& ll_sizes, const int iters, const torch::Tensor& x, const at::Tensor& y)
 {
     torch::Tensor Classes = moved_tensor(classes);
     torch::Tensor LlSizes = moved_tensor(ll_sizes);
@@ -469,7 +469,7 @@ MusicBrain::Model MusicBrain::TrainingWorker::train(const torch::Tensor classes,
     return m;
 }
 
-std::vector<torch::Tensor> MusicBrain::GenerationWorker::forward(const MusicBrain::Model &model, const at::Tensor &x)
+std::vector<torch::Tensor> MusicBrain::GenerationWorker::forward(const MusicBrain::Model& model, const at::Tensor& x)
 {
     torch::Tensor _x = x.to(torch::kFloat32);
     const torch::Tensor X = moved_tensor(_x);
@@ -508,7 +508,7 @@ std::vector<torch::Tensor> MusicBrain::GenerationWorker::forward(const MusicBrai
     return probs;
 }
 
-std::vector<torch::Tensor> MusicBrain::ChordGenerationWorker::generate_chords(const MusicBrain::Model &model, const int bars)
+std::vector<torch::Tensor> MusicBrain::ChordGenerationWorker::generate_chords(const MusicBrain::Model& model, const int bars)
 {
     int lowest_root = 100;
     int highest_root = -1;
@@ -562,7 +562,7 @@ std::vector<torch::Tensor> MusicBrain::ChordGenerationWorker::generate_chords(co
     return out;
 }
 
-torch::Tensor MusicBrain::PhraseGenerationWorker::generate_phrases(const MusicBrain::Model &model, const int bars)
+torch::Tensor MusicBrain::PhraseGenerationWorker::generate_phrases(const MusicBrain::Model& model, const int bars)
 {
     torch::Tensor out;
     torch::Tensor msg;
@@ -616,7 +616,7 @@ torch::Tensor MusicBrain::PhraseGenerationWorker::generate_phrases(const MusicBr
     return out;
 }
 
-torch::Tensor MusicBrain::TimeGenerationWorker::generate_times(const MusicBrain::Model &model, const int bars)
+torch::Tensor MusicBrain::TimeGenerationWorker::generate_times(const MusicBrain::Model& model, const int bars)
 {
     torch::Tensor out;
 
@@ -659,7 +659,7 @@ torch::Tensor MusicBrain::TimeGenerationWorker::generate_times(const MusicBrain:
     return out;
 }
 
-at::Tensor MusicBrain::NoteGenerationWorker::generate_notes(const std::vector<std::pair<torch::Tensor, torch::Tensor>> &chords_phrases, const at::Tensor &times)
+at::Tensor MusicBrain::NoteGenerationWorker::generate_notes(const std::vector<std::pair<torch::Tensor, torch::Tensor>>& chords_phrases, const at::Tensor& times)
 {
     torch::Tensor times_copy = times.clone();
     torch::Tensor notes;

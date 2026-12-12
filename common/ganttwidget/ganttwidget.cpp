@@ -2,7 +2,7 @@
 #include "ui_ganttwidget.h"
 #include "dialogs/pianorollwidget/pianorollvelocitieswidget.h"
 
-GanttWidget::GanttWidget(QWidget *parent, Application* app) :
+GanttWidget::GanttWidget(QWidget* parent, Application* app) :
     QWidget(parent),
     ui(new Ui::GanttWidget),
     _app(app),
@@ -54,7 +54,7 @@ void GanttWidget::setLeftWidget(GanttLeftWidget* const widget)
     layout()->replaceWidget(ui->leftWidget, widget);
 }
 
-void GanttWidget::addBottomWidget(GanttBottomWidget * const widget, const QString& name)
+void GanttWidget::addBottomWidget(GanttBottomWidget* const widget, const QString& name)
 {
     widget->setScrollPercentage(ui->headerWidget->getScrollPercentage());
 

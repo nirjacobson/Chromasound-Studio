@@ -8,14 +8,14 @@ class ModelDisplayWidget : public QWidget
 {
     Q_OBJECT
 public:
-    explicit ModelDisplayWidget(QWidget *parent = nullptr);
+    explicit ModelDisplayWidget(QWidget* parent = nullptr);
 
     void setLayerSizes(const std::vector<int>& layerSizes);
 signals:
 
     // QWidget interface
 protected:
-    void paintEvent(QPaintEvent *event);
+    void paintEvent(QPaintEvent* event);
 
 private:
     std::vector<int> _layerSizes;

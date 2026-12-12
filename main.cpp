@@ -1,7 +1,7 @@
 #include "application.h"
 #include "mainwindow.h"
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     Application a(argc, argv);
     MainWindow w(nullptr, &a);

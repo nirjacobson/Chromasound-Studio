@@ -11,7 +11,7 @@ class PCMWidgetTableModel : public QAbstractTableModel
     Q_OBJECT
 
 public:
-    explicit PCMWidgetTableModel(QObject *parent, Application* app, QList<QString>& keys, QList<int>& samples);
+    explicit PCMWidgetTableModel(QObject* parent, Application* app, QList<QString>& keys, QList<int>& samples);
 
     // Header:
     QVariant headerData(int section,
@@ -19,10 +19,10 @@ public:
                         int role = Qt::DisplayRole) const override;
 
     // Basic functionality:
-    int rowCount(const QModelIndex &parent = QModelIndex()) const override;
-    int columnCount(const QModelIndex &parent = QModelIndex()) const override;
+    int rowCount(const QModelIndex& parent = QModelIndex()) const override;
+    int columnCount(const QModelIndex& parent = QModelIndex()) const override;
 
-    QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
+    QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
 
     void insertRow();
     void insertRow(const QString& key, const int sample);

@@ -12,14 +12,14 @@ class PianoRollQuantizationDivisionDialog : public QDialog
     Q_OBJECT
 
 public:
-    explicit PianoRollQuantizationDivisionDialog(QWidget *parent = nullptr);
+    explicit PianoRollQuantizationDivisionDialog(QWidget* parent = nullptr);
     ~PianoRollQuantizationDivisionDialog();
 
     int denominator() const;
     void setDenominator(int d);
 
 private:
-    Ui::PianoRollQuantizationDivisionDialog *ui;
+    Ui::PianoRollQuantizationDivisionDialog* ui;
 
     int _denominator;
 

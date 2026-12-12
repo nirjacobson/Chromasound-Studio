@@ -3,7 +3,7 @@
 QPointF SSGEnvelopeDisplayWidget::NULL_POINTF = QPointF(-1, -1);
 int SSGEnvelopeDisplayWidget::PERIOD_WIDTH = 32;
 
-SSGEnvelopeDisplayWidget::SSGEnvelopeDisplayWidget(QWidget *parent)
+SSGEnvelopeDisplayWidget::SSGEnvelopeDisplayWidget(QWidget* parent)
     : QWidget{parent}
     , _settings(nullptr)
     , _backgroundColor(Qt::white)

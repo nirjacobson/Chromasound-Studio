@@ -76,7 +76,7 @@ class MainWindow : public QMainWindow
     friend class LoadMultiTrackMIDICommand;
 
     public:
-        MainWindow(QWidget *parent = nullptr, Application* app = nullptr);
+        MainWindow(QWidget* parent = nullptr, Application* app = nullptr);
         ~MainWindow();
 
         void moveChannelUp(const int index);

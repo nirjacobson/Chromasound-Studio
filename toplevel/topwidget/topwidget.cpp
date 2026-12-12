@@ -1,7 +1,7 @@
 #include "topwidget.h"
 #include "ui_topwidget.h"
 
-TopWidget::TopWidget(QWidget *parent, Application* app)
+TopWidget::TopWidget(QWidget* parent, Application* app)
     : QWidget(parent)
     , ui(new Ui::TopWidget)
     , _midiInput(MIDIInput::instance())

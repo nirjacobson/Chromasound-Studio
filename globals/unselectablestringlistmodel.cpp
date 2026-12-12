@@ -1,6 +1,6 @@
 #include "unselectablestringlistmodel.h"
 
-UnselectableStringListModel::UnselectableStringListModel(QObject *parent)
+UnselectableStringListModel::UnselectableStringListModel(QObject* parent)
     : QStringListModel{parent}
 {
 

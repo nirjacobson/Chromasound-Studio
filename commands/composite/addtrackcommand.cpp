@@ -1,13 +1,13 @@
 #include "addtrackcommand.h"
 #include "mainwindow.h"
 
-AddTrackCommand::AddTrackCommand(MainWindow *window, const QList<Track::Item *> &items, const QString &name)
+AddTrackCommand::AddTrackCommand(MainWindow* window, const QList<Track::Item*>& items, const QString& name)
     : AddTrackCommand(window, items, QList<Track::PitchChange*>(), name)
 {
 
 }
 
-AddTrackCommand::AddTrackCommand(MainWindow* window, const QList<Track::Item*>& items, const QList<Track::PitchChange *> &pitchChanges, const QString& name)
+AddTrackCommand::AddTrackCommand(MainWindow* window, const QList<Track::Item*>& items, const QList<Track::PitchChange*>& pitchChanges, const QString& name)
     : _mainWindow(window)
     , _items(items)
     , _pitchChanges(pitchChanges)

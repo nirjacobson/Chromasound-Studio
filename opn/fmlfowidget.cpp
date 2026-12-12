@@ -1,7 +1,7 @@
 #include "fmlfowidget.h"
 #include "ui_fmlfowidget.h"
 
-FMLFOWidget::FMLFOWidget(QWidget *parent) :
+FMLFOWidget::FMLFOWidget(QWidget* parent) :
     QWidget(parent),
     ui(new Ui::FMLFOWidget)
 {

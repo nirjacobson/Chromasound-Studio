@@ -1,7 +1,7 @@
 #include "setprojecttempocommand.h"
 #include "mainwindow.h"
 
-SetProjectTempoCommand::SetProjectTempoCommand(MainWindow *window, const int tempoBefore, const int tempoAfter)
+SetProjectTempoCommand::SetProjectTempoCommand(MainWindow* window, const int tempoBefore, const int tempoAfter)
     : _mainWindow(window)
     , _tempoBefore(tempoBefore)
     , _tempoAfter(tempoAfter)

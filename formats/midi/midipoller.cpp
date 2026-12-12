@@ -1,6 +1,6 @@
 #include "midipoller.h"
 
-MIDIPoller::MIDIPoller(QObject *parent)
+MIDIPoller::MIDIPoller(QObject* parent)
     : QThread{parent}
     , _midiInput(MIDIInput::instance())
     , _stop(false)

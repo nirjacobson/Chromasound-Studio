@@ -1,6 +1,6 @@
 #include "damagewidget.h"
 
-DamageWidget::DamageWidget(QWidget *parent)
+DamageWidget::DamageWidget(QWidget* parent)
     : QWidget{parent}
     , _needsFullPaint(true)
     , _gettingPixmap(false)

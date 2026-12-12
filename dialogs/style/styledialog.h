@@ -18,13 +18,13 @@ class StyleDialog : public QMainWindow
         Q_OBJECT
 
     public:
-        explicit StyleDialog(QWidget *parent = nullptr);
+        explicit StyleDialog(QWidget* parent = nullptr);
         ~StyleDialog();
 
         void setApplication(Application* app);
 
     private:
-        Ui::StyleDialog *ui;
+        Ui::StyleDialog* ui;
         Application* _app;
 
     private slots:

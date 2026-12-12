@@ -23,7 +23,7 @@ class OPLWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit OPLWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit OPLWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~OPLWidget();
 
         void setApplication(Application* app);
@@ -40,7 +40,7 @@ class OPLWidget : public QWidget
         void changed();
 
     private:
-        Ui::OPLWidget *ui;
+        Ui::OPLWidget* ui;
         Application* _app;
         OPLSettings* _settings;
 

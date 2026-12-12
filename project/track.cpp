@@ -2,12 +2,12 @@
 
 QColor Track::SettingsChange::COLOR(255, 128, 128);
 
-Track::SettingsChange::SettingsChange(SettingsChange &other) {
+Track::SettingsChange::SettingsChange(SettingsChange& other) {
     _time = other._time;
     _settings = other._settings->copy();
 }
 
-Track::SettingsChange::SettingsChange(SettingsChange &&other) {
+Track::SettingsChange::SettingsChange(SettingsChange&& other) {
     _time = other._time;
     _settings = other._settings->copy();
 }
@@ -30,7 +30,7 @@ Track::~Track()
         delete pc;
 }
 
-Track::Track(Track &other) {
+Track::Track(Track& other) {
     for (Item* item : other._items) {
         _items.append(new Item(*item));
     }
@@ -81,7 +81,7 @@ Track& Track::operator=(Track&& other)
     return *this;
 }
 
-const QList<Track::PitchChange *> &Track::pitchChanges() const
+const QList<Track::PitchChange*>& Track::pitchChanges() const
 {
     return _pitchChanges;
 }
@@ -202,7 +202,7 @@ void Track::addPitchChanges(const QList<Track::PitchChange*>& pitchChanges)
     _pitchChanges.append(pitchChanges);
 }
 
-void Track::removePitchChange(const PitchChange *pc, const bool keep)
+void Track::removePitchChange(const PitchChange* pc, const bool keep)
 {
     if (_pitchChanges.removeAll(pc) > 0) {
         if (!keep) {
@@ -211,7 +211,7 @@ void Track::removePitchChange(const PitchChange *pc, const bool keep)
     }
 }
 
-void Track::removePitchChanges(const QList<PitchChange *> &changes)
+void Track::removePitchChanges(const QList<PitchChange*>& changes)
 {
     _pitchChanges.erase(std::remove_if(_pitchChanges.begin(), _pitchChanges.end(), [&](const Track::PitchChange* change) {
          return changes.contains(change);

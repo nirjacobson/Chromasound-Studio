@@ -22,7 +22,7 @@ class AlgorithmDisplayWidget : public QWidget
         Q_PROPERTY(QColor edgeColor READ edgeColor WRITE setEdgeColor)
 
     public:
-        explicit AlgorithmDisplayWidget(QWidget *parent = nullptr);
+        explicit AlgorithmDisplayWidget(QWidget* parent = nullptr);
 
         void setAlgorithm(const int alg);
         void setFeedback(const char fb);

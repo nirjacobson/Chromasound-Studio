@@ -1,7 +1,7 @@
 #include "melodywidget.h"
 #include "ui_melodywidget.h"
 
-MelodyWidget::MelodyWidget(QWidget *parent, Application* app) :
+MelodyWidget::MelodyWidget(QWidget* parent, Application* app) :
     QWidget(parent),
     ui(new Ui::MelodyWidget),
     _app(app),

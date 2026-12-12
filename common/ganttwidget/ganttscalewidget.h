@@ -9,7 +9,7 @@ class GanttScaleWidget : public QWidget
 {
         Q_OBJECT
     public:
-        explicit GanttScaleWidget(QWidget *parent = nullptr);
+        explicit GanttScaleWidget(QWidget* parent = nullptr);
 
     signals:
         void scaleChanged(float scale);

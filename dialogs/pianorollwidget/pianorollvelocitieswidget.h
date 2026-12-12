@@ -15,7 +15,7 @@ class PianoRollVelocitiesWidget : public GanttBottomWidget
         Q_PROPERTY(QColor barColor READ barColor WRITE setBarColor)
 
     public:
-        PianoRollVelocitiesWidget(QWidget *parent = nullptr);
+        PianoRollVelocitiesWidget(QWidget* parent = nullptr);
 
         void setApplication(Application* app);
 

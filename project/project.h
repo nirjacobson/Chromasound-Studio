@@ -103,7 +103,7 @@ class Project
         const QList<Channel>& channels() const;
 
         void addChannel();
-        void addChannel(int index, const Channel &channel);
+        void addChannel(int index, const Channel& channel);
         int indexOfChannel(const Channel& channel);
 
         bool hasPCM() const;

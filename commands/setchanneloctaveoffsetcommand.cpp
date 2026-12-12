@@ -1,7 +1,7 @@
 #include "setchanneloctaveoffsetcommand.h"
 #include "mainwindow.h"
 
-SetChannelOctaveOffsetCommand::SetChannelOctaveOffsetCommand(MainWindow *window, Channel &channel, const int octaveOffset)
+SetChannelOctaveOffsetCommand::SetChannelOctaveOffsetCommand(MainWindow* window, Channel& channel, const int octaveOffset)
     : _mainWindow(window)
     , _channel(channel)
     , _originalOctaveOffset(channel.settings().octaveOffset())

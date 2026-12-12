@@ -20,7 +20,7 @@ class StepSequencerWidget : public DamageWidget
         Q_PROPERTY(int stepRadius READ stepRadius WRITE setStepRadius)
 
     public:
-        explicit StepSequencerWidget(QWidget *parent = nullptr, Application* app = nullptr, int index = 0);
+        explicit StepSequencerWidget(QWidget* parent = nullptr, Application* app = nullptr, int index = 0);
         ~StepSequencerWidget();
 
         static constexpr int StepWidth = 16;

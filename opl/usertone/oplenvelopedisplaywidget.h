@@ -16,7 +16,7 @@ class OPLEnvelopeDisplayWidget : public QWidget
         Q_PROPERTY(QColor levelColor READ levelColor WRITE setLevelColor)
 
     public:
-        explicit OPLEnvelopeDisplayWidget(QWidget *parent = nullptr);
+        explicit OPLEnvelopeDisplayWidget(QWidget* parent = nullptr);
 
         void setSettings(const OPLEnvelopeSettings* settings);
 

@@ -13,7 +13,7 @@ class StepVelocitiesWidget : public QWidget
         Q_PROPERTY(QColor barColor READ barColor WRITE setBarColor)
 
     public:
-        explicit StepVelocitiesWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit StepVelocitiesWidget(QWidget* parent = nullptr, Application* app = nullptr);
 
         void setApplication(Application* app);
 

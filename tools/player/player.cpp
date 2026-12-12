@@ -1,7 +1,7 @@
 #include "player.h"
 #include "ui_player.h"
 
-Player::Player(QWidget *parent, Application* app)
+Player::Player(QWidget* parent, Application* app)
     : QMainWindow(parent)
     , ui(new Ui::Player)
     , _app(app)

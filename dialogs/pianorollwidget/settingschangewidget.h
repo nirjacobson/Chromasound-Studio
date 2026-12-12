@@ -14,7 +14,7 @@ class SettingsChangeWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit SettingsChangeWidget(QWidget *parent = nullptr);
+        explicit SettingsChangeWidget(QWidget* parent = nullptr);
         ~SettingsChangeWidget();
 
         void setApplication(Application* app);
@@ -34,7 +34,7 @@ class SettingsChangeWidget : public QWidget
         void keyOff(const int key);
 
     private:
-        Ui::SettingsChangeWidget *ui;
+        Ui::SettingsChangeWidget* ui;
 
         void showAndHideOthers(const int index);
 };

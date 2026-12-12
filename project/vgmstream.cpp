@@ -2015,7 +2015,7 @@ void VGMStream::encodeUserToneItem(const StreamUserToneItem* item, QByteArray& d
     }
 }
 
-void VGMStream::encodePitchItem(const StreamPitchItem *item, const Note& note, QByteArray &data)
+void VGMStream::encodePitchItem(const StreamPitchItem* item, const Note& note, QByteArray& data)
 {
     if (item->channel() < 0) {
         return;
@@ -2455,7 +2455,7 @@ VGMStream::PCMChannel::PCMChannel()
 
 }
 
-VGMStream::StreamPitchItem::StreamPitchItem(const float time, const Channel::Type type, const Track *track, float pitch, int pitchRange, int octaveOffset)
+VGMStream::StreamPitchItem::StreamPitchItem(const float time, const Channel::Type type, const Track* track, float pitch, int pitchRange, int octaveOffset)
     : StreamItem(time)
     , _type(type)
     , _track(track)
@@ -2492,7 +2492,7 @@ int VGMStream::StreamPitchItem::pitchRange() const
     return _pitchRange;
 }
 
-const Track *VGMStream::StreamPitchItem::track() const
+const Track* VGMStream::StreamPitchItem::track() const
 {
     return _track;
 }

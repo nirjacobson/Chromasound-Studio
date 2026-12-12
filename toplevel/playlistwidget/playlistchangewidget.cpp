@@ -1,7 +1,7 @@
 #include "playlistchangewidget.h"
 #include "ui_playlistchangewidget.h"
 
-PlaylistChangeWidget::PlaylistChangeWidget(QWidget *parent, Application* app)
+PlaylistChangeWidget::PlaylistChangeWidget(QWidget* parent, Application* app)
     : QWidget(parent)
     , ui(new Ui::PlaylistChangeWidget)
     , _app(app)

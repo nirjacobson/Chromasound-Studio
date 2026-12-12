@@ -46,7 +46,7 @@ class ChannelWidget : public QWidget
         Q_PROPERTY(QColor pcmColor READ pcmColor WRITE setPCMColor)
 
     public:
-        explicit ChannelWidget(QWidget *parent = nullptr, Application* app = nullptr, int index = 0);
+        explicit ChannelWidget(QWidget* parent = nullptr, Application* app = nullptr, int index = 0);
         ~ChannelWidget();
 
         void setOn(const bool on);
@@ -71,7 +71,7 @@ class ChannelWidget : public QWidget
         void doUpdate(const float position, const bool full);
 
     private:
-        Ui::ChannelWidget *ui;
+        Ui::ChannelWidget* ui;
         Application* _app;
         float _appPosition;
 

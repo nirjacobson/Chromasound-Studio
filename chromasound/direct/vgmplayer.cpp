@@ -3,7 +3,7 @@
 
 int VGMPlayer::SPI_DELAY = 60000;
 
-VGMPlayer::VGMPlayer(QObject *parent)
+VGMPlayer::VGMPlayer(QObject* parent)
     : QThread{parent}
     , _mode(Mode::Interactive)
     , _time(0)
@@ -74,7 +74,7 @@ void VGMPlayer::setVGM(const QByteArray& vgm, const int currentOffsetData)
     _vgmLock.unlock();
 }
 
-void VGMPlayer::addVGM(const QByteArray &vgm)
+void VGMPlayer::addVGM(const QByteArray& vgm)
 {
     _vgmLock.lock();
     _vgm.append(vgm);
@@ -90,7 +90,7 @@ void VGMPlayer::setMode(const Mode mode)
     }
 }
 
-void VGMPlayer::uploadPCMInner(const QByteArray &pcm) {
+void VGMPlayer::uploadPCMInner(const QByteArray& pcm) {
     uint8_t rx, tx;
     uint16_t space;
 
@@ -136,7 +136,7 @@ void VGMPlayer::uploadPCMInner(const QByteArray &pcm) {
     emit pcmUploadFinished();
 }
 
-void VGMPlayer::uploadPCM(const QByteArray &pcm)
+void VGMPlayer::uploadPCM(const QByteArray& pcm)
 {
     stop();
     quit();

@@ -1,7 +1,7 @@
 #include "projectinfodialog.h"
 #include "ui_projectinfodialog.h"
 
-ProjectInfoDialog::ProjectInfoDialog(QWidget *parent, Application* app) :
+ProjectInfoDialog::ProjectInfoDialog(QWidget* parent, Application* app) :
     QDialog(parent),
     ui(new Ui::ProjectInfoWidget),
     _app(app)

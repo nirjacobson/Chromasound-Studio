@@ -1,7 +1,7 @@
 #include "projectinfoscreendialog.h"
 #include "ui_projectinfoscreendialog.h"
 
-ProjectInfoScreenDialog::ProjectInfoScreenDialog(QWidget *parent, const Project::Info& info)
+ProjectInfoScreenDialog::ProjectInfoScreenDialog(QWidget* parent, const Project::Info& info)
     : QDialog(parent)
     , ui(new Ui::ProjectInfoScreenDialog)
 {

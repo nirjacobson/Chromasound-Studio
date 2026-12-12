@@ -1,6 +1,6 @@
 #include "stepcursorwidget.h"
 
-StepCursorWidget::StepCursorWidget(QWidget *parent, Application* app)
+StepCursorWidget::StepCursorWidget(QWidget* parent, Application* app)
     : QWidget{parent}
     , _app(app)
     , _color(QColor(Qt::darkGray))

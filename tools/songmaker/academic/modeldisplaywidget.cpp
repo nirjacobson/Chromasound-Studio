@@ -1,18 +1,18 @@
 #include "modeldisplaywidget.h"
 
-ModelDisplayWidget::ModelDisplayWidget(QWidget *parent)
+ModelDisplayWidget::ModelDisplayWidget(QWidget* parent)
     : QWidget{parent}
 {
     _layerSizes = {2, 3, 4};
 }
 
-void ModelDisplayWidget::setLayerSizes(const std::vector<int> &layerSizes)
+void ModelDisplayWidget::setLayerSizes(const std::vector<int>& layerSizes)
 {
     _layerSizes = layerSizes;
     update();
 }
 
-void ModelDisplayWidget::paintEvent(QPaintEvent *event)
+void ModelDisplayWidget::paintEvent(QPaintEvent* event)
 {
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing, true);

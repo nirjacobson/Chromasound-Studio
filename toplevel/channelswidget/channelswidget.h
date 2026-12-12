@@ -29,7 +29,7 @@ class ChannelsWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit ChannelsWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit ChannelsWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~ChannelsWidget();
 
         void rebuild();
@@ -51,7 +51,7 @@ class ChannelsWidget : public QWidget
         void channelSelected(const int index);
 
     private:
-        Ui::ChannelsWidget *ui;
+        Ui::ChannelsWidget* ui;
         Application* _app;
 
         QList<ChannelWidget*> _channelWidgets;

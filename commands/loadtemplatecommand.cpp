@@ -5,7 +5,7 @@
 #include "loadtemplatecommand.h"
 #include "mainwindow.h"
 
-LoadTemplateCommand::LoadTemplateCommand(MainWindow *window, Project &project, const QString& templatePath)
+LoadTemplateCommand::LoadTemplateCommand(MainWindow* window, Project& project, const QString& templatePath)
     : _mainWindow(window)
     , _project(project)
     , _projectBefore(project)

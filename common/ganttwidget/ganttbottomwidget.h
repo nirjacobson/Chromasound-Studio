@@ -8,7 +8,7 @@ class GanttBottomWidget : public ScrollableWidget
 {
         Q_OBJECT
     public:
-        explicit GanttBottomWidget(QWidget *parent = nullptr);
+        explicit GanttBottomWidget(QWidget* parent = nullptr);
 
         virtual void setCellWidth(const int width) = 0;
         virtual void setCellBeats(const float beats) = 0;

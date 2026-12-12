@@ -1,6 +1,6 @@
 #include "patchtablemodel.h"
 
-PatchTableModel::PatchTableModel(QObject *parent, QList<QString>& names, QList<QList<int>>& octaves)
+PatchTableModel::PatchTableModel(QObject* parent, QList<QString>& names, QList<QList<int>>& octaves)
     : QAbstractTableModel(parent)
     , _names(names)
     , _octaves(octaves)
@@ -24,7 +24,7 @@ QVariant PatchTableModel::headerData(int section, Qt::Orientation orientation, i
     }
 }
 
-int PatchTableModel::rowCount(const QModelIndex &parent) const
+int PatchTableModel::rowCount(const QModelIndex& parent) const
 {
     if (parent.isValid())
         return 0;
@@ -32,7 +32,7 @@ int PatchTableModel::rowCount(const QModelIndex &parent) const
     return _names.size();
 }
 
-int PatchTableModel::columnCount(const QModelIndex &parent) const
+int PatchTableModel::columnCount(const QModelIndex& parent) const
 {
     if (parent.isValid())
         return 0;
@@ -40,7 +40,7 @@ int PatchTableModel::columnCount(const QModelIndex &parent) const
     return 2;
 }
 
-QVariant PatchTableModel::data(const QModelIndex &index, int role) const
+QVariant PatchTableModel::data(const QModelIndex& index, int role) const
 {
     if (!index.isValid())
         return QVariant();

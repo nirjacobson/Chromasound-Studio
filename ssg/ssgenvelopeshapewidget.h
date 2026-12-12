@@ -14,7 +14,7 @@ class SSGEnvelopeShapeWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit SSGEnvelopeShapeWidget(QWidget *parent = nullptr);
+        explicit SSGEnvelopeShapeWidget(QWidget* parent = nullptr);
         ~SSGEnvelopeShapeWidget();
 
         const SSGEnvelopeSettings& settings() const;
@@ -23,7 +23,7 @@ class SSGEnvelopeShapeWidget : public QWidget
         void changed();
 
     private:
-        Ui::SSGEnvelopeShapeWidget *ui;
+        Ui::SSGEnvelopeShapeWidget* ui;
         SSGEnvelopeSettings _settings;
 
     private slots:

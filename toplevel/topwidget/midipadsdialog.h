@@ -12,7 +12,7 @@ class MIDIPadsDialog : public QDialog
     Q_OBJECT
 
 public:
-    explicit MIDIPadsDialog(QWidget *parent = nullptr);
+    explicit MIDIPadsDialog(QWidget* parent = nullptr);
     ~MIDIPadsDialog();
 
     void pad(quint8 id);
@@ -20,7 +20,7 @@ public:
     QString setting() const;
 
 private:
-    Ui::MIDIPadsDialog *ui;
+    Ui::MIDIPadsDialog* ui;
     int _n;
     QString _setting;
     bool _recording;

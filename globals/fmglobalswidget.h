@@ -16,13 +16,13 @@ class FMGlobalsWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit FMGlobalsWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit FMGlobalsWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~FMGlobalsWidget();
 
         void doUpdate();
 
     private:
-        Ui::FMGlobalsWidget *ui;
+        Ui::FMGlobalsWidget* ui;
         Application* _app;
 
     private slots:

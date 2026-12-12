@@ -16,7 +16,7 @@ class EmulatorOutputDeviceSettingsWidget : public QWidget
     Q_OBJECT
 
 public:
-    explicit EmulatorOutputDeviceSettingsWidget(QWidget *parent = nullptr);
+    explicit EmulatorOutputDeviceSettingsWidget(QWidget* parent = nullptr);
     ~EmulatorOutputDeviceSettingsWidget();
 
     QString outputDevice() const;
@@ -24,7 +24,7 @@ public:
     void doUpdate();
 
 private:
-    Ui::EmulatorOutputDeviceSettingsWidget *ui;
+    Ui::EmulatorOutputDeviceSettingsWidget* ui;
 };
 
 #endif // EMULATOROUTPUTDEVICESETTINGSWIDGET_H

@@ -15,7 +15,7 @@ class SSGEnvelopeDisplayWidget : public QWidget
         Q_PROPERTY(QColor envelopeColor READ envelopeColor WRITE setEnvelopeColor)
 
     public:
-        explicit SSGEnvelopeDisplayWidget(QWidget *parent = nullptr);
+        explicit SSGEnvelopeDisplayWidget(QWidget* parent = nullptr);
 
         void setSettings(const SSGEnvelopeSettings* settings);
 

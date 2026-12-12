@@ -1,6 +1,6 @@
 #include "pianorollpitchwidget.h"
 
-PianoRollPitchWidget::PianoRollPitchWidget(QWidget *parent)
+PianoRollPitchWidget::PianoRollPitchWidget(QWidget* parent)
     : GanttBottomWidget(parent)
     , _left(0)
     , _cellWidth(16)
@@ -23,12 +23,12 @@ PianoRollPitchWidget::PianoRollPitchWidget(QWidget *parent)
     setMouseTracking(true);
 }
 
-void PianoRollPitchWidget::setApplication(Application *app)
+void PianoRollPitchWidget::setApplication(Application* app)
 {
     _app = app;
 }
 
-void PianoRollPitchWidget::paintFull(QPaintEvent *event)
+void PianoRollPitchWidget::paintFull(QPaintEvent* event)
 {
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
@@ -152,7 +152,7 @@ void PianoRollPitchWidget::paintFull(QPaintEvent *event)
     }
 }
 
-void PianoRollPitchWidget::paintPartial(QPaintEvent *event)
+void PianoRollPitchWidget::paintPartial(QPaintEvent* event)
 {
 
 }
@@ -206,7 +206,7 @@ int PianoRollPitchWidget::length() const
     return totalWidth;
 }
 
-void PianoRollPitchWidget::setItems(QList<Track::PitchChange *> *items, const int pitchRange)
+void PianoRollPitchWidget::setItems(QList<Track::PitchChange*>* items, const int pitchRange)
 {
     _items = items;
     _pitchRange = pitchRange;
@@ -225,57 +225,57 @@ void PianoRollPitchWidget::setCellBeats(const float beats)
     _cellBeats = beats;
 }
 
-const QList<Track::PitchChange *> &PianoRollPitchWidget::selectedItems()
+const QList<Track::PitchChange*>& PianoRollPitchWidget::selectedItems()
 {
     return _selectedItems;
 }
 
-const QColor &PianoRollPitchWidget::backgroundColor() const
+const QColor& PianoRollPitchWidget::backgroundColor() const
 {
     return _backgroundColor;
 }
 
-const QColor &PianoRollPitchWidget::borderColor() const
+const QColor& PianoRollPitchWidget::borderColor() const
 {
     return _borderColor;
 }
 
-const QColor &PianoRollPitchWidget::itemColor() const
+const QColor& PianoRollPitchWidget::itemColor() const
 {
     return _color;
 }
 
-const QColor &PianoRollPitchWidget::areaSelectionColor() const
+const QColor& PianoRollPitchWidget::areaSelectionColor() const
 {
     return _areaSelectionColor;
 }
 
-void PianoRollPitchWidget::setBackgroundColor(const QColor &color)
+void PianoRollPitchWidget::setBackgroundColor(const QColor& color)
 {
     _backgroundColor = color;
 }
 
-void PianoRollPitchWidget::setBorderColor(const QColor &color)
+void PianoRollPitchWidget::setBorderColor(const QColor& color)
 {
     _borderColor = color;
 }
 
-void PianoRollPitchWidget::setItemColor(const QColor &color)
+void PianoRollPitchWidget::setItemColor(const QColor& color)
 {
     _color = color;
 }
 
-void PianoRollPitchWidget::setAreaSelectionColor(const QColor &color)
+void PianoRollPitchWidget::setAreaSelectionColor(const QColor& color)
 {
     _areaSelectionColor = color;
 }
 
-void PianoRollPitchWidget::mousePressEvent(QMouseEvent *event)
+void PianoRollPitchWidget::mousePressEvent(QMouseEvent* event)
 {
     _fromPoint = event->pos();
 }
 
-void PianoRollPitchWidget::mouseReleaseEvent(QMouseEvent *event)
+void PianoRollPitchWidget::mouseReleaseEvent(QMouseEvent* event)
 {
     if (_selecting) {
         _selecting = false;
@@ -357,7 +357,7 @@ void PianoRollPitchWidget::mouseReleaseEvent(QMouseEvent *event)
     update();
 }
 
-void PianoRollPitchWidget::mouseMoveEvent(QMouseEvent *event)
+void PianoRollPitchWidget::mouseMoveEvent(QMouseEvent* event)
 {
 
     float beatsPerPixel = _cellBeats / _cellWidth;

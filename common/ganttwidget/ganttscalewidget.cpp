@@ -1,6 +1,6 @@
 #include "ganttscalewidget.h"
 
-GanttScaleWidget::GanttScaleWidget(QWidget *parent)
+GanttScaleWidget::GanttScaleWidget(QWidget* parent)
     : QWidget{parent}
     , _scale(1)
 {

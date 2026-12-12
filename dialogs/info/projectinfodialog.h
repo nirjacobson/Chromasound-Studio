@@ -15,13 +15,13 @@ class ProjectInfoDialog : public QDialog
         Q_OBJECT
 
     public:
-        explicit ProjectInfoDialog(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit ProjectInfoDialog(QWidget* parent = nullptr, Application* app = nullptr);
         ~ProjectInfoDialog();
 
         void doUpdate();
 
     private:
-        Ui::ProjectInfoWidget *ui;
+        Ui::ProjectInfoWidget* ui;
         Application* _app;
 
     private slots:

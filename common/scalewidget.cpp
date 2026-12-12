@@ -1,6 +1,6 @@
 #include "scalewidget.h"
 
-ScaleWidget::ScaleWidget(QWidget *parent)
+ScaleWidget::ScaleWidget(QWidget* parent)
     : QWidget{parent}
     , _scale(1)
 {

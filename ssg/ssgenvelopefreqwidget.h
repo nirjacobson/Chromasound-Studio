@@ -12,7 +12,7 @@ class SSGEnvelopeFreqWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit SSGEnvelopeFreqWidget(QWidget *parent = nullptr);
+        explicit SSGEnvelopeFreqWidget(QWidget* parent = nullptr);
         ~SSGEnvelopeFreqWidget();
 
         int setting() const;
@@ -22,7 +22,7 @@ class SSGEnvelopeFreqWidget : public QWidget
         void changed();
 
     private:
-        Ui::SSGEnvelopeFreqWidget *ui;
+        Ui::SSGEnvelopeFreqWidget* ui;
 
     private slots:
         void freqChanged(int value);

@@ -5,7 +5,7 @@ bool isPowerOf2(int n) {
     return (n & (n - 1)) == 0;
 }
 
-PianoRollQuantizationDivisionDialog::PianoRollQuantizationDivisionDialog(QWidget *parent)
+PianoRollQuantizationDivisionDialog::PianoRollQuantizationDivisionDialog(QWidget* parent)
     : QDialog(parent)
     , ui(new Ui::PianoRollQuantizationDivisionDialog)
     , _denominator(16)

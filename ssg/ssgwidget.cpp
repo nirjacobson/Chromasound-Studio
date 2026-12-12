@@ -1,7 +1,7 @@
 #include "ssgwidget.h"
 #include "ui_ssgwidget.h"
 
-SSGWidget::SSGWidget(QWidget *parent, Application* app)
+SSGWidget::SSGWidget(QWidget* parent, Application* app)
     : QWidget(parent)
     , _app(app)
     , ui(new Ui::SSGWidget)

@@ -1,7 +1,7 @@
 #include "styledialog.h"
 #include "ui_styledialog.h"
 
-StyleDialog::StyleDialog(QWidget *parent) :
+StyleDialog::StyleDialog(QWidget* parent) :
     QMainWindow(parent),
     ui(new Ui::StyleDialog)
 {

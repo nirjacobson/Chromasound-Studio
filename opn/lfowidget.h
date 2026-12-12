@@ -14,7 +14,7 @@ class LFOWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit LFOWidget(QWidget *parent = nullptr);
+        explicit LFOWidget(QWidget* parent = nullptr);
         ~LFOWidget();
 
         int setting() const;
@@ -24,7 +24,7 @@ class LFOWidget : public QWidget
         void changed();
 
     private:
-        Ui::LFOWidget *ui;
+        Ui::LFOWidget* ui;
 
     private slots:
         void modeComboBoxCurrentIndexChanged(const int index);

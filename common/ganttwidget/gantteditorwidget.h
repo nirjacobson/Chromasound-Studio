@@ -19,7 +19,7 @@ class GanttEditorWidget : public DamageWidget
         Q_PROPERTY(QColor areaSelectionColor READ areaSelectionColor WRITE setAreaSelectionColor)
 
     public:
-        explicit GanttEditorWidget(QWidget *parent = nullptr);
+        explicit GanttEditorWidget(QWidget* parent = nullptr);
 
         void setVerticalScrollPercentage(const float percent);
         void setHorizontalScrollPercentage(const float percent);
@@ -72,7 +72,7 @@ class GanttEditorWidget : public DamageWidget
 
     protected:
         void mousePressEvent(QMouseEvent* event);
-        void mouseReleaseEvent(QMouseEvent*event);
+        void mouseReleaseEvent(QMouseEvent* event);
         void mouseMoveEvent(QMouseEvent* event);
         void wheelEvent(QWheelEvent* event);
 

@@ -1,7 +1,7 @@
 #include "oplwidget.h"
 #include "ui_oplwidget.h"
 
-OPLWidget::OPLWidget(QWidget *parent, Application* app) :
+OPLWidget::OPLWidget(QWidget* parent, Application* app) :
     QWidget(parent),
     ui(new Ui::OPLWidget),
     _app(app)

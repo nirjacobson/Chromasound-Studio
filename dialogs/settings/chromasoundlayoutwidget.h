@@ -16,7 +16,7 @@ class ChromasoundLayoutWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit ChromasoundLayoutWidget(QWidget *parent = nullptr);
+        explicit ChromasoundLayoutWidget(QWidget* parent = nullptr);
         ~ChromasoundLayoutWidget();
 
         int quantity() const;
@@ -27,7 +27,7 @@ class ChromasoundLayoutWidget : public QWidget
         void changed();
 
     private:
-        Ui::ChromasoundLayoutWidget *ui;
+        Ui::ChromasoundLayoutWidget* ui;
 
     private slots:
         void quantityChanged(int index);

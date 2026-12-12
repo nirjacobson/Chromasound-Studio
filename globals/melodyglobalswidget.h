@@ -17,14 +17,14 @@ class MelodyGlobalsWidget : public QMainWindow
         Q_OBJECT
 
     public:
-        explicit MelodyGlobalsWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit MelodyGlobalsWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~MelodyGlobalsWidget();
 
         void setSettings(OPLSettings* settings);
 
         void doUpdate();
     private:
-        Ui::MelodyGlobalsWidget *ui;
+        Ui::MelodyGlobalsWidget* ui;
         Application* _app;
         OPLSettings* _settings;
 

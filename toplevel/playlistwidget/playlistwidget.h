@@ -42,7 +42,7 @@ class PlaylistWidget : public QMainWindow
         Q_PROPERTY(QColor userToneChangeColor READ userToneChangeColor WRITE setUserToneChangeColor)
 
     public:
-        explicit PlaylistWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit PlaylistWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~PlaylistWidget();
 
         static constexpr int Rows = 99;
@@ -78,7 +78,7 @@ class PlaylistWidget : public QMainWindow
         Application* _app;
         float _appPosition;
 
-        Ui::PlaylistWidget *ui;
+        Ui::PlaylistWidget* ui;
         PlaylistPatternsWidget* _patternsWidget;
 
         Playlist::LFOChange* _editingLFOChange;

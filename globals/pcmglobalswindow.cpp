@@ -1,7 +1,7 @@
 #include "pcmglobalswindow.h"
 #include "ui_pcmglobalswindow.h"
 
-PCMGlobalsWindow::PCMGlobalsWindow(QWidget *parent, Application* app)
+PCMGlobalsWindow::PCMGlobalsWindow(QWidget* parent, Application* app)
     : QMainWindow(parent)
     , ui(new Ui::PCMGlobalsWindow)
     , _app(app)

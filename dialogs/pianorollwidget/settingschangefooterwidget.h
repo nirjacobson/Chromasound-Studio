@@ -14,7 +14,7 @@ class SettingsChangeFooterWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit SettingsChangeFooterWidget(QWidget *parent = nullptr);
+        explicit SettingsChangeFooterWidget(QWidget* parent = nullptr);
         ~SettingsChangeFooterWidget();
 
         void setSettings(ChannelSettings& settings);
@@ -24,7 +24,7 @@ class SettingsChangeFooterWidget : public QWidget
         void doneClicked();
 
     private:
-        Ui::SettingsChangeFooterWidget *ui;
+        Ui::SettingsChangeFooterWidget* ui;
         ChannelSettings* _settings;
 
     private slots:

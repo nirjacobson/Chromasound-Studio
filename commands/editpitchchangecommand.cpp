@@ -1,7 +1,7 @@
 #include "editpitchchangecommand.h"
 #include "mainwindow.h"
 
-EditPitchChangeCommand::EditPitchChangeCommand(MainWindow *window, Track::PitchChange *change, const float toTime, const float toPitch, const QList<Track::PitchChange *> &group)
+EditPitchChangeCommand::EditPitchChangeCommand(MainWindow* window, Track::PitchChange* change, const float toTime, const float toPitch, const QList<Track::PitchChange*>& group)
     : _mainWindow(window)
     , _change(change)
     , _fromTime(change->time())
@@ -55,7 +55,7 @@ int EditPitchChangeCommand::id() const
     return 'H';
 }
 
-bool EditPitchChangeCommand::mergeWith(const QUndoCommand *other)
+bool EditPitchChangeCommand::mergeWith(const QUndoCommand* other)
 {
     const EditPitchChangeCommand* epcc;
     if ((epcc = dynamic_cast<const EditPitchChangeCommand*>(other))) {

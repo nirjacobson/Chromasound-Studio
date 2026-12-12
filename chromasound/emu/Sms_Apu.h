@@ -50,7 +50,7 @@ class Sms_Apu {
         Sms_Apu( const Sms_Apu& );
         Sms_Apu& operator = ( const Sms_Apu& );
 
-        Sms_Osc*    oscs [osc_count];
+        Sms_Osc* oscs [osc_count];
         Sms_Square  squares [3];
         Sms_Square::Synth square_synth; // used by squares
         blip_time_t last_time;

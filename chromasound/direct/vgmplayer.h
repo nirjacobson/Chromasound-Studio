@@ -19,7 +19,7 @@ class VGMPlayer : public QThread
             Interactive
         };
 
-        explicit VGMPlayer(QObject *parent = nullptr);
+        explicit VGMPlayer(QObject* parent = nullptr);
         ~VGMPlayer();
 
         void setVGM(const QByteArray& vgm, const int currentOffsetData);

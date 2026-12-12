@@ -1,7 +1,7 @@
 #include "removetrackitemscommand.h"
 #include "mainwindow.h"
 
-RemoveTrackItemsCommand::RemoveTrackItemsCommand(MainWindow* window, Track& track, const QList<Track::Item*>& notes, const QList<Track::PitchChange *> &pitchChanges)
+RemoveTrackItemsCommand::RemoveTrackItemsCommand(MainWindow* window, Track& track, const QList<Track::Item*>& notes, const QList<Track::PitchChange*>& pitchChanges)
     : _mainWindow(window)
     , _track(track)
     , _notes(notes)

@@ -16,7 +16,7 @@ class SSGWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit SSGWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit SSGWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~SSGWidget();
 
         void setApplication(Application* app);
@@ -25,7 +25,7 @@ class SSGWidget : public QWidget
         void doUpdate();
 
     private:
-        Ui::SSGWidget *ui;
+        Ui::SSGWidget* ui;
         Application* _app;
         SSGChannelSettings* _settings;
 

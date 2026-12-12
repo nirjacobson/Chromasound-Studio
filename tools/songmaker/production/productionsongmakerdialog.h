@@ -33,7 +33,7 @@ class ProductionSongMakerDialog : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit ProductionSongMakerDialog(QWidget *parent = nullptr);
+    explicit ProductionSongMakerDialog(QWidget* parent = nullptr);
     ~ProductionSongMakerDialog();
 
     void refresh();
@@ -47,13 +47,13 @@ protected:
     void closeEvent(QCloseEvent* event);
 
 private:
-    Ui::ProductionSongMakerDialog *ui;
+    Ui::ProductionSongMakerDialog* ui;
     MainWindow* _mainWindow;
     QMovie* _claudeMovie;
     ProgressWordAnimator* _claudeTextAnimator;
     QTimer _claudeTextTimer;
 
-    void load(const QString &path);
+    void load(const QString& path);
     void loadPresets();
 
     QString extract_file_id(const QJsonDocument& message);
@@ -61,14 +61,14 @@ private:
     void download_file(const QString& apiKey, const QString& fileId);
 
 private slots:
-    void instrumentDoubleClicked(QTreeWidgetItem *item, int column);
+    void instrumentDoubleClicked(QTreeWidgetItem* item, int column);
     void drumClicked();
     void upClicked();
     void downClicked();
     void addClicked();
     void addPresetClicked();
-    void instrumentSelectionChanged(const QItemSelection &selected, const QItemSelection &deselected);
-    void presetSelectionChanged(const QItemSelection &selected, const QItemSelection &deselected);
+    void instrumentSelectionChanged(const QItemSelection& selected, const QItemSelection& deselected);
+    void presetSelectionChanged(const QItemSelection& selected, const QItemSelection& deselected);
     void removeClicked();
     void okClicked();
     void fileMenuAboutToShow();

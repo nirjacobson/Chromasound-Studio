@@ -18,7 +18,7 @@ class StepKeysWidget : public QWidget
         Q_PROPERTY(QColor activeKeyColor READ activeKeyColor WRITE setActiveKeyColor)
 
     public:
-        explicit StepKeysWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit StepKeysWidget(QWidget* parent = nullptr, Application* app = nullptr);
 
         void setApplication(Application* app);
 

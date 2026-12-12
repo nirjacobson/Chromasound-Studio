@@ -1,6 +1,6 @@
 #include "stepsequencerwidget.h"
 
-StepSequencerWidget::StepSequencerWidget(QWidget *parent, Application* app, int index)
+StepSequencerWidget::StepSequencerWidget(QWidget* parent, Application* app, int index)
     : DamageWidget(parent)
     , _app(app)
     , _index(index)

@@ -1,7 +1,7 @@
 #include "channelswidget.h"
 #include "ui_channelswidget.h"
 
-ChannelsWidget::ChannelsWidget(QWidget *parent, Application* app) :
+ChannelsWidget::ChannelsWidget(QWidget* parent, Application* app) :
     QWidget(parent),
     ui(new Ui::ChannelsWidget),
     _app(app),

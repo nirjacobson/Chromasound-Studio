@@ -1,7 +1,7 @@
 #include "addpitchchangecommand.h"
 #include "mainwindow.h"
 
-AddPitchChangeCommand::AddPitchChangeCommand(MainWindow *window, Track &track, const float time, const float pitch)
+AddPitchChangeCommand::AddPitchChangeCommand(MainWindow* window, Track& track, const float time, const float pitch)
     : _mainWindow(window)
     , _track(track)
     , _time(time)

@@ -1,7 +1,7 @@
 #include "pianorollvelocitydialog.h"
 #include "ui_pianorollvelocitydialog.h"
 
-PianoRollVelocityDialog::PianoRollVelocityDialog(QWidget *parent)
+PianoRollVelocityDialog::PianoRollVelocityDialog(QWidget* parent)
     : QDialog(parent)
     , ui(new Ui::PianoRollVelocityDialog)
 {

@@ -1,7 +1,7 @@
 #include "ssgglobalswidget.h"
 #include "ui_ssgglobalswidget.h"
 
-SSGGlobalsWidget::SSGGlobalsWidget(QWidget *parent, Application* app) :
+SSGGlobalsWidget::SSGGlobalsWidget(QWidget* parent, Application* app) :
     QWidget(parent),
     ui(new Ui::SSGGlobalsWidget),
     _app(app)

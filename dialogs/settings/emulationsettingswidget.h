@@ -15,7 +15,7 @@ class EmulationSettingsWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit EmulationSettingsWidget(QWidget *parent = nullptr);
+        explicit EmulationSettingsWidget(QWidget* parent = nullptr);
         ~EmulationSettingsWidget();
 
         int bass() const;
@@ -27,7 +27,7 @@ class EmulationSettingsWidget : public QWidget
         void setDual(const bool dual);
 
     private:
-        Ui::EmulationSettingsWidget *ui;
+        Ui::EmulationSettingsWidget* ui;
 };
 
 #endif // EMULATIONSETTINGSWIDGET_H

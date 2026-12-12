@@ -186,7 +186,7 @@ QMap<int, float> Playlist::activePatternsAtTime(const float time) const
     return result;
 }
 
-Playlist & Playlist::operator=(Playlist& other) {
+Playlist& Playlist::operator=(Playlist& other) {
     _loopOffset = other._loopOffset;
 
     _items.clear();

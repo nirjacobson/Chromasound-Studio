@@ -17,14 +17,14 @@ class AlgorithmWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit AlgorithmWidget(QWidget *parent = nullptr);
+        explicit AlgorithmWidget(QWidget* parent = nullptr);
         ~AlgorithmWidget();
 
         void setApplication(Application* app);
         void setSettings(AlgorithmSettings* settings);
 
     private:
-        Ui::AlgorithmWidget *ui;
+        Ui::AlgorithmWidget* ui;
         Application* _app;
         AlgorithmSettings* _settings;
 

@@ -13,7 +13,7 @@ class StepCursorWidget : public QWidget
         Q_PROPERTY(QColor color READ color WRITE setColor)
 
     public:
-        explicit StepCursorWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit StepCursorWidget(QWidget* parent = nullptr, Application* app = nullptr);
 
         void doUpdate(const float position);
 

@@ -1,7 +1,7 @@
 #include "playlisttablemodel.h"
 #include "player.h"
 
-PlaylistTableModel::PlaylistTableModel(QObject *parent, QList<PlaylistItem>& items)
+PlaylistTableModel::PlaylistTableModel(QObject* parent, QList<PlaylistItem>& items)
     : QAbstractTableModel(parent)
     , _items(items)
 {
@@ -27,7 +27,7 @@ QVariant PlaylistTableModel::headerData(int section, Qt::Orientation orientation
     }
 }
 
-int PlaylistTableModel::rowCount(const QModelIndex &parent) const
+int PlaylistTableModel::rowCount(const QModelIndex& parent) const
 {
     if (parent.isValid())
         return 0;
@@ -35,7 +35,7 @@ int PlaylistTableModel::rowCount(const QModelIndex &parent) const
     return _items.size();
 }
 
-int PlaylistTableModel::columnCount(const QModelIndex &parent) const
+int PlaylistTableModel::columnCount(const QModelIndex& parent) const
 {
     if (parent.isValid())
         return 0;
@@ -43,7 +43,7 @@ int PlaylistTableModel::columnCount(const QModelIndex &parent) const
     return 4;
 }
 
-QVariant PlaylistTableModel::data(const QModelIndex &index, int role) const
+QVariant PlaylistTableModel::data(const QModelIndex& index, int role) const
 {
     if (!index.isValid() || !(role == Qt::DisplayRole || role == Qt::TextAlignmentRole)) {
         return QVariant();

@@ -17,7 +17,7 @@ class ModelWidget : public QWidget
     Q_OBJECT
 
 public:
-    explicit ModelWidget(QWidget *parent = nullptr);
+    explicit ModelWidget(QWidget* parent = nullptr);
     ~ModelWidget();
 
     std::vector<int> layerSizes();
@@ -25,10 +25,10 @@ public:
     void setLayerSizes(const std::vector<torch::Tensor>& layerSizes);
 
 private:
-    Ui::ModelWidget *ui;
+    Ui::ModelWidget* ui;
 
 private slots:
-    void layerDoubleClicked(QListWidgetItem *item);
+    void layerDoubleClicked(QListWidgetItem* item);
     void upClicked();
     void downClicked();
     void addClicked();

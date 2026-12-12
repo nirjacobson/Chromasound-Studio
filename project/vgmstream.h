@@ -137,7 +137,7 @@ class VGMStream
 
         QByteArray generateHeader(const Project& project, const QByteArray& data, const int totalSamples, const int loopOffsetData, const int gd3size, const bool selectionLoop);
 
-        void encodePitchItem(const StreamPitchItem* item, const Note &note, QByteArray& data);
+        void encodePitchItem(const StreamPitchItem* item, const Note& note, QByteArray& data);
 
     private:
         static QList<float> frequencies;
@@ -276,7 +276,7 @@ class VGMStream
         int encodeDelay(const quint32 samples, QByteArray& data, const bool pcm = false);
 
         void encodeSettingsItem(const Project& project, const StreamSettingsItem* item, QByteArray& data);
-        void encodeNoteItem(const Project& project, const StreamNoteItem* item, bool doFreq, QByteArray& data, const StreamPitchItem *lastPitchChange = nullptr);
+        void encodeNoteItem(const Project& project, const StreamNoteItem* item, bool doFreq, QByteArray& data, const StreamPitchItem* lastPitchChange = nullptr);
         void encodeLFOItem(const StreamLFOItem* item, QByteArray& data);
         void encodeNoiseFrequencyItem(const StreamNoiseFrequencyItem* item, QByteArray& data);
         void encodeEnvelopeFrequencyItem(const StreamEnvelopeFrequencyItem* item, QByteArray& data);

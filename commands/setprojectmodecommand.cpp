@@ -1,7 +1,7 @@
 #include "setprojectmodecommand.h"
 #include "mainwindow.h"
 
-SetProjectModeCommand::SetProjectModeCommand(MainWindow *window, const Project::PlayMode modeBefore, const Project::PlayMode modeAfter)
+SetProjectModeCommand::SetProjectModeCommand(MainWindow* window, const Project::PlayMode modeBefore, const Project::PlayMode modeAfter)
     : _mainWindow(window)
     , _modeBefore(modeBefore)
     , _modeAfter(modeAfter)

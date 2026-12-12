@@ -7,7 +7,7 @@
 #include "ui_presetswidget.h"
 #include "commands/addchannelcommand.h"
 
-PresetsWidget::PresetsWidget(QWidget *parent, Application* app)
+PresetsWidget::PresetsWidget(QWidget* parent, Application* app)
     : QWidget(parent)
     , ui(new Ui::PresetsWidget)
     , _app(app)
@@ -30,7 +30,7 @@ PresetsWidget::PresetsWidget(QWidget *parent, Application* app)
     QTreeWidgetItem* last = ui->presetsTreeWidget->topLevelItem(ui->presetsTreeWidget->topLevelItemCount() - 1);
     last->setIcon(0, QIcon(":/icons/drum.svg"));
     for (int j = 0; j < last->childCount(); ++j) {
-        QTreeWidgetItem *child = last->child(j);
+        QTreeWidgetItem* child = last->child(j);
         child->setIcon(0, QIcon(":/icons/drum.svg"));
     }
 

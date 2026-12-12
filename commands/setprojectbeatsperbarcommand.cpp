@@ -1,7 +1,7 @@
 #include "setprojectbeatsperbarcommand.h"
 #include "mainwindow.h"
 
-SetProjectBeatsPerBarCommand::SetProjectBeatsPerBarCommand(MainWindow *window, const int beatsBefore, const int beatsAfter)
+SetProjectBeatsPerBarCommand::SetProjectBeatsPerBarCommand(MainWindow* window, const int beatsBefore, const int beatsAfter)
     : _mainWindow(window)
     , _beatsBefore(beatsBefore)
     , _beatsAfter(beatsAfter)

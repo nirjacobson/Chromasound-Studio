@@ -1,7 +1,7 @@
 #include "profilesettingswidget.h"
 #include "ui_profilesettingswidget.h"
 
-ProfileSettingsWidget::ProfileSettingsWidget(QWidget *parent)
+ProfileSettingsWidget::ProfileSettingsWidget(QWidget* parent)
     : QWidget(parent)
     , ui(new Ui::ProfileSettingsWidget)
 {

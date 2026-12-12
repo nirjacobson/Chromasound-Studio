@@ -1,7 +1,7 @@
 #include "emulatoroutputdevicesettingswidget.h"
 #include "ui_emulatoroutputdevicesettingswidget.h"
 
-EmulatorOutputDeviceSettingsWidget::EmulatorOutputDeviceSettingsWidget(QWidget *parent)
+EmulatorOutputDeviceSettingsWidget::EmulatorOutputDeviceSettingsWidget(QWidget* parent)
     : QWidget(parent)
     , ui(new Ui::EmulatorOutputDeviceSettingsWidget)
 {

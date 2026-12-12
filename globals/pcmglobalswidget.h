@@ -20,7 +20,7 @@ class PCMGlobalsWidget : public QWidget
     Q_OBJECT
 
 public:
-    explicit PCMGlobalsWidget(QWidget *parent = nullptr, Application* app = nullptr, const QString& romFilePath = "");
+    explicit PCMGlobalsWidget(QWidget* parent = nullptr, Application* app = nullptr, const QString& romFilePath = "");
     ~PCMGlobalsWidget();
 
     void setApplication(Application* app);
@@ -37,7 +37,7 @@ signals:
     void updated();
 
 private:
-    Ui::ROMGlobalsWidget *ui;
+    Ui::ROMGlobalsWidget* ui;
     Application* _app;
 
     QString _romPath;

@@ -15,13 +15,13 @@ class ClaudeSettingsWidget : public QWidget
     Q_OBJECT
 
 public:
-    explicit ClaudeSettingsWidget(QWidget *parent = nullptr);
+    explicit ClaudeSettingsWidget(QWidget* parent = nullptr);
     ~ClaudeSettingsWidget();
 
     QString apiKey() const;
 
 private:
-    Ui::ClaudeSettingsWidget *ui;
+    Ui::ClaudeSettingsWidget* ui;
 };
 
 #endif // CLAUDESETTINGSWIDGET_H

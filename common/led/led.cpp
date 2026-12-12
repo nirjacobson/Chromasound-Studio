@@ -1,6 +1,6 @@
 #include "led.h"
 
-LED::LED(QWidget *parent, const QColor& color)
+LED::LED(QWidget* parent, const QColor& color)
     : QWidget{parent}
     , _on(false)
     , _color(color)

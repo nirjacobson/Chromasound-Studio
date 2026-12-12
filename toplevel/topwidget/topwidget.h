@@ -18,7 +18,7 @@ class TopWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit TopWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit TopWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~TopWidget();
 
         void setApplication(Application* app);
@@ -46,7 +46,7 @@ class TopWidget : public QWidget
         void padsClicked();
 
     private:
-        Ui::TopWidget *ui;
+        Ui::TopWidget* ui;
         Application* _app;
         float _appPosition;
 

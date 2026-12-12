@@ -5,7 +5,7 @@
 #include "loadprojectcommand.h"
 #include "mainwindow.h"
 
-LoadProjectCommand::LoadProjectCommand(MainWindow *window, Project &project, const QString& projectPath)
+LoadProjectCommand::LoadProjectCommand(MainWindow* window, Project& project, const QString& projectPath)
     : _mainWindow(window)
     , _project(project)
     , _projectBefore(project)

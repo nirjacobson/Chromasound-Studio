@@ -18,13 +18,13 @@ class SSGGlobalsWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit SSGGlobalsWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit SSGGlobalsWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~SSGGlobalsWidget();
 
         void doUpdate();
 
     private:
-        Ui::SSGGlobalsWidget *ui;
+        Ui::SSGGlobalsWidget* ui;
         Application* _app;
 
     private slots:

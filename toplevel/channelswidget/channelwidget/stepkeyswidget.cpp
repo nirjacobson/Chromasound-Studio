@@ -1,6 +1,6 @@
 #include "stepkeyswidget.h"
 
-StepKeysWidget::StepKeysWidget(QWidget *parent, Application* app)
+StepKeysWidget::StepKeysWidget(QWidget* parent, Application* app)
     : QWidget{parent}
     , _top(2 * ROW_HEIGHT * KEYS_PER_OCTAVE)
     , _app(app)

@@ -1,6 +1,6 @@
 #include "rombuildertablemodel.h"
 
-ROMBuilderTableModel::ROMBuilderTableModel(QObject *parent, QList<QString>& names, QList<QString>& paths)
+ROMBuilderTableModel::ROMBuilderTableModel(QObject* parent, QList<QString>& names, QList<QString>& paths)
     : QAbstractTableModel(parent)
     , _names(names)
     , _paths(paths)
@@ -24,7 +24,7 @@ QVariant ROMBuilderTableModel::headerData(int section, Qt::Orientation orientati
     }
 }
 
-int ROMBuilderTableModel::rowCount(const QModelIndex &parent) const
+int ROMBuilderTableModel::rowCount(const QModelIndex& parent) const
 {
     if (parent.isValid())
         return 0;
@@ -32,7 +32,7 @@ int ROMBuilderTableModel::rowCount(const QModelIndex &parent) const
     return _names.size();
 }
 
-int ROMBuilderTableModel::columnCount(const QModelIndex &parent) const
+int ROMBuilderTableModel::columnCount(const QModelIndex& parent) const
 {
     if (parent.isValid())
         return 0;
@@ -40,7 +40,7 @@ int ROMBuilderTableModel::columnCount(const QModelIndex &parent) const
     return 3;
 }
 
-QVariant ROMBuilderTableModel::data(const QModelIndex &index, int role) const
+QVariant ROMBuilderTableModel::data(const QModelIndex& index, int role) const
 {
     if (!index.isValid())
         return QVariant();

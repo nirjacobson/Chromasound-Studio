@@ -18,7 +18,7 @@ public:
         Add
     };
 
-    explicit PianoRollVelocityDialog(QWidget *parent = nullptr);
+    explicit PianoRollVelocityDialog(QWidget* parent = nullptr);
     ~PianoRollVelocityDialog();
 
     Operation operation() const;
@@ -29,7 +29,7 @@ public:
     void setValue(const int val);
 
 private:
-    Ui::PianoRollVelocityDialog *ui;
+    Ui::PianoRollVelocityDialog* ui;
 
 private slots:
     void radioButtonClicked(bool checked);

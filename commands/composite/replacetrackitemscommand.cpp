@@ -11,7 +11,7 @@ ReplaceTrackItemsCommand::ReplaceTrackItemsCommand(MainWindow* window, Track& tr
     setText("load track");
 }
 
-ReplaceTrackItemsCommand::ReplaceTrackItemsCommand(MainWindow *window, Track &track, const QList<Track::Item *> &items, const QList<Track::Item *> &newItems)
+ReplaceTrackItemsCommand::ReplaceTrackItemsCommand(MainWindow* window, Track& track, const QList<Track::Item*>& items, const QList<Track::Item*>& newItems)
     : _mainWindow(window)
     , _track(track)
     , _items(items)

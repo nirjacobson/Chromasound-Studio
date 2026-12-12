@@ -1,7 +1,7 @@
 #include "settingschangefooterwidget.h"
 #include "ui_settingschangefooterwidget.h"
 
-SettingsChangeFooterWidget::SettingsChangeFooterWidget(QWidget *parent) :
+SettingsChangeFooterWidget::SettingsChangeFooterWidget(QWidget* parent) :
     QWidget(parent),
     ui(new Ui::SettingsChangeFooterWidget),
     _settings(nullptr)

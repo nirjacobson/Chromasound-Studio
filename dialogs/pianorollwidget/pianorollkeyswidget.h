@@ -17,7 +17,7 @@ class PianoRollKeysWidget : public GanttLeftWidget
         Q_PROPERTY(QColor activeKeyColor READ activeKeyColor WRITE setActiveKeyColor)
 
     public:
-        explicit PianoRollKeysWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit PianoRollKeysWidget(QWidget* parent = nullptr, Application* app = nullptr);
 
         float getScrollPercentage();
         void setScrollPercentage(const float percent);
@@ -39,7 +39,7 @@ class PianoRollKeysWidget : public GanttLeftWidget
         int length() const;
 
         void mousePressEvent(QMouseEvent* event);
-        void mouseReleaseEvent(QMouseEvent*event);
+        void mouseReleaseEvent(QMouseEvent* event);
     private:
         static constexpr int KEYS_PER_OCTAVE = 12;
         static constexpr int WHITE_KEYS_PER_OCTAVE = 7;

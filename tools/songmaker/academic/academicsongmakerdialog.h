@@ -41,7 +41,7 @@ class AcademicSongMakerDialog : public QMainWindow
     friend class ChordCleaningWorker;
 
 public:
-    explicit AcademicSongMakerDialog(QWidget *parent = nullptr);
+    explicit AcademicSongMakerDialog(QWidget* parent = nullptr);
     ~AcademicSongMakerDialog();
 
     MainWindow* _mainWindow;
@@ -61,7 +61,7 @@ private slots:
     void metalSelected();
 
 private:
-    Ui::SongMakerDialog *ui;
+    Ui::SongMakerDialog* ui;
     QMap<QString, QString> _chordsPaths;
     QMap<QString, QString> _melodySetsPaths;
     QMap<QString, QString> _drumkitsPaths;
@@ -88,13 +88,13 @@ private:
     void disable_fields();
     void enable_fields();
 
-    void models_to_bson(bson_t *dst);
+    void models_to_bson(bson_t* dst);
     void models_from_bson(const bson_t& merged_bson);
 
     // QWidget interface
 protected:
-    void dragEnterEvent(QDragEnterEvent *event);
-    void dropEvent(QDropEvent *event);
+    void dragEnterEvent(QDragEnterEvent* event);
+    void dropEvent(QDropEvent* event);
     void closeEvent(QCloseEvent* event);
 };
 

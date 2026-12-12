@@ -7,7 +7,7 @@ class MainWindow;
 class UpdateGroupCommand : public QUndoCommand
 {
 public:
-    UpdateGroupCommand(MainWindow* window, QList<QUndoCommand *> commands);
+    UpdateGroupCommand(MainWindow* window, QList<QUndoCommand*> commands);
 
 private:
     MainWindow* _mainWindow;

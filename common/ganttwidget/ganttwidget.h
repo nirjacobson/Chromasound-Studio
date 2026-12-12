@@ -20,11 +20,11 @@ class GanttWidget : public QWidget
         Q_PROPERTY(QColor selectionColor READ selectionColor WRITE setSelectionColor)
 
     public:
-        explicit GanttWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit GanttWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~GanttWidget();
 
         void setLeftWidget(GanttLeftWidget* const widget);
-        void addBottomWidget(GanttBottomWidget* const widget, const QString &name);
+        void addBottomWidget(GanttBottomWidget* const widget, const QString& name);
         void setParameters(int rows, int rowHeight, int cellWidth, float beatsPerCell);
 
         void addMarkers(QList<GanttMarker*>* markers);
@@ -63,7 +63,7 @@ class GanttWidget : public QWidget
         void doUpdate(bool full = false);
 
     private:
-        Ui::GanttWidget *ui;
+        Ui::GanttWidget* ui;
         Application* _app;
 
         QList<QList<GanttMarker*>*> _markers;

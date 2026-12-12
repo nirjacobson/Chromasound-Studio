@@ -16,7 +16,7 @@ class RhythmWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit RhythmWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit RhythmWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~RhythmWidget();
 
         void setApplication(Application* app);
@@ -25,7 +25,7 @@ class RhythmWidget : public QWidget
         void doUpdate();
 
     private:
-        Ui::RhythmWidget *ui;
+        Ui::RhythmWidget* ui;
         Application* _app;
         RhythmChannelSettings* _settings;
 

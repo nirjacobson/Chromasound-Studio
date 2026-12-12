@@ -18,11 +18,11 @@ class ROMBuilderDialog : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit ROMBuilderDialog(QWidget *parent = nullptr);
+    explicit ROMBuilderDialog(QWidget* parent = nullptr);
     ~ROMBuilderDialog();
 
 private:
-    Ui::ROMBuilderDialog *ui;
+    Ui::ROMBuilderDialog* ui;
 
     QList<QString> _names;
     QList<QString> _paths;

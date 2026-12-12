@@ -1,7 +1,7 @@
 #include "claudesettingswidget.h"
 #include "ui_claudesettingswidget.h"
 
-ClaudeSettingsWidget::ClaudeSettingsWidget(QWidget *parent)
+ClaudeSettingsWidget::ClaudeSettingsWidget(QWidget* parent)
     : QWidget(parent)
     , ui(new Ui::ClaudeSettingsWidget)
 {

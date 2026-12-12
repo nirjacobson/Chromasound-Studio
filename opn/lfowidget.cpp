@@ -1,7 +1,7 @@
 #include "lfowidget.h"
 #include "ui_lfowidget.h"
 
-LFOWidget::LFOWidget(QWidget *parent)
+LFOWidget::LFOWidget(QWidget* parent)
     : QWidget(parent)
     , ui(new Ui::LFOWidget)
 {

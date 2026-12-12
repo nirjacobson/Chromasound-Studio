@@ -10,7 +10,7 @@ class MainWindow;
 class EditPitchChangeCommand : public QUndoCommand
 {
 public:
-    EditPitchChangeCommand(MainWindow* window, Track::PitchChange* change, const float toTime, const float toPitch, const QList<Track::PitchChange *> &group = QList<Track::PitchChange*>());
+    EditPitchChangeCommand(MainWindow* window, Track::PitchChange* change, const float toTime, const float toPitch, const QList<Track::PitchChange*>& group = QList<Track::PitchChange*>());
 
 private:
     MainWindow* _mainWindow;
@@ -38,7 +38,7 @@ public:
     // QUndoCommand interface
 public:
     int id() const;
-    bool mergeWith(const QUndoCommand *other);
+    bool mergeWith(const QUndoCommand* other);
 };
 
 #endif // EDITPITCHCHANGECOMMAND_H

@@ -50,7 +50,7 @@ class PCMWidget : public QWidget
     };
 
 public:
-    explicit PCMWidget(QWidget *parent = nullptr, Application* app = nullptr);
+    explicit PCMWidget(QWidget* parent = nullptr, Application* app = nullptr);
     ~PCMWidget();
 
     void setApplication(Application* app);
@@ -59,7 +59,7 @@ public:
     void doUpdate();
 
 private:
-    Ui::PCMWidget *ui;
+    Ui::PCMWidget* ui;
     PCMWidgetTableModel _tableModel;
     KeyItemDelegate _keyDelegate;
     SampleItemDelegate _sampleDelegate;

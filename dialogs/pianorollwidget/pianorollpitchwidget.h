@@ -36,8 +36,8 @@ public:
     void setCellBeats(const float beats);
 
 private:
-    void paintFull(QPaintEvent *event);
-    void paintPartial(QPaintEvent *event);
+    void paintFull(QPaintEvent* event);
+    void paintPartial(QPaintEvent* event);
 
     QColor _backgroundColor;
     QColor _borderColor;
@@ -78,9 +78,9 @@ private:
     void setAreaSelectionColor(const QColor& color);
     // QWidget interface
 protected:
-    void mousePressEvent(QMouseEvent *event);
-    void mouseReleaseEvent(QMouseEvent *event);
-    void mouseMoveEvent(QMouseEvent *event);
+    void mousePressEvent(QMouseEvent* event);
+    void mouseReleaseEvent(QMouseEvent* event);
+    void mouseMoveEvent(QMouseEvent* event);
 
 signals:
     void pitchChangeAdded(float time, float pitch);

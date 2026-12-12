@@ -19,7 +19,7 @@ class GanttHeaderWidget : public ScrollableWidget
         Q_PROPERTY(QColor inactiveForegroundColor READ inactiveForegroundColor WRITE setInactiveForegroundColor)
 
     public:
-        explicit GanttHeaderWidget(QWidget *parent = nullptr);
+        explicit GanttHeaderWidget(QWidget* parent = nullptr);
 
         void setApplication(Application* app);
 

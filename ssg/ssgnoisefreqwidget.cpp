@@ -1,7 +1,7 @@
 #include "ssgnoisefreqwidget.h"
 #include "ui_ssgnoisefreqwidget.h"
 
-SSGNoiseFreqWidget::SSGNoiseFreqWidget(QWidget *parent) :
+SSGNoiseFreqWidget::SSGNoiseFreqWidget(QWidget* parent) :
     QWidget(parent),
     ui(new Ui::SSGNoiseFreqWidget)
 {

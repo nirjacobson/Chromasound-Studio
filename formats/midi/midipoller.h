@@ -15,7 +15,7 @@ class MIDIPoller : public QThread
         void sync();
 
     public:
-        MIDIPoller(QObject *parent = nullptr);
+        MIDIPoller(QObject* parent = nullptr);
         ~MIDIPoller();
 
         void stop();

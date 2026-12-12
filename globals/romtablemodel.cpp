@@ -1,6 +1,6 @@
 #include "romtablemodel.h"
 
-ROMTableModel::ROMTableModel(QObject *parent, const ROM& rom)
+ROMTableModel::ROMTableModel(QObject* parent, const ROM& rom)
     : QAbstractTableModel(parent)
     , _rom(rom)
 {}
@@ -21,7 +21,7 @@ QVariant ROMTableModel::headerData(int section, Qt::Orientation orientation, int
     }
 }
 
-int ROMTableModel::rowCount(const QModelIndex &parent) const
+int ROMTableModel::rowCount(const QModelIndex& parent) const
 {
     if (parent.isValid())
         return 0;
@@ -29,7 +29,7 @@ int ROMTableModel::rowCount(const QModelIndex &parent) const
     return _rom.names().size();
 }
 
-int ROMTableModel::columnCount(const QModelIndex &parent) const
+int ROMTableModel::columnCount(const QModelIndex& parent) const
 {
     if (parent.isValid())
         return 0;
@@ -37,7 +37,7 @@ int ROMTableModel::columnCount(const QModelIndex &parent) const
     return 2;
 }
 
-QVariant ROMTableModel::data(const QModelIndex &index, int role) const
+QVariant ROMTableModel::data(const QModelIndex& index, int role) const
 {
     if (!index.isValid())
         return QVariant();

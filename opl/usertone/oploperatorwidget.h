@@ -15,7 +15,7 @@ class OPLOperatorWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit OPLOperatorWidget(QWidget *parent = nullptr);
+        explicit OPLOperatorWidget(QWidget* parent = nullptr);
         ~OPLOperatorWidget();
 
         const OPLOperatorSettings& settings() const;
@@ -25,7 +25,7 @@ class OPLOperatorWidget : public QWidget
         void changed();
 
     private:
-        Ui::OPLOperatorWidget *ui;
+        Ui::OPLOperatorWidget* ui;
 
         OPLOperatorSettings _settings;
 

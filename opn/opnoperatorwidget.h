@@ -16,7 +16,7 @@ class OPNOperatorWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit OPNOperatorWidget(QWidget *parent = nullptr);
+        explicit OPNOperatorWidget(QWidget* parent = nullptr);
         ~OPNOperatorWidget();
 
         void setApplication(Application* app);
@@ -24,7 +24,7 @@ class OPNOperatorWidget : public QWidget
         void setSettings(OPNOperatorSettings* settings);
 
     private:
-        Ui::OPNOperatorWidget *ui;
+        Ui::OPNOperatorWidget* ui;
         Application* _app;
 
         OPNOperatorSettings* _settings;

@@ -8,7 +8,7 @@ int PianoWidget::BLACK_KEY_INTERVALS[] = {
     1, 3, 6, 8, 10
 };
 
-PianoWidget::PianoWidget(QWidget *parent)
+PianoWidget::PianoWidget(QWidget* parent)
     : DamageWidget(parent)
     , _baseOctave(DEFAULT_BASE_OCTAVE)
     , _outlineColor(Qt::gray)

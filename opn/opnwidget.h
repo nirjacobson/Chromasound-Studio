@@ -22,7 +22,7 @@ class OPNWidget : public QWidget
         Q_OBJECT
 
     public:
-        explicit OPNWidget(QWidget *parent = nullptr, Application* app = nullptr);
+        explicit OPNWidget(QWidget* parent = nullptr, Application* app = nullptr);
         ~OPNWidget();
 
         void setApplication(Application* app);
@@ -39,7 +39,7 @@ class OPNWidget : public QWidget
         void keyReleased(const char key);
 
     private:
-        Ui::OPNWidget *ui;
+        Ui::OPNWidget* ui;
         Application* _app;
         FMChannelSettings* _settings;
 

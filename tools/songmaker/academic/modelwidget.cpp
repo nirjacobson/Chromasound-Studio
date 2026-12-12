@@ -1,7 +1,7 @@
 #include "modelwidget.h"
 #include "ui_modelwidget.h"
 
-ModelWidget::ModelWidget(QWidget *parent)
+ModelWidget::ModelWidget(QWidget* parent)
     : QWidget(parent)
     , ui(new Ui::ModelWidget)
 {
@@ -34,7 +34,7 @@ std::vector<int> ModelWidget::layerSizes()
     return sizes;
 }
 
-void ModelWidget::setLayerSizes(const std::vector<int> &layerSizes)
+void ModelWidget::setLayerSizes(const std::vector<int>& layerSizes)
 {
     ui->layersListWidget->clear();
     for (int i = 0; i < layerSizes.size(); i++) {
@@ -46,7 +46,7 @@ void ModelWidget::setLayerSizes(const std::vector<int> &layerSizes)
     updateDisplay();
 }
 
-void ModelWidget::setLayerSizes(const std::vector<at::Tensor> &layerSizes)
+void ModelWidget::setLayerSizes(const std::vector<at::Tensor>& layerSizes)
 {
     ui->layersListWidget->clear();
     for (int i = 0; i < layerSizes.size(); i++) {
@@ -63,7 +63,7 @@ void ModelWidget::updateDisplay()
     ui->displayWidget->setLayerSizes(layerSizes());
 }
 
-void ModelWidget::layerDoubleClicked(QListWidgetItem *item)
+void ModelWidget::layerDoubleClicked(QListWidgetItem* item)
 {
     ui->layersListWidget->editItem(item);
 }
