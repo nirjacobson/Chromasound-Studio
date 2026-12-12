@@ -1178,10 +1178,6 @@
         <file>unison/drumkits/Prevail.mid</file>
         <file>unison/drumkits/Savage.mid</file>
         <file>unison/drumkits/Truth.mid</file>
-        <file>factory/dx100_1_1.opm</file>
-        <file>factory/dx100_3_2.opm</file>
-        <file>factory/drums.lay</file>
-        <file>factory/drums.rom</file>
         <file>icons/cpu.png</file>
         <file>icons/cuda.svg</file>
         <file>icons/drum.svg</file>

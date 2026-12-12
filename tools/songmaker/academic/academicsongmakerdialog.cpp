@@ -126,9 +126,16 @@ void AcademicSongMakerDialog::okButtonClicked()
     }
 
     auto lamb = [this](MusicBrain::Model chordsModel, MusicBrain::Model phrasesModel, MusicBrain::Model timesModel) {
+#ifdef Q_OS_WIN
+        QSettings settings(Chromasound_Studio::SettingsFile, QSettings::IniFormat);
+#else
+        QSettings settings(Chromasound_Studio::Organization, Chromasound_Studio::Application);
+#endif
+        QString supportPackPath = settings.value(Chromasound_Studio::SupportPackPathKey).toString();
+
         auto generatingWorkerChords = new MusicBrain::ChordGenerationWorker(_backend);
         connect(generatingWorkerChords, &MusicBrain::ChordGenerationWorker::progressUpdated, ui->taskProgressBar, &QProgressBar::setValue);
-        connect(generatingWorkerChords, &MusicBrain::ChordGenerationWorker::finished, this, [this, generatingWorkerChords, phrasesModel, timesModel](std::vector<torch::Tensor> chords){
+        connect(generatingWorkerChords, &MusicBrain::ChordGenerationWorker::finished, this, [this, generatingWorkerChords, phrasesModel, timesModel, supportPackPath](std::vector<torch::Tensor> chords){
             delete generatingWorkerChords;
 
             QList<Track::Item*> items;
@@ -181,17 +188,25 @@ void AcademicSongMakerDialog::okButtonClicked()
             AddChannelCommand* channelCommand = new AddChannelCommand(_mainWindow);
             _mainWindow->app()->undoStack().push(channelCommand);
 
+            Channel* channel = &_mainWindow->app()->project().getChannel(_mainWindow->app()->project().channelCount() - 1);
+
             _mainWindow->setChannelVolume(0, 40);
 
             SetChannelNameCommand* channelNameCommand = new SetChannelNameCommand(_mainWindow, _mainWindow->app()->project().getChannel(0), "Chords");
             _mainWindow->app()->undoStack().push(channelNameCommand);
 
-            SetChannelTypeCommand* channelTypeCommand = new SetChannelTypeCommand(_mainWindow, _mainWindow->app()->project().getChannel(0), Channel::Type::FM);
-            _mainWindow->app()->undoStack().push(channelTypeCommand);
+            if (!supportPackPath.isEmpty()) {
+                QDirIterator it(supportPackPath,
+                                {"dx100_1_1.opm"},
+                                QDir::Files | QDir::NoDotAndDotDot,
+                                QDirIterator::Subdirectories);
 
-            FMChannelSettings ivoryEbondy = OPM::parseOPM(":/factory/dx100_1_1.opm")["IvoryEbony"];
-            SetFMChannelSettingsCommand* fmSettingsCommand = new SetFMChannelSettingsCommand(_mainWindow, dynamic_cast<FMChannelSettings&>(_mainWindow->app()->project().getChannel(0).settings()), ivoryEbondy);
-            _mainWindow->app()->undoStack().push(fmSettingsCommand);
+                if (it.hasNext()) {
+                    auto patches = OPM::parseOPM(it.next());
+
+                    _mainWindow->app()->undoStack().push(new SetFMChannelCommand(_mainWindow, *channel, patches["IvoryEbony"], "Chords"));
+                }
+            }
 
             Track& track = _mainWindow->app()->project().getPattern(0).getTrack(0);
             ReplaceTrackItemsCommand* itemsCommand = new ReplaceTrackItemsCommand(_mainWindow, track, items);
@@ -201,17 +216,17 @@ void AcademicSongMakerDialog::okButtonClicked()
 
             auto generatingWorkerPhrases = new MusicBrain::PhraseGenerationWorker(_backend);
             connect(generatingWorkerPhrases, &MusicBrain::PhraseGenerationWorker::progressUpdated, ui->taskProgressBar, &QProgressBar::setValue);
-            connect(generatingWorkerPhrases, &MusicBrain::PhraseGenerationWorker::finished, this, [this, generatingWorkerPhrases, chords, phrasesModel, timesModel](torch::Tensor phrases){
+            connect(generatingWorkerPhrases, &MusicBrain::PhraseGenerationWorker::finished, this, [this, generatingWorkerPhrases, chords, phrasesModel, timesModel, supportPackPath](torch::Tensor phrases){
                 delete generatingWorkerPhrases;
                 auto generatingWorkerTimes = new MusicBrain::TimeGenerationWorker(_backend);
 
                 connect(generatingWorkerTimes, &MusicBrain::TimeGenerationWorker::progressUpdated, ui->taskProgressBar, &QProgressBar::setValue);
-                connect(generatingWorkerTimes, &MusicBrain::TimeGenerationWorker::finished, this, [this, generatingWorkerTimes, chords, phrasesModel, phrases](torch::Tensor times) {
+                connect(generatingWorkerTimes, &MusicBrain::TimeGenerationWorker::finished, this, [this, generatingWorkerTimes, chords, phrasesModel, phrases, supportPackPath](torch::Tensor times) {
                     delete generatingWorkerTimes;
                     auto chordsPhrases = phrasesByChord(chords, phrases);
                     auto generatingWorkerNotes = new MusicBrain::NoteGenerationWorker(_backend);
                     connect(generatingWorkerNotes, &MusicBrain::NoteGenerationWorker::progressUpdated, ui->taskProgressBar, &QProgressBar::setValue);
-                    connect(generatingWorkerNotes, &MusicBrain::NoteGenerationWorker::finished, this, [this, generatingWorkerNotes, chords, phrasesModel](torch::Tensor melody) {
+                    connect(generatingWorkerNotes, &MusicBrain::NoteGenerationWorker::finished, this, [this, generatingWorkerNotes, chords, phrasesModel, supportPackPath](torch::Tensor melody) {
                         delete generatingWorkerNotes;
                         ui->totalProgressBar->setValue(100);
 
@@ -226,17 +241,25 @@ void AcademicSongMakerDialog::okButtonClicked()
                         AddChannelCommand* channelCommand = new AddChannelCommand(_mainWindow);
                         _mainWindow->app()->undoStack().push(channelCommand);
 
+                        Channel* channel = &_mainWindow->app()->project().getChannel(_mainWindow->app()->project().channelCount() - 1);
+
                         _mainWindow->setChannelVolume(1, 60);
 
                         SetChannelNameCommand* channelNameCommand = new SetChannelNameCommand(_mainWindow, _mainWindow->app()->project().getChannel(1), "Melody");
                         _mainWindow->app()->undoStack().push(channelNameCommand);
 
-                        SetChannelTypeCommand* channelTypeCommand = new SetChannelTypeCommand(_mainWindow, _mainWindow->app()->project().getChannel(1), Channel::Type::FM);
-                        _mainWindow->app()->undoStack().push(channelTypeCommand);
+                        if (!supportPackPath.isEmpty()) {
+                            QDirIterator it(supportPackPath,
+                                            {"dx100_3_2.opm"},
+                                            QDir::Files | QDir::NoDotAndDotDot,
+                                            QDirIterator::Subdirectories);
 
-                        FMChannelSettings panFloot = OPM::parseOPM(":/factory/dx100_3_2.opm")["Pan Floot"];
-                        SetFMChannelSettingsCommand* fmSettingsCommand = new SetFMChannelSettingsCommand(_mainWindow, dynamic_cast<FMChannelSettings&>(_mainWindow->app()->project().getChannel(1).settings()), panFloot);
-                        _mainWindow->app()->undoStack().push(fmSettingsCommand);
+                            if (it.hasNext()) {
+                                auto patches = OPM::parseOPM(it.next());
+
+                                _mainWindow->app()->undoStack().push(new SetFMChannelCommand(_mainWindow, *channel, patches["Pan Floot"], "Melody"));
+                            }
+                        }
 
                         Track& track = _mainWindow->app()->project().getPattern(1).getTrack(1);
                         ReplaceTrackItemsCommand* itemsCommand = new ReplaceTrackItemsCommand(_mainWindow, track, items);
@@ -250,20 +273,32 @@ void AcademicSongMakerDialog::okButtonClicked()
                         channelCommand = new AddChannelCommand(_mainWindow);
                         _mainWindow->app()->undoStack().push(channelCommand);
 
+                        channel = &_mainWindow->app()->project().getChannel(_mainWindow->app()->project().channelCount() - 1);
+
                         channelNameCommand = new SetChannelNameCommand(_mainWindow, _mainWindow->app()->project().getChannel(2), "Drums");
                         _mainWindow->app()->undoStack().push(channelNameCommand);
 
-                        channelTypeCommand = new SetChannelTypeCommand(_mainWindow, _mainWindow->app()->project().getChannel(2), Channel::Type::PCM);
-                        _mainWindow->app()->undoStack().push(channelTypeCommand);
+                        if (!supportPackPath.isEmpty()) {
+                            QDirIterator it(supportPackPath,
+                                            {"drums.rom"},
+                                            QDir::Files | QDir::NoDotAndDotDot,
+                                            QDirIterator::Subdirectories);
 
-                        SetProjectPCMFileCommand* pcmFileCommand = new SetProjectPCMFileCommand(_mainWindow, _mainWindow->app()->project(), ":/factory/drums.rom");
-                        _mainWindow->app()->undoStack().push(pcmFileCommand);
+                            if (it.hasNext()) {
+                                _mainWindow->app()->undoStack().push(new SetProjectPCMFileCommand(_mainWindow, _mainWindow->app()->project(), it.next()));
+                            }
 
-                        QString tempFilePath = QDir::homePath() + "/" + ".tmp";
-                        QFile (":/factory/drums.lay").copy(tempFilePath);
-                        SetPCMChannelCommand* pcmChannelCommand = new SetPCMChannelCommand(_mainWindow, _mainWindow->app()->project().getChannel(2), *BSON::decodePCMLayout(tempFilePath));
-                        QFile(tempFilePath).remove();
-                        _mainWindow->app()->undoStack().push(pcmChannelCommand);
+                            QDirIterator it2(supportPackPath,
+                                            {"drums.lay"},
+                                            QDir::Files | QDir::NoDotAndDotDot,
+                                            QDirIterator::Subdirectories);
+
+                            if (it2.hasNext()) {
+                                PCMChannelSettings* newSettings = BSON::decodePCMLayout(it2.next());
+                                _mainWindow->app()->undoStack().push(new SetChannelTypeCommand(_mainWindow, *channel, Channel::Type::PCM));
+                                _mainWindow->app()->undoStack().push(new SetPCMChannelSettingsCommand(_mainWindow, dynamic_cast<PCMChannelSettings&>(channel->settings()), *newSettings));
+                            }
+                        }
 
                         QFile midFile = QFile(path);
                         MIDIFile mfile(midFile);

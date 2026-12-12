@@ -441,7 +441,6 @@ void ProductionSongMakerDialog::didFinish(bool success) {
 
             if (!item->icon(0).isNull()) {
                 if (!loadedPCMROM) {
-                    QStringList matchingFiles;
                     QDirIterator it(supportPackPath,
                                     {"drums.rom"},
                                     QDir::Files | QDir::NoDotAndDotDot,
@@ -456,7 +455,6 @@ void ProductionSongMakerDialog::didFinish(bool success) {
                     loadedPCMROM = true;
                 }
 
-                QStringList matchingFiles;
                 QDirIterator it(supportPackPath,
                                 {"drums.lay"},
                                 QDir::Files | QDir::NoDotAndDotDot,
@@ -477,7 +475,6 @@ void ProductionSongMakerDialog::didFinish(bool success) {
                 _mainWindow->app()->undoStack().push(new SetChannelTypeCommand(_mainWindow, channel, Channel::Type::MELODY));
                 _mainWindow->app()->undoStack().push(new EditMelodyChannelSettingsCommand(_mainWindow, dynamic_cast<MelodyChannelSettings&>(channel.settings()), newSettings));
             } else if (container.endsWith(".opm")) {
-                QStringList matchingFiles;
                 QDirIterator it(supportPackPath,
                                 {container},
                                 QDir::Files | QDir::NoDotAndDotDot,
