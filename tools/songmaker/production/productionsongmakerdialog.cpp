@@ -47,23 +47,44 @@ ProductionSongMakerDialog::ProductionSongMakerDialog(QWidget *parent)
 
     ui->instrumentsTreeWidget->hideColumn(1);
     ui->presetsTreeWidget->hideColumn(1);
-    loadPresets();
 
-    OPLL::Type opllType = _mainWindow->app()->project().opllType();
-    QStringList opllInstruments = OPLL::patches(opllType);
+#ifdef Q_OS_WIN
+    QSettings settings(Chromasound_Studio::SettingsFile, QSettings::IniFormat);
+#else
+    QSettings settings(Chromasound_Studio::Organization, Chromasound_Studio::Application);
+#endif
+    QString supportPackPath = settings.value(Chromasound_Studio::SupportPackPathKey).toString();
 
-    for (int i = 0; i < opllInstruments.count(); i++) {
-        QTreeWidgetItem* child = new QTreeWidgetItem(ui->presetsTreeWidget->topLevelItem(0));
-        child->setText(0, opllInstruments[i]);
-        child->setText(1, QString("Melody/%1").arg(i));
-        ui->presetsTreeWidget->topLevelItem(0)->addChild(child);
-    }
+    if (supportPackPath.isEmpty()) {
+        QBoxLayout* parentLayout = qobject_cast<QBoxLayout*>(ui->horizontalLayout_3->parent());
+        int index = parentLayout->indexOf(ui->horizontalLayout_3);
 
-    QTreeWidgetItem* last = ui->presetsTreeWidget->topLevelItem(ui->presetsTreeWidget->topLevelItemCount() - 1);
-    last->setIcon(0, QIcon(":/icons/drum.svg"));
-    for (int j = 0; j < last->childCount(); ++j) {
-        QTreeWidgetItem *child = last->child(j);
-        child->setIcon(0, QIcon(":/icons/drum.svg"));
+        ui->horizontalLayout_3->removeItem(ui->gridLayout_5);
+        parentLayout->removeItem(ui->horizontalLayout_3);
+        parentLayout->insertLayout(index, ui->gridLayout_5);
+
+        ui->presetsTreeWidget->hide();
+        ui->addPresetPushButton->hide();
+        delete ui->horizontalLayout_3;
+    } else {
+        loadPresets();
+
+        OPLL::Type opllType = _mainWindow->app()->project().opllType();
+        QStringList opllInstruments = OPLL::patches(opllType);
+
+        for (int i = 0; i < opllInstruments.count(); i++) {
+            QTreeWidgetItem* child = new QTreeWidgetItem(ui->presetsTreeWidget->topLevelItem(0));
+            child->setText(0, opllInstruments[i]);
+            child->setText(1, QString("Melody/%1").arg(i));
+            ui->presetsTreeWidget->topLevelItem(0)->addChild(child);
+        }
+
+        QTreeWidgetItem* last = ui->presetsTreeWidget->topLevelItem(ui->presetsTreeWidget->topLevelItemCount() - 1);
+        last->setIcon(0, QIcon(":/icons/drum.svg"));
+        for (int j = 0; j < last->childCount(); ++j) {
+            QTreeWidgetItem *child = last->child(j);
+            child->setIcon(0, QIcon(":/icons/drum.svg"));
+        }
     }
 
     connect(&_claudeTextTimer, &QTimer::timeout, this, [this]() {
