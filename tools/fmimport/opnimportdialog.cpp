@@ -13,7 +13,6 @@ OPNImportDialog::OPNImportDialog(QWidget *parent)
     ui->patchTableView->setModel(&_tableModel);
     ui->patchTableView->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->patchTableView->setSelectionBehavior(QAbstractItemView::SelectionBehavior::SelectRows);
-    ui->channelRadioButton->setChecked(true);
 
     connect(ui->actionOpen, &QAction::triggered, this, &OPNImportDialog::openTriggered);
     connect(ui->actionSave, &QAction::triggered, this, &OPNImportDialog::saveTriggered);
